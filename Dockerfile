@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 RUN useradd --uid 10001 --create-home app \
     && mkdir -p /data/chroma /data/huggingface \
     && chown -R app:app /data
-COPY backend/main.py backend/prompts.py backend/retrieval.py backend/penalties.py backend/tck_indeksleme.py backend/docker_setup.py ./
+COPY backend/main.py backend/config.py backend/pipeline.py backend/prompts.py backend/retrieval.py backend/penalties.py backend/tck_indeksleme.py backend/docker_setup.py ./
 COPY data/rag/tck_rag.json data/rag/tck_gerekceleri_rag.json data/rag/cmk_rag.json data/rag/cgtik_rag.json data/rag/genelhukumler_rag.json ./datasets/
 COPY data/ontoloji/ceza_hukuku_ontolojisi.json ./ontology.json
 USER app

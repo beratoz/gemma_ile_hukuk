@@ -203,6 +203,35 @@ Tarayıcıda aç: **http://localhost:5173**
 
 ---
 
+## 🧾 Okunabilir Kod — 20 Kasım 2026
+
+Kodun sunulabilir ve kolay okunur olması için yapılan düzenleme. **Davranış değişmedi**: aynı promptlar, aynı arama ve ceza tablosu, aynı API.
+
+### 🔁 Değişenler
+| Konu | Önce | Sonra |
+|---|---|---|
+| Dosya düzeni | `main.py` hem API hem analiz akışı (~480 satır) | `main.py` yalnızca API (~150), `pipeline.py` analiz akışı, `config.py` ayarlar |
+| İsimler | Türkçe/İngilizce karışık (`_retrieve_articles`, `basliklar_listesi`) | Türkçe karakter içermeyen Türkçe isimler (`maddeleri_bul`, `kavramlari_cikar`, `BM25Indeksi`) |
+| Sabit sayılar | Kod içine gömülü (`0.1`, `4000`, `60`, `2.5`) | İsimli sabitler: `MUTALAA_SICAKLIGI`, `MUTALAA_MAKS_TOKEN`, `RRF_K`, `BM25_K1`, `BM25_B` |
+| Uzun fonksiyonlar | Tek parça ~100 satırlık analiz fonksiyonu | Adım adım okunan `analiz_olaylari` + küçük yardımcılar (`kaynaklari_ara`, `belirsiz_olay_mi` ...) |
+| LLM çağrıları | Her yerde `chat.completions.create` | `DilModeli.yanit_al` ve `DilModeli.yanit_akisi` |
+| Hibrit arama | RRF birleştirme iç fonksiyonda | `anlamsal_ara` + `BM25Indeksi.ara` + `RRFBirlestirici` |
+| İndeksleme | Fonksiyonsuz 240 satırlık script | `kayitlari_oku` → `belgeleri_hazirla` → `koleksiyona_yaz` → `kontrol_aramasi_yap` |
+| Testler | `main.py`'yi AST ile parçalayan yükleyici | Modüller doğrudan içe aktarılır (`pipeline.py` yalnızca standart kütüphane kullanır) |
+| Frontend | Değişken adları İngilizce, `Chat.jsx` içinde fetch + SSE | Türkçe değişken adları; istek gönderme `lib/sse.js` → `analizIstegiGonder` |
+| Yorumlar | Tarihçe ve tekrar eden açıklamalar | Gereksiz yorumlar silindi, kısa docstring'ler kaldı |
+
+API alan adları (`soru`, `mutalaa`, `bulunan_madde_numaralari` ...), `.env` anahtarları ve tarayıcıdaki sohbet kaydı biçimi değişmedi; eski kayıtlar okunmaya devam eder.
+
+### ✅ Doğrulama
+- 23 test geçti (tam ortam, bağımlılıksız ortam ve `backend/` içinden).
+- Arama ölçümü değişmedi (LLM'siz %90, ek %60); eski ve yeni arama kodu aynı süreçte birebir aynı madde listesini döndürdü.
+- Ceza tablosu indeksi eski kodla bayt bayt aynı.
+- Yeni indeksleme scripti mevcut ChromaDB ile birebir aynı 1695 kaydı (kimlik, metin, metadata) üretiyor.
+- Frontend lint ve build hatasız.
+
+---
+
 ## 🗂️ Klasör Düzeni — 20 Kasım 2026
 
 Kök dizindeki dağınıklık giderildi; kod ve davranış değişmedi.
@@ -393,7 +422,9 @@ Arayüz API adresi isteğe bağlı `VITE_API_URL` ile değiştirilebilir (varsay
 
 ```
 ├── backend/                        # Python API (FastAPI) ve araçları
-│   ├── main.py                     # Pipeline, SSE ucu, /health
+│   ├── main.py                     # FastAPI: açılışta yükleme, SSE ucu, /health
+│   ├── config.py                   # .env ayarları
+│   ├── pipeline.py                 # Analiz akışı: Aşama 1 → 2 → 2.5 → 3, SSE
 │   ├── prompts.py                  # LLM promptları (tercüman, mütalaa, eksik suç)
 │   ├── retrieval.py                # Hibrit arama: E5 + BM25 + başlık eşleşmesi, RRF
 │   ├── penalties.py                # Fıkra bazında ceza tablosu ve ceza aralığı doğrulaması

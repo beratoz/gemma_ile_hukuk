@@ -1,36 +1,76 @@
-// SSE olaylari ag parcalari veya Turkce UTF-8 karakterleri arasindan bolunebilir.
-export async function readEvents(response, onEvent) {
-  const reader = response.body.getReader()
-  const decoder = new TextDecoder()
-  let buffer = ''
-  function consume(final = false) {
-    buffer = buffer.replace(/\r\n/g, '\n')
-    let boundary
-    while ((boundary = buffer.indexOf('\n\n')) !== -1) {
-      const block = buffer.slice(0, boundary)
-      buffer = buffer.slice(boundary + 2)
-      const data = block.split('\n').filter((line) => line.startsWith('data:'))
-        .map((line) => line.slice(5).trimStart()).join('\n')
-      if (data) onEvent(JSON.parse(data))
+// Sunucudan gelen SSE akisini okur. Bir olay ag paketleri arasinda bolunebilir,
+// bu yuzden metin "tampon"da biriktirilir ve bos satirla biten her blok bir olaydir.
+export async function olaylariOku(yanit, olayGeldiginde) {
+  const okuyucu = yanit.body.getReader()
+  const cozucu = new TextDecoder()
+  let tampon = ''
+
+  function tamponuIsle(akisBitti = false) {
+    tampon = tampon.replace(/\r\n/g, '\n')
+
+    let blokSonu = tampon.indexOf('\n\n')
+    while (blokSonu !== -1) {
+      const blok = tampon.slice(0, blokSonu)
+      tampon = tampon.slice(blokSonu + 2)
+
+      const veriSatirlari = blok
+        .split('\n')
+        .filter((satir) => satir.startsWith('data:'))
+        .map((satir) => satir.slice(5).trimStart())
+      const veri = veriSatirlari.join('\n')
+      if (veri) {
+        olayGeldiginde(JSON.parse(veri))
+      }
+
+      blokSonu = tampon.indexOf('\n\n')
     }
-    if (final && buffer.trim() && !buffer.trim().startsWith(':')) {
-      throw new Error('Yanit akisi tamamlanmadan baglanti kesildi.')
+
+    const kalan = tampon.trim()
+    if (akisBitti && kalan && !kalan.startsWith(':')) {
+      throw new Error('Yanıt akışı tamamlanmadan bağlantı kesildi.')
     }
   }
+
   try {
     while (true) {
-      const { value, done } = await reader.read()
+      const { value, done } = await okuyucu.read()
       if (done) {
-        buffer += decoder.decode()
-        consume(true)
+        tampon += cozucu.decode()
+        tamponuIsle(true)
         break
       }
-      buffer += decoder.decode(value, { stream: true })
-      consume()
+      tampon += cozucu.decode(value, { stream: true })
+      tamponuIsle()
     }
   } finally {
-    // Protokol/JSON hatasinda da sunucudaki istegi acik birakma.
-    try { await reader.cancel() } catch { /* Baglanti zaten kapanmis olabilir. */ }
-    reader.releaseLock()
+    try {
+      await okuyucu.cancel()
+    } catch {
+      // Baglanti zaten kapanmis olabilir.
+    }
+    okuyucu.releaseLock()
   }
+}
+
+// Analiz istegini gonderir ve gelen her olayi olayGeldiginde fonksiyonuna iletir.
+export async function analizIstegiGonder(adres, istek, sinyal, olayGeldiginde) {
+  const yanit = await fetch(adres + '/stream', {
+    method: 'POST',
+    signal: sinyal,
+    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+    body: JSON.stringify(istek),
+  })
+
+  if (!yanit.ok) {
+    const hata = await yanit.json().catch(() => ({}))
+    const detay = typeof hata.detail === 'string' ? hata.detail : ''
+    throw new Error(hata.message || detay || `Sunucu hatası: HTTP ${yanit.status}`)
+  }
+
+  const akisMi = yanit.headers.get('content-type')?.includes('text/event-stream')
+  if (!akisMi || !yanit.body) {
+    throw new Error('Sunucudan beklenen yanıt akışı alınamadı.')
+  }
+
+  await olaylariOku(yanit, olayGeldiginde)
 }

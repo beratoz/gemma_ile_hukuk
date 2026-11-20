@@ -2,202 +2,259 @@ import { useState, useRef, useEffect } from 'react'
 import EmptyState from './EmptyState'
 import MessageBubble from './MessageBubble'
 import TypingIndicator from './TypingIndicator'
-import { HISTORY_KEY, SAVE_KEY, MAX_MESSAGES, loadMessages, loadSavePreference } from '../lib/history'
-import { readEvents } from '../lib/sse'
+import { GECMIS_ANAHTARI, KAYIT_ANAHTARI, MAKS_MESAJ, mesajlariYukle, kayitTercihiniYukle } from '../lib/history'
+import { analizIstegiGonder } from '../lib/sse'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1/analyze'
-const REQUEST_TIMEOUT_MS = 660_000 // LM Studio istemcisi 600 sn, 60 sn buffer
+const API_ADRESI = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1/analyze'
+const ZAMAN_ASIMI_MS = 660_000
+const KAYDETME_GECIKMESI_MS = 400
 
 export default function Chat() {
-  const [messages, setMessages] = useState(loadMessages)
-  const [saveEnabled, setSaveEnabled] = useState(loadSavePreference)
-  const [storageWarning, setStorageWarning] = useState('')
-  const [input, setInput] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
-  const [stage, setStage] = useState('')
-  const [elapsed, setElapsed] = useState(0)
-  const scrollAnchorRef = useRef(null)
-  const inputRef = useRef(null)
-  const activeRequestRef = useRef(null)
-  const lastMessage = messages.at(-1)
-  const clarification = lastMessage?.clarification || null
+  const [mesajlar, setMesajlar] = useState(mesajlariYukle)
+  const [kayitAcik, setKayitAcik] = useState(kayitTercihiniYukle)
+  const [depolamaUyarisi, setDepolamaUyarisi] = useState('')
+  const [girdi, setGirdi] = useState('')
+  const [yukleniyor, setYukleniyor] = useState(false)
+  const [asama, setAsama] = useState('')
+  const [gecenSure, setGecenSure] = useState(0)
+
+  const kaydirmaNoktasi = useRef(null)
+  const girdiAlani = useRef(null)
+  const aktifIstek = useRef(null)
+
+  const sonMesaj = mesajlar.at(-1)
+  const bekleyenEkSoru = sonMesaj?.clarification || null
+  const enAzKarakter = bekleyenEkSoru ? 1 : 3
 
   useEffect(() => {
-    // Her token icin diske yazmak yerine kisa araliklarla kaydet.
-    const timer = setTimeout(() => {
+    const zamanlayici = setTimeout(() => {
       try {
-        if (saveEnabled && messages.length) {
-          localStorage.setItem(HISTORY_KEY, JSON.stringify(messages.slice(-MAX_MESSAGES)))
+        if (kayitAcik && mesajlar.length) {
+          localStorage.setItem(GECMIS_ANAHTARI, JSON.stringify(mesajlar.slice(-MAKS_MESAJ)))
         } else {
-          localStorage.removeItem(HISTORY_KEY)
+          localStorage.removeItem(GECMIS_ANAHTARI)
         }
       } catch {
-        setStorageWarning('Sohbet kaydedilemedi. Tarayıcı depolama iznini veya boş alanını kontrol edin.')
+        setDepolamaUyarisi('Sohbet kaydedilemedi. Tarayıcı depolama iznini veya boş alanını kontrol edin.')
       }
-    }, 400)
-    return () => clearTimeout(timer)
-  }, [messages, saveEnabled])
+    }, KAYDETME_GECIKMESI_MS)
+    return () => clearTimeout(zamanlayici)
+  }, [mesajlar, kayitAcik])
 
   useEffect(() => {
-    function onStorage(event) {
-      // Baska sekmede silinen sohbeti bu sekme yeniden kaydetmesin.
-      if ((event.key === HISTORY_KEY || event.key === null) && event.newValue === null) {
-        activeRequestRef.current?.controller.abort()
-        activeRequestRef.current = null
-        setMessages([])
-        setIsLoading(false)
-        setInput('')
+    function baskaSekmedeDegisti(olay) {
+      const sohbetSilindi = (olay.key === GECMIS_ANAHTARI || olay.key === null) && olay.newValue === null
+      if (sohbetSilindi) {
+        aktifIstek.current?.controller.abort()
+        aktifIstek.current = null
+        setMesajlar([])
+        setYukleniyor(false)
+        setGirdi('')
       }
-      if (event.key === SAVE_KEY) setSaveEnabled(event.newValue !== 'off')
+      if (olay.key === KAYIT_ANAHTARI) {
+        setKayitAcik(olay.newValue !== 'off')
+      }
     }
-    window.addEventListener('storage', onStorage)
+
+    window.addEventListener('storage', baskaSekmedeDegisti)
     return () => {
-      window.removeEventListener('storage', onStorage)
-      activeRequestRef.current?.controller.abort()
+      window.removeEventListener('storage', baskaSekmedeDegisti)
+      aktifIstek.current?.controller.abort()
     }
   }, [])
 
   useEffect(() => {
-    scrollAnchorRef.current?.scrollIntoView({ behavior: isLoading ? 'instant' : 'smooth', block: 'end' })
-  }, [messages, isLoading])
+    kaydirmaNoktasi.current?.scrollIntoView({ behavior: yukleniyor ? 'instant' : 'smooth', block: 'end' })
+  }, [mesajlar, yukleniyor])
 
   useEffect(() => {
-    if (!isLoading) inputRef.current?.focus()
-  }, [isLoading])
+    if (!yukleniyor) {
+      girdiAlani.current?.focus()
+    }
+  }, [yukleniyor])
 
   useEffect(() => {
-    if (!isLoading) return
-    const timer = setInterval(() => setElapsed((value) => value + 1), 1000)
-    return () => clearInterval(timer)
-  }, [isLoading])
+    if (!yukleniyor) {
+      return
+    }
+    const sayac = setInterval(() => setGecenSure((saniye) => saniye + 1), 1000)
+    return () => clearInterval(sayac)
+  }, [yukleniyor])
 
-  function toggleSaving() {
-    const enabled = !saveEnabled
+  function kaydetmeyiDegistir() {
+    const yeniDurum = !kayitAcik
     try {
-      localStorage.setItem(SAVE_KEY, enabled ? 'on' : 'off')
-      if (!enabled) localStorage.removeItem(HISTORY_KEY)
-      setSaveEnabled(enabled)
-      setStorageWarning('')
+      localStorage.setItem(KAYIT_ANAHTARI, yeniDurum ? 'on' : 'off')
+      if (!yeniDurum) {
+        localStorage.removeItem(GECMIS_ANAHTARI)
+      }
+      setKayitAcik(yeniDurum)
+      setDepolamaUyarisi('')
     } catch {
-      setStorageWarning('Tarayici depolamasina erisilemiyor.')
+      setDepolamaUyarisi('Tarayıcı depolamasına erişilemiyor.')
     }
   }
 
-  function clearChat() {
-    activeRequestRef.current?.controller.abort()
-    activeRequestRef.current = null
-    setMessages([])
-    setInput('')
-    setIsLoading(false)
-    setStage('')
+  function sohbetiSil() {
+    aktifIstek.current?.controller.abort()
+    aktifIstek.current = null
+    setMesajlar([])
+    setGirdi('')
+    setYukleniyor(false)
+    setAsama('')
     try {
-      localStorage.removeItem(HISTORY_KEY)
-      setStorageWarning('')
+      localStorage.removeItem(GECMIS_ANAHTARI)
+      setDepolamaUyarisi('')
     } catch {
-      setStorageWarning('Kayit silinemedi. Tarayicinin site verilerini temizleyin.')
+      setDepolamaUyarisi('Kayıt silinemedi. Tarayıcının site verilerini temizleyin.')
     }
   }
 
-  async function submitQuestion(text, skipClarification = false) {
-    if (activeRequestRef.current || (!text && !skipClarification)) return
-    const pending = clarification
-    const request = {
-      soru: pending ? pending.originalQuestion : text,
-      ...(pending ? {
-        ek_soru: pending.question, ek_bilgi: skipClarification ? '' : text,
-        ek_soru_yanitlandi: true,
-      } : {}),
-    }
-    const userMessage = {
-      id: crypto.randomUUID(), role: 'user',
-      content: skipClarification ? 'Mevcut bilgilerle yanitla.' : text,
-    }
-    const answerId = crypto.randomUUID()
-    const controller = new AbortController()
-    const active = { controller, timedOut: false }
-    activeRequestRef.current = active
-    setMessages((previous) => [...previous, userMessage].slice(-MAX_MESSAGES))
-    setInput('')
-    setIsLoading(true)
-    setStage('Bağlantı kuruluyor…')
-    setElapsed(0)
-    let finished = false
-    let metadata = {}
-    const timeout = setTimeout(() => {
-      active.timedOut = true
-      controller.abort()
-    }, REQUEST_TIMEOUT_MS)
+  function mesajEkle(...yeniMesajlar) {
+    setMesajlar((onceki) => [...onceki, ...yeniMesajlar].slice(-MAKS_MESAJ))
+  }
 
-    function updateAnswer(update) {
-      if (activeRequestRef.current !== active) return
-      setMessages((previous) => {
-        const exists = previous.some((message) => message.id === answerId)
-        const answer = exists ? previous.find((message) => message.id === answerId)
-          : { id: answerId, role: 'assistant', content: '', status: 'streaming' }
-        const next = update(answer)
-        return (exists ? previous.map((message) => message.id === answerId ? next : message)
-          : [...previous, next]).slice(-MAX_MESSAGES)
+  function istekOlustur(metin, ekSoruyuAtla) {
+    if (!bekleyenEkSoru) {
+      return { soru: metin }
+    }
+    return {
+      soru: bekleyenEkSoru.originalQuestion,
+      ek_soru: bekleyenEkSoru.question,
+      ek_bilgi: ekSoruyuAtla ? '' : metin,
+      ek_soru_yanitlandi: true,
+    }
+  }
+
+  async function soruGonder(metin, ekSoruyuAtla = false) {
+    if (aktifIstek.current) {
+      return
+    }
+    if (!metin && !ekSoruyuAtla) {
+      return
+    }
+
+    const istek = istekOlustur(metin, ekSoruyuAtla)
+    const yanitId = crypto.randomUUID()
+    const iptalKontrolu = new AbortController()
+    const buIstek = { controller: iptalKontrolu, zamanAsimi: false }
+    aktifIstek.current = buIstek
+
+    mesajEkle({
+      id: crypto.randomUUID(),
+      role: 'user',
+      content: ekSoruyuAtla ? 'Mevcut bilgilerle yanıtla.' : metin,
+    })
+    setGirdi('')
+    setYukleniyor(true)
+    setAsama('Bağlantı kuruluyor…')
+    setGecenSure(0)
+
+    const zamanlayici = setTimeout(() => {
+      buIstek.zamanAsimi = true
+      iptalKontrolu.abort()
+    }, ZAMAN_ASIMI_MS)
+
+    const halaAktif = () => aktifIstek.current === buIstek
+
+    function yanitiGuncelle(degistir) {
+      if (!halaAktif()) {
+        return
+      }
+      setMesajlar((onceki) => {
+        const mevcutYanit = onceki.find((mesaj) => mesaj.id === yanitId)
+        const yanit = mevcutYanit || { id: yanitId, role: 'assistant', content: '', status: 'streaming' }
+        const yeniYanit = degistir(yanit)
+
+        const yeniListe = mevcutYanit
+          ? onceki.map((mesaj) => (mesaj.id === yanitId ? yeniYanit : mesaj))
+          : [...onceki, yeniYanit]
+        return yeniListe.slice(-MAKS_MESAJ)
       })
+    }
+
+    let tamamlandi = false
+    let kaynaklar = {}
+
+    function olayiIsle(olay) {
+      if (!halaAktif()) {
+        return
+      }
+
+      if (olay.type === 'progress') {
+        setAsama(olay.message)
+      }
+
+      if (olay.type === 'sources') {
+        kaynaklar = olay
+      }
+
+      if (olay.type === 'token') {
+        yanitiGuncelle((yanit) => ({ ...yanit, content: yanit.content + olay.content, meta: kaynaklar }))
+      }
+
+      if (olay.type === 'result') {
+        tamamlandi = true
+        const ekSoru = olay.ek_soru ? { originalQuestion: istek.soru, question: olay.ek_soru } : null
+        yanitiGuncelle((yanit) => ({
+          ...yanit,
+          content: olay.mutalaa,
+          meta: olay,
+          status: 'complete',
+          clarification: ekSoru,
+        }))
+      }
+
+      if (olay.type === 'error') {
+        throw new Error(olay.message)
+      }
     }
 
     try {
-      const response = await fetch(API_URL + '/stream', {
-        method: 'POST', signal: controller.signal,
-        headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-        body: JSON.stringify(request),
-      })
-      if (!response.ok) {
-        const error = await response.json().catch(() => ({}))
-        throw new Error(error.message || (typeof error.detail === 'string' && error.detail) || `Sunucu hatasi: HTTP ${response.status}`)
+      await analizIstegiGonder(API_ADRESI, istek, iptalKontrolu.signal, olayiIsle)
+      if (!tamamlandi) {
+        throw new Error('Bağlantı yanıt tamamlanmadan kesildi.')
       }
-      if (!response.headers.get('content-type')?.includes('text/event-stream') || !response.body) {
-        throw new Error('Sunucudan beklenen yanit akisi alinamadi.')
+    } catch (hata) {
+      if (!halaAktif()) {
+        return
       }
-      await readEvents(response, (event) => {
-        if (activeRequestRef.current !== active) return
-        if (event.type === 'progress') setStage(event.message)
-        if (event.type === 'sources') metadata = event
-        if (event.type === 'token') {
-          updateAnswer((answer) => ({ ...answer, content: answer.content + event.content, meta: metadata }))
-        }
-        if (event.type === 'result') {
-          finished = true
-          updateAnswer((answer) => ({
-            ...answer, content: event.mutalaa, meta: event, status: 'complete',
-            clarification: event.ek_soru ? { originalQuestion: request.soru, question: event.ek_soru } : null,
-          }))
-        }
-        if (event.type === 'error') throw new Error(event.message)
+
+      let hataMesaji = hata.message
+      if (iptalKontrolu.signal.aborted) {
+        hataMesaji = buIstek.zamanAsimi ? 'Analiz zaman sınırına ulaştı.' : 'Analiz durduruldu.'
+      }
+
+      setMesajlar((onceki) => {
+        const isaretli = onceki.map((mesaj) =>
+          mesaj.id === yanitId ? { ...mesaj, status: 'incomplete' } : mesaj,
+        )
+        const hataMesajiOgesi = { id: crypto.randomUUID(), role: 'error', content: hataMesaji }
+        return [...isaretli, hataMesajiOgesi].slice(-MAKS_MESAJ)
       })
-      if (!finished) throw new Error('Baglanti yanit tamamlanmadan kesildi.')
-    } catch (error) {
-      if (activeRequestRef.current !== active) return
-      setMessages((previous) => [
-        ...previous.map((message) => message.id === answerId ? { ...message, status: 'incomplete' } : message),
-        { id: crypto.randomUUID(), role: 'error', content: controller.signal.aborted
-          ? (active.timedOut ? 'Analiz zaman sinirina ulasti.' : 'Analiz durduruldu.')
-          : error.message },
-      ].slice(-MAX_MESSAGES))
     } finally {
-      clearTimeout(timeout)
-      if (activeRequestRef.current === active) {
-        activeRequestRef.current = null
-        setIsLoading(false)
-        setStage('')
+      clearTimeout(zamanlayici)
+      if (halaAktif()) {
+        aktifIstek.current = null
+        setYukleniyor(false)
+        setAsama('')
       }
     }
   }
 
-  function handleSubmit(event) {
-    event.preventDefault()
-    const text = input.trim()
-    if (text.length >= (clarification ? 1 : 3)) submitQuestion(text)
+  function formuGonder(olay) {
+    olay.preventDefault()
+    const metin = girdi.trim()
+    if (metin.length >= enAzKarakter) {
+      soruGonder(metin)
+    }
   }
 
-  function handleKeyDown(event) {
-    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-      event.preventDefault()
-      handleSubmit(event)
+  function tusaBasildi(olay) {
+    const enterIleGonder = olay.key === 'Enter' && !olay.shiftKey && !olay.nativeEvent.isComposing
+    if (enterIleGonder) {
+      olay.preventDefault()
+      formuGonder(olay)
     }
   }
 
@@ -209,48 +266,86 @@ export default function Chat() {
             <h1 className="text-base font-semibold text-gray-900">TCK Hukuk Asistanı</h1>
             <p className="text-xs text-gray-500">Yerel kaynaklarla ceza hukuku analizi</p>
           </div>
-          <button type="button" onClick={clearChat} disabled={!messages.length && !isLoading}
-            className="text-sm text-red-700 border border-red-200 rounded-lg px-3 py-2 hover:bg-red-50 disabled:opacity-40">
+          <button
+            type="button"
+            onClick={sohbetiSil}
+            disabled={!mesajlar.length && !yukleniyor}
+            className="text-sm text-red-700 border border-red-200 rounded-lg px-3 py-2 hover:bg-red-50 disabled:opacity-40"
+          >
             Sohbeti sil
           </button>
           <div className="w-full text-xs text-gray-500 flex flex-wrap items-center gap-x-4 gap-y-1">
             <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked={saveEnabled} onChange={toggleSaving} />
+              <input type="checkbox" checked={kayitAcik} onChange={kaydetmeyiDegistir} />
               Sohbeti bu tarayıcıda kaydet
             </label>
-            <span>{saveEnabled ? 'Son 100 mesaj bu cihazda saklanır.' : 'Kalıcı sohbet kaydı kapalı.'}</span>
+            <span>{kayitAcik ? 'Son 100 mesaj bu cihazda saklanır.' : 'Kalıcı sohbet kaydı kapalı.'}</span>
           </div>
-          {storageWarning && <p role="alert" className="text-xs text-red-700">{storageWarning}</p>}
+          {depolamaUyarisi && (
+            <p role="alert" className="text-xs text-red-700">
+              {depolamaUyarisi}
+            </p>
+          )}
         </div>
       </header>
+
       <main className="flex-1 overflow-y-auto">
         <div className="max-w-3xl mx-auto px-4 py-6 space-y-4">
-          {messages.length === 0 && !isLoading && <EmptyState />}
-          {messages.map((message) => <MessageBubble key={message.id} message={message} />)}
-          {isLoading && <TypingIndicator stage={stage} elapsed={elapsed} />}
-          <div ref={scrollAnchorRef} />
+          {mesajlar.length === 0 && !yukleniyor && <EmptyState />}
+          {mesajlar.map((mesaj) => (
+            <MessageBubble key={mesaj.id} mesaj={mesaj} />
+          ))}
+          {yukleniyor && <TypingIndicator asama={asama} gecenSure={gecenSure} />}
+          <div ref={kaydirmaNoktasi} />
         </div>
       </main>
+
       <footer className="border-t border-gray-200 bg-white shrink-0">
-        {clarification && !isLoading && (
+        {bekleyenEkSoru && !yukleniyor && (
           <div className="max-w-3xl mx-auto px-4 pt-3 flex flex-wrap gap-2 items-center text-xs text-gray-600">
             <span>Bir kısa ek bilgi yeterli. İsterseniz bu soruyu atlayabilirsiniz.</span>
-            <button type="button" onClick={() => submitQuestion('', true)}
-              className="text-blue-700 underline underline-offset-2">Mevcut bilgilerle yanıtla</button>
+            <button
+              type="button"
+              onClick={() => soruGonder('', true)}
+              className="text-blue-700 underline underline-offset-2"
+            >
+              Mevcut bilgilerle yanıtla
+            </button>
           </div>
         )}
-        <form onSubmit={handleSubmit} className="max-w-3xl mx-auto px-4 py-4 flex gap-2 items-end">
-          <textarea ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)}
-            onKeyDown={handleKeyDown} aria-label={clarification ? 'Ek bilgi' : 'Hukuki soru'}
-            placeholder={clarification ? 'Kısa ek bilgiyi yazın…' : 'Hukuki sorunu yazın… (Enter: gönder, Shift+Enter: yeni satır)'}
-            maxLength={clarification ? 1200 : 2000} rows={2} disabled={isLoading}
-            className="flex-1 resize-none px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 text-sm" />
-          {isLoading ? (
-            <button type="button" onClick={() => activeRequestRef.current?.controller.abort()}
-              className="px-4 py-3 border border-red-200 text-red-700 rounded-2xl hover:bg-red-50 text-sm">Durdur</button>
+        <form onSubmit={formuGonder} className="max-w-3xl mx-auto px-4 py-4 flex gap-2 items-end">
+          <textarea
+            ref={girdiAlani}
+            value={girdi}
+            onChange={(olay) => setGirdi(olay.target.value)}
+            onKeyDown={tusaBasildi}
+            aria-label={bekleyenEkSoru ? 'Ek bilgi' : 'Hukuki soru'}
+            placeholder={
+              bekleyenEkSoru
+                ? 'Kısa ek bilgiyi yazın…'
+                : 'Hukuki sorunu yazın… (Enter: gönder, Shift+Enter: yeni satır)'
+            }
+            maxLength={bekleyenEkSoru ? 1200 : 2000}
+            rows={2}
+            disabled={yukleniyor}
+            className="flex-1 resize-none px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 text-sm"
+          />
+          {yukleniyor ? (
+            <button
+              type="button"
+              onClick={() => aktifIstek.current?.controller.abort()}
+              className="px-4 py-3 border border-red-200 text-red-700 rounded-2xl hover:bg-red-50 text-sm"
+            >
+              Durdur
+            </button>
           ) : (
-            <button type="submit" disabled={input.trim().length < (clarification ? 1 : 3)}
-              className="px-5 py-3 bg-blue-600 text-white rounded-2xl hover:bg-blue-700 disabled:bg-gray-300 text-sm">Gönder</button>
+            <button
+              type="submit"
+              disabled={girdi.trim().length < enAzKarakter}
+              className="px-5 py-3 bg-blue-600 text-white rounded-2xl hover:bg-blue-700 disabled:bg-gray-300 text-sm"
+            >
+              Gönder
+            </button>
           )}
         </form>
         <p className="text-center text-xs text-gray-400 pb-2 px-4">

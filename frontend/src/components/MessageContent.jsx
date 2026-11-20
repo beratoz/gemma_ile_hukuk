@@ -1,32 +1,25 @@
-// "TCK/CMK/CGTIK Madde X" gibi multi-corpus referanslarini bold + renkli render eder.
-// Ornek: "CMK Madde 91'e gore..." -> "CMK Madde 91" kismi <strong> ile sarilir.
-// Desteklenen kaynak kodlari: TCK, CMK, CGTIK, TCK_GEREKCE, TCK_DOKTRIN
+const MADDE_REFERANSI = /(?:TCK|CMK|CGTIK|TCK_GEREKCE|TCK_DOKTRIN)\s+Madde\s+\d+(?:\/\d+)?/
+const MADDE_REFERANSINDAN_BOL = /((?:TCK|CMK|CGTIK|TCK_GEREKCE|TCK_DOKTRIN)\s+Madde\s+\d+(?:\/\d+)?)/g
 
-const LEGAL_REF_PATTERN = /(?:TCK|CMK|CGTIK|TCK_GEREKCE|TCK_DOKTRIN)\s+Madde\s+\d+(?:\/\d+)?/
-const LEGAL_REF_SPLIT_REGEX = /((?:TCK|CMK|CGTIK|TCK_GEREKCE|TCK_DOKTRIN)\s+Madde\s+\d+(?:\/\d+)?)/g
+// Metindeki "TCK Madde 141" gibi referanslari kalin ve renkli gosterir.
+export default function MessageContent({ metin, kullaniciMi }) {
+  if (!metin) {
+    return null
+  }
 
-export default function MessageContent({ text, isUser }) {
-  if (!text) return null
-
-  const parts = text.split(LEGAL_REF_SPLIT_REGEX)
+  const parcalar = metin.split(MADDE_REFERANSINDAN_BOL)
+  const vurguStili = kullaniciMi ? 'font-bold underline decoration-2 underline-offset-2' : 'font-bold text-blue-600'
 
   return (
     <div className="whitespace-pre-wrap leading-relaxed">
-      {parts.map((part, i) =>
-        LEGAL_REF_PATTERN.test(part) ? (
-          <strong
-            key={i}
-            className={
-              isUser
-                ? 'font-bold underline decoration-2 underline-offset-2'
-                : 'font-bold text-blue-600'
-            }
-          >
-            {part}
+      {parcalar.map((parca, sira) =>
+        MADDE_REFERANSI.test(parca) ? (
+          <strong key={sira} className={vurguStili}>
+            {parca}
           </strong>
         ) : (
-          <span key={i}>{part}</span>
-        )
+          <span key={sira}>{parca}</span>
+        ),
       )}
     </div>
   )

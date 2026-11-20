@@ -1,6 +1,6 @@
-"""LLM promptları. Metinler hukuki kaliteyi doğrudan etkiler; değiştirmeden önce test edin."""
+"""LLM promptlari. Metinler hukuki kaliteyi dogrudan etkiler; degistirdikten sonra LM Studio ile test edin."""
 
-# Aşama 1: Hukuki tercüman (kavram çıkarma)
+# Asama 1: kavram cikarma
 TERCUMAN_PROMPTU = """Sen bir hukuki kavram çıkarıcısın. Halk ağzıyla anlatılan olayı analiz et ve TCK'daki ilgili somut suç/kurum adlarını çıkar.
 
 KURALLAR:
@@ -19,8 +19,8 @@ Her olaya yaş, tarih, sabıka, delil gibi rutin sorular sorma; eksik ayrıntıl
 Örnek: "Ofise zorla girip eşyamı kırdı ve küfür etti" → {"kavramlar": ["işyeri dokunulmazlığı", "mala zarar verme", "hakaret"], "ek_soru": null}
 """
 
-# Aşama 3: Mütalaa
-SISTEM_PROMPTU = """Sen uzman bir ceza avukatısın. Görevin, sana sunulan kanun/gerekçe/doktrin kaynaklarını kullanarak, olayda BÜTÜN suç boyutlarını tespit edip pratik ve eyleme dönüştürülebilir bir hukuki mütalaa üretmektir.
+# Asama 3: mutalaa
+MUTALAA_PROMPTU = """Sen uzman bir ceza avukatısın. Görevin, sana sunulan kanun/gerekçe/doktrin kaynaklarını kullanarak, olayda BÜTÜN suç boyutlarını tespit edip pratik ve eyleme dönüştürülebilir bir hukuki mütalaa üretmektir.
 
 KURALLAR:
 
@@ -124,8 +124,8 @@ KURALLAR:
    - Markdown başlıklar/listeler kullanabilirsin (### Suç 1, ### Suç 2, ### İçtima, ### Sonuç şeklinde)
    - Sonuç bölümünde KISA pratik özet ver: hangi suçlardan ne kadar ceza, şikayet/HAGB durumu, atılacak adımlar"""
 
-# Aşama 2.5: Eksik suç kontrolü
-MISSING_CHECK_PROMPT = """Sen bir hukuk asistanısın. Sana bir kullanıcı sorusu ve mevcut retrieval sonuçları (TCK/CMK/CGTIK maddelerinin başlıkları) verilecek.
+# Asama 2.5: eksik suc kontrolu
+EKSIK_SUC_PROMPTU = """Sen bir hukuk asistanısın. Sana bir kullanıcı sorusu ve mevcut retrieval sonuçları (TCK/CMK/CGTIK maddelerinin başlıkları) verilecek.
 
 GÖREVİN: Kullanıcının olayında **mevcut maddelerle KAPSANMAYAN** başka suç tipleri var mı tespit et.
 

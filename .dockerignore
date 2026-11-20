@@ -4,6 +4,8 @@
 !backend/
 !backend/requirements.txt
 !backend/main.py
+!backend/config.py
+!backend/pipeline.py
 !backend/prompts.py
 !backend/retrieval.py
 !backend/penalties.py

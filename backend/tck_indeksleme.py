@@ -1,15 +1,11 @@
-# =============================================================
-# MULTI-CORPUS INDEKSLEME — Phase 2.0+
-# Kaynaklar (universal şema):
-#   - TCK (tck_rag.json)
-#   - TCK Gerekçeleri (tck_gerekceleri_rag.json)
-#   - CMK — Ceza Muhakemesi Kanunu (cmk_rag.json)
-#   - CGTIK — Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Tüzük (cgtik_rag.json)
-#   - TCK Genel Hükümler Doktrini (genelhukumler_rag.json) — chunking uygulanır
-#
-# Tek ChromaDB koleksiyonuna yazılır, metadata.kaynak_kodu ile ayırt edilir.
-# .env'den DATASETS_PATHS (virgülle ayrılmış) okunur.
-# =============================================================
+"""ChromaDB indeksleme (FastAPI kapaliyken calistirin, ~5 dk).
+
+Adimlar:
+  1) .env'deki DATASETS_PATHS dosyalarini oku (TCK, gerekce, CMK, CGTIK, doktrin)
+  2) Her kaydi ChromaDB belgesine cevir; uzun metinleri parcalara bol
+  3) E5 ile vektorlestir ve tek koleksiyona yaz (kaynak_kodu metadata ile ayrilir)
+  4) Birkac ornek soruyla kontrol aramasi yap
+"""
 
 import json
 import os
@@ -18,225 +14,247 @@ import chromadb
 from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
 
-# --- 1. AYARLAR ---
 load_dotenv()
 
-DATASETS_PATHS_RAW = os.getenv("DATASETS_PATHS", "")
-DATASETS_PATHS = [p.strip() for p in DATASETS_PATHS_RAW.split(",") if p.strip()]
-CHROMA_DB_PATH = os.getenv("CHROMA_DB_PATH")
-COLLECTION_NAME = os.getenv("COLLECTION_NAME")
-EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME", "intfloat/multilingual-e5-base")
-BATCH_SIZE = 32
+VERI_DOSYALARI = [yol.strip() for yol in os.getenv("DATASETS_PATHS", "").split(",") if yol.strip()]
+CHROMA_YOLU = os.getenv("CHROMA_DB_PATH")
+KOLEKSIYON_ADI = os.getenv("COLLECTION_NAME")
+EMBEDDING_MODELI = os.getenv("EMBEDDING_MODEL_NAME", "intfloat/multilingual-e5-base")
 
-# Chunking — yalnızca uzun doktrin metinleri için.
-# E5 modeli ~512 token max → ~2000 karakter pratik sınır.
-# 1800 karakter (~450 token) parça + 200 karakter overlap → bağlam koruma
-CHUNK_THRESHOLD_CHARS = 2200   # Bu eşiğin üstündekiler parçalanır
-CHUNK_SIZE_CHARS = 1800
-CHUNK_OVERLAP_CHARS = 200
+VEKTOR_GRUP_BOYUTU = 32
+YAZMA_GRUP_BOYUTU = 1000
 
-_required = {
-    "DATASETS_PATHS": DATASETS_PATHS,
-    "CHROMA_DB_PATH": CHROMA_DB_PATH,
-    "COLLECTION_NAME": COLLECTION_NAME,
-}
-_missing = [k for k, v in _required.items() if not v]
-if _missing:
-    raise RuntimeError(f"Eksik .env değişkenleri: {', '.join(_missing)}")
+PARCALAMA_ESIGI = 2200
+PARCA_UZUNLUGU = 1800
+PARCA_ORTUSMESI = 200
 
+BILINEN_KAYNAKLAR = ("TCK", "CMK", "CGTIK", "TCK_GEREKCE", "TCK_DOKTRIN")
 
-# --- 2. CHUNKING YARDIMCISI ---
-def chunk_text(text: str, max_chars: int, overlap: int) -> list[str]:
-    """Karakter bazlı sliding-window chunking. Cümle sınırına yakınlaştırmaya çalışır."""
-    if len(text) <= max_chars:
-        return [text]
-    chunks: list[str] = []
-    start = 0
-    n = len(text)
-    while start < n:
-        end = min(start + max_chars, n)
-        # Cümle sınırına yakınlaştır (son noktaya yakın kes)
-        if end < n:
-            last_period = text.rfind(".", start, end)
-            last_newline = text.rfind("\n", start, end)
-            cut = max(last_period, last_newline)
-            if cut > start + max_chars // 2:  # Yarıdan azına gitme
-                end = cut + 1
-        chunks.append(text[start:end].strip())
-        if end >= n:
-            break
-        start = end - overlap
-    return [c for c in chunks if c]
-
-
-# --- 3. KAYNAKLARI OKU ---
-print("=" * 70)
-print(f"INDEKSLEME — {len(DATASETS_PATHS)} kaynak yüklenecek")
-print("=" * 70)
-
-all_items: list[dict] = []
-for path in DATASETS_PATHS:
-    if not os.path.isfile(path):
-        print(f"  UYARI: {path} bulunamadı, atlandı.")
-        continue
-    with open(path, "r", encoding="utf-8") as f:
-        items = json.load(f)
-    print(f"  {os.path.basename(path)}: {len(items)} kayıt")
-    all_items.extend(items)
-
-print(f"\nToplam {len(all_items)} ham kayıt yüklendi.\n")
-
-# --- 4. EMBEDDING MODELİNİ YÜKLE ---
-print(f"Embedding modeli yükleniyor: {EMBEDDING_MODEL_NAME}")
-model = SentenceTransformer(EMBEDDING_MODEL_NAME, device="cpu", local_files_only=True)
-print("Model hazır.\n")
-
-# --- 5. CHROMADB'YE BAĞLAN, TEMİZ KOLEKSİYON ---
-client = chromadb.PersistentClient(path=CHROMA_DB_PATH)
-try:
-    client.delete_collection(name=COLLECTION_NAME)
-    print(f"Eski '{COLLECTION_NAME}' koleksiyonu silindi.")
-except Exception:
-    print(f"Yeni koleksiyon oluşturuluyor (eskisi yoktu).")
-
-collection = client.create_collection(
-    name=COLLECTION_NAME,
-    metadata={"hnsw:space": "cosine"},
-)
-print(f"'{COLLECTION_NAME}' koleksiyonu hazır.\n")
-
-# --- 6. METİNLERİ HAZIRLA + CHUNKING ---
-ids: list[str] = []
-documents_for_storage: list[str] = []
-texts_to_encode: list[str] = []
-metadatas: list[dict] = []
-
-chunked_count = 0
-skipped_empty = 0
-mulga_count = 0
-
-for item in all_items:
-    base_id = item.get("id") or f"{item.get('kaynak_kodu','UNK')}-m{item.get('birim_no','?')}"
-    embedding_text = item.get("embedding_text") or item.get("metin") or ""
-    if not embedding_text.strip():
-        skipped_empty += 1
-        continue
-
-    is_mulga = bool(item.get("mulga", False))
-    if is_mulga:
-        mulga_count += 1
-
-    # Ortak metadata
-    # Şema fallback'leri:
-    #   - tck_rag.json eski şema (madde_no, kanun) kullanır
-    #   - Yeni 4 dosya universal şema (birim_no, kaynak_kodu) kullanır
-    #   - id prefix'inden kaynak çıkarımı (tck-m125 → "TCK", cmk-m91 → "CMK")
-    item_id = str(item.get("id") or "")
-    id_prefix = item_id.split("-")[0].upper() if "-" in item_id else ""
-
-    kaynak_kodu = (
-        item.get("kaynak_kodu")
-        or (id_prefix if id_prefix in ("TCK", "CMK", "CGTIK", "TCK_GEREKCE", "TCK_DOKTRIN") else None)
-        or ("TCK" if item.get("kanun_no") == "5237" else None)
-        or "TCK"  # son çare default
-    )
-    base_meta = {
-        "kaynak_kodu": str(kaynak_kodu),
-        "kaynak_tipi": str(item.get("kaynak_tipi") or "kanun"),
-        "kaynak_adi": str(item.get("kaynak_adi") or item.get("kanun") or ""),
-        "kaynak_no": str(item.get("kaynak_no") or item.get("kanun_no") or ""),
-        # birim_no fallback: yeni şema → birim_no; eski şema → madde_no
-        "birim_no": str(item.get("birim_no") or item.get("madde_no") or ""),
-        "baslik": str(item.get("baslik") or "")[:200],
-        "konu": str(item.get("konu") or ""),
-        "kitap": str(item.get("kitap") or ""),
-        "kisim": str(item.get("kisim") or ""),
-        "bolum": str(item.get("bolum") or ""),
-        "hiyerarsi": str(item.get("hiyerarsi") or "")[:300],
-        "mulga": is_mulga,
-        "karakter_sayisi": int(item.get("karakter_sayisi") or len(embedding_text)),
-    }
-
-    # Chunking gerekli mi? (yalnızca uzun metinler)
-    parts = chunk_text(embedding_text, CHUNK_SIZE_CHARS, CHUNK_OVERLAP_CHARS) \
-        if len(embedding_text) > CHUNK_THRESHOLD_CHARS \
-        else [embedding_text]
-
-    if len(parts) > 1:
-        chunked_count += 1
-
-    for chunk_idx, chunk in enumerate(parts):
-        chunk_id = base_id if len(parts) == 1 else f"{base_id}-c{chunk_idx + 1}"
-        ids.append(chunk_id)
-        documents_for_storage.append(chunk)
-        texts_to_encode.append("passage: " + chunk)
-        # Chunk-level metadata
-        chunk_meta = dict(base_meta)
-        chunk_meta["chunk_no"] = chunk_idx + 1
-        chunk_meta["chunk_toplam"] = len(parts)
-        metadatas.append(chunk_meta)
-
-print(f"Boş atlanan kayıt: {skipped_empty}")
-print(f"Mülga kayıt (metadata'da işaretli): {mulga_count}")
-print(f"Chunking uygulanan kayıt: {chunked_count}")
-print(f"Indekslenecek toplam doküman: {len(ids)}\n")
-
-# --- 7. TOPLU EMBEDDİNG (BATCH) ---
-print(f"{len(texts_to_encode)} doküman vektörleştiriliyor...")
-embeddings = model.encode(
-    texts_to_encode,
-    batch_size=BATCH_SIZE,
-    show_progress_bar=True,
-    convert_to_numpy=True,
-    normalize_embeddings=True,
-).tolist()
-print("Vektörleştirme tamamlandı.\n")
-
-# --- 8. CHROMADB'YE EKLE (parça parça, hafıza için) ---
-print("Veriler ChromaDB'ye yazılıyor...")
-ADD_BATCH = 1000
-for start in range(0, len(ids), ADD_BATCH):
-    end = min(start + ADD_BATCH, len(ids))
-    collection.add(
-        ids=ids[start:end],
-        embeddings=embeddings[start:end],
-        documents=documents_for_storage[start:end],
-        metadatas=metadatas[start:end],
-    )
-print(f"{collection.count()} doküman başarıyla kaydedildi.\n")
-
-# --- 9. DOĞRULAMA TESTLERİ ---
-print("=" * 70)
-print("DOĞRULAMA TESTLERİ (mülga maddeler hariç)")
-print("=" * 70)
-test_sorulari = [
+KONTROL_SORULARI = [
     ("Hırsızlık suçunun cezası nedir?", "TCK", 141),
     ("Birine hakaret ettim, cezası ne olur?", "TCK", 125),
     ("Şantaj nedir?", "TCK", 107),
     ("Tutuklama nedenleri nelerdir?", "CMK", 100),
     ("Yakalama nasıl yapılır?", "CMK", 90),
-    ("Koşullu salıverme şartları?", "CGTIK", None),  # ne bulduğunu görelim
+    ("Koşullu salıverme şartları?", "CGTIK", None),
 ]
-for soru, beklenen_kaynak, beklenen_no in test_sorulari:
-    vek = model.encode("query: " + soru, normalize_embeddings=True).tolist()
-    sonuc = collection.query(
-        query_embeddings=[vek],
-        n_results=5,
-        where={"mulga": False},
-    )
-    bulunanlar = [
-        (m.get("kaynak_kodu"), m.get("birim_no"), m.get("baslik", "")[:40])
-        for m in sonuc["metadatas"][0]
-    ]
-    if beklenen_no is None:
-        isaret = "?"
-    else:
-        beklenen_str = str(beklenen_no)
-        match = any(k == beklenen_kaynak and b == beklenen_str for k, b, _ in bulunanlar)
-        isaret = "✓" if match else "✗"
-    print(f"\n{isaret} Soru: {soru}")
-    print(f"   Beklenen: {beklenen_kaynak} {beklenen_no}")
-    for k, b, ba in bulunanlar:
-        print(f"   {k} m.{b} — {ba}")
 
-print("\n✓ Multi-corpus indeksleme tamamlandı. FastAPI'yi başlatabilirsin.")
+
+def ayarlari_kontrol_et():
+    zorunlu = {
+        "DATASETS_PATHS": VERI_DOSYALARI,
+        "CHROMA_DB_PATH": CHROMA_YOLU,
+        "COLLECTION_NAME": KOLEKSIYON_ADI,
+    }
+    eksikler = [ad for ad, deger in zorunlu.items() if not deger]
+    if eksikler:
+        raise RuntimeError(f"Eksik .env değişkenleri: {', '.join(eksikler)}")
+
+
+def metni_parcala(metin: str, parca_uzunlugu: int, ortusme: int) -> list[str]:
+    """Kayan pencere ile parcalar; mumkunse nokta veya satir sonunda keser."""
+    if len(metin) <= parca_uzunlugu:
+        return [metin]
+
+    parcalar = []
+    baslangic = 0
+    toplam = len(metin)
+    while baslangic < toplam:
+        bitis = min(baslangic + parca_uzunlugu, toplam)
+
+        if bitis < toplam:
+            son_nokta = metin.rfind(".", baslangic, bitis)
+            son_satir = metin.rfind("\n", baslangic, bitis)
+            kesme_yeri = max(son_nokta, son_satir)
+            if kesme_yeri > baslangic + parca_uzunlugu // 2:
+                bitis = kesme_yeri + 1
+
+        parcalar.append(metin[baslangic:bitis].strip())
+        if bitis >= toplam:
+            break
+        baslangic = bitis - ortusme
+
+    return [parca for parca in parcalar if parca]
+
+
+def kayitlari_oku() -> list[dict]:
+    print("=" * 70)
+    print(f"INDEKSLEME — {len(VERI_DOSYALARI)} kaynak yüklenecek")
+    print("=" * 70)
+
+    tum_kayitlar = []
+    for yol in VERI_DOSYALARI:
+        if not os.path.isfile(yol):
+            print(f"  UYARI: {yol} bulunamadı, atlandı.")
+            continue
+        with open(yol, "r", encoding="utf-8") as dosya:
+            kayitlar = json.load(dosya)
+        print(f"  {os.path.basename(yol)}: {len(kayitlar)} kayıt")
+        tum_kayitlar.extend(kayitlar)
+
+    print(f"\nToplam {len(tum_kayitlar)} ham kayıt yüklendi.\n")
+    return tum_kayitlar
+
+
+def kaynak_kodunu_bul(kayit: dict) -> str:
+    """Yeni semada kaynak_kodu vardir; eski TCK semasinda id onekinden veya kanun_no'dan bulunur."""
+    if kayit.get("kaynak_kodu"):
+        return str(kayit["kaynak_kodu"])
+
+    kimlik = str(kayit.get("id") or "")
+    onek = kimlik.split("-")[0].upper() if "-" in kimlik else ""
+    if onek in BILINEN_KAYNAKLAR:
+        return onek
+
+    return "TCK"
+
+
+def metadata_olustur(kayit: dict, metin: str) -> dict:
+    """ChromaDB metadata'si. Eski sema (madde_no, kanun) ve yeni sema (birim_no, kaynak_adi) desteklenir."""
+    return {
+        "kaynak_kodu": kaynak_kodunu_bul(kayit),
+        "kaynak_tipi": str(kayit.get("kaynak_tipi") or "kanun"),
+        "kaynak_adi": str(kayit.get("kaynak_adi") or kayit.get("kanun") or ""),
+        "kaynak_no": str(kayit.get("kaynak_no") or kayit.get("kanun_no") or ""),
+        "birim_no": str(kayit.get("birim_no") or kayit.get("madde_no") or ""),
+        "baslik": str(kayit.get("baslik") or "")[:200],
+        "konu": str(kayit.get("konu") or ""),
+        "kitap": str(kayit.get("kitap") or ""),
+        "kisim": str(kayit.get("kisim") or ""),
+        "bolum": str(kayit.get("bolum") or ""),
+        "hiyerarsi": str(kayit.get("hiyerarsi") or "")[:300],
+        "mulga": bool(kayit.get("mulga", False)),
+        "karakter_sayisi": int(kayit.get("karakter_sayisi") or len(metin)),
+    }
+
+
+def belgeleri_hazirla(kayitlar: list[dict]) -> dict[str, list]:
+    """Kayitlari ChromaDB'ye yazilacak kimlik, metin ve metadata listelerine cevirir."""
+    belgeler = {"kimlikler": [], "metinler": [], "vektor_metinleri": [], "metadatalar": []}
+    bos_kayit = 0
+    mulga_kayit = 0
+    parcalanan_kayit = 0
+
+    for kayit in kayitlar:
+        metin = kayit.get("embedding_text") or kayit.get("metin") or ""
+        if not metin.strip():
+            bos_kayit += 1
+            continue
+
+        if kayit.get("mulga", False):
+            mulga_kayit += 1
+
+        kaynak = kayit.get("kaynak_kodu", "UNK")
+        numara = kayit.get("birim_no", "?")
+        temel_kimlik = kayit.get("id") or f"{kaynak}-m{numara}"
+        metadata = metadata_olustur(kayit, metin)
+
+        if len(metin) > PARCALAMA_ESIGI:
+            parcalar = metni_parcala(metin, PARCA_UZUNLUGU, PARCA_ORTUSMESI)
+        else:
+            parcalar = [metin]
+
+        if len(parcalar) > 1:
+            parcalanan_kayit += 1
+
+        for sira, parca in enumerate(parcalar, start=1):
+            if len(parcalar) == 1:
+                kimlik = temel_kimlik
+            else:
+                kimlik = f"{temel_kimlik}-c{sira}"
+
+            belgeler["kimlikler"].append(kimlik)
+            belgeler["metinler"].append(parca)
+            belgeler["vektor_metinleri"].append("passage: " + parca)
+            belgeler["metadatalar"].append({**metadata, "chunk_no": sira, "chunk_toplam": len(parcalar)})
+
+    print(f"Boş atlanan kayıt: {bos_kayit}")
+    print(f"Mülga kayıt (metadata'da işaretli): {mulga_kayit}")
+    print(f"Chunking uygulanan kayıt: {parcalanan_kayit}")
+    print(f"Indekslenecek toplam doküman: {len(belgeler['kimlikler'])}\n")
+    return belgeler
+
+
+def bos_koleksiyon_olustur():
+    istemci = chromadb.PersistentClient(path=CHROMA_YOLU)
+    try:
+        istemci.delete_collection(name=KOLEKSIYON_ADI)
+        print(f"Eski '{KOLEKSIYON_ADI}' koleksiyonu silindi.")
+    except Exception:
+        print("Yeni koleksiyon oluşturuluyor (eskisi yoktu).")
+
+    koleksiyon = istemci.create_collection(name=KOLEKSIYON_ADI, metadata={"hnsw:space": "cosine"})
+    print(f"'{KOLEKSIYON_ADI}' koleksiyonu hazır.\n")
+    return koleksiyon
+
+
+def koleksiyona_yaz(koleksiyon, belgeler: dict, vektorler: list):
+    print("Veriler ChromaDB'ye yazılıyor...")
+    toplam = len(belgeler["kimlikler"])
+    for baslangic in range(0, toplam, YAZMA_GRUP_BOYUTU):
+        bitis = min(baslangic + YAZMA_GRUP_BOYUTU, toplam)
+        koleksiyon.add(
+            ids=belgeler["kimlikler"][baslangic:bitis],
+            embeddings=vektorler[baslangic:bitis],
+            documents=belgeler["metinler"][baslangic:bitis],
+            metadatas=belgeler["metadatalar"][baslangic:bitis],
+        )
+    print(f"{koleksiyon.count()} doküman başarıyla kaydedildi.\n")
+
+
+def kontrol_aramasi_yap(model, koleksiyon):
+    print("=" * 70)
+    print("DOĞRULAMA TESTLERİ (mülga maddeler hariç)")
+    print("=" * 70)
+
+    for soru, beklenen_kaynak, beklenen_no in KONTROL_SORULARI:
+        vektor = model.encode("query: " + soru, normalize_embeddings=True).tolist()
+        sonuc = koleksiyon.query(query_embeddings=[vektor], n_results=5, where={"mulga": False})
+
+        bulunanlar = []
+        for meta in sonuc["metadatas"][0]:
+            bulunanlar.append((meta.get("kaynak_kodu"), meta.get("birim_no"), meta.get("baslik", "")[:40]))
+
+        if beklenen_no is None:
+            isaret = "?"
+        else:
+            bulundu = any(
+                kaynak == beklenen_kaynak and numara == str(beklenen_no)
+                for kaynak, numara, _ in bulunanlar
+            )
+            isaret = "✓" if bulundu else "✗"
+
+        print(f"\n{isaret} Soru: {soru}")
+        print(f"   Beklenen: {beklenen_kaynak} {beklenen_no}")
+        for kaynak, numara, baslik in bulunanlar:
+            print(f"   {kaynak} m.{numara} — {baslik}")
+
+
+def main():
+    ayarlari_kontrol_et()
+    kayitlar = kayitlari_oku()
+
+    print(f"Embedding modeli yükleniyor: {EMBEDDING_MODELI}")
+    model = SentenceTransformer(EMBEDDING_MODELI, device="cpu", local_files_only=True)
+    print("Model hazır.\n")
+
+    koleksiyon = bos_koleksiyon_olustur()
+    belgeler = belgeleri_hazirla(kayitlar)
+
+    print(f"{len(belgeler['vektor_metinleri'])} doküman vektörleştiriliyor...")
+    vektorler = model.encode(
+        belgeler["vektor_metinleri"],
+        batch_size=VEKTOR_GRUP_BOYUTU,
+        show_progress_bar=True,
+        convert_to_numpy=True,
+        normalize_embeddings=True,
+    ).tolist()
+    print("Vektörleştirme tamamlandı.\n")
+
+    koleksiyona_yaz(koleksiyon, belgeler, vektorler)
+    kontrol_aramasi_yap(model, koleksiyon)
+    print("\n✓ Multi-corpus indeksleme tamamlandı. FastAPI'yi başlatabilirsin.")
+
+
+if __name__ == "__main__":
+    main()
