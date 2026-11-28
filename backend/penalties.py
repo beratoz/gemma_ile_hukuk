@@ -1,165 +1,204 @@
-"""Ceza tablosu ve ceza aralığı doğrulaması (yalnızca standart kütüphane).
+"""Ceza tablosu ve ceza araligi kontrolu (yalnizca standart kutuphane).
 
-1) Kanun metinlerinden fıkra bazında ceza/şikâyet cümlelerini çıkarır; mütalaa
-   çağrısına kısa bir "CEZA VE ŞİKÂYET TABLOSU" olarak eklenir. Böylece model
-   aralığı ezberden yazmak yerine kaynaktan alır ve nitelikli/hafif halleri
-   (ör. TCK 86/2, 86/3) ayrı ayrı görür.
-2) Üretilen yanıttaki "X'den Y'ye kadar" aralıklarını sayısallaştırıp kaynak
-   metinlerdeki aralıklarla karşılaştırır; kaynakta olmayanları işaretler.
+1) Kanun metinlerinden fikra bazinda ceza ve sikayet cumlelerini cikarir.
+   Bu tablo mutalaa istegine eklenir; model araligi ezberden yazmak yerine
+   kaynaktan alir ve hafif/nitelikli halleri (or. TCK 86/2) ayri gorur.
+2) Yanittaki "X'den Y'ye kadar" araliklarini gun sayisina cevirip kaynak
+   metinlerdeki araliklarla karsilastirir; kaynakta olmayanlari isaretler.
 """
 
 from __future__ import annotations
 
 import re
 
-PENALTY_SOURCES = ("TCK",)
-MAX_SENTENCE_CHARS = 170
-MAX_LINES_PER_ARTICLE = 5
-MAX_TABLE_CHARS = 1800
+CEZA_KAYNAKLARI = ("TCK",)
+MAKS_CUMLE_UZUNLUGU = 170
+MADDE_BASINA_MAKS_SATIR = 5
+MAKS_TABLO_UZUNLUGU = 1800
 
-_KEYWORDS = re.compile(
+CEZA_KELIMELERI = re.compile(
     r"hapis|adl[îi] para|artırılır|indirilir|şik[âa]yet|cezalandırılır|hükmolunur|ceza verilmez",
     re.IGNORECASE,
 )
-_AMENDMENT = re.compile(r"\((?:Ek|Değişik|Mülga|İptal)[^)]*\)", re.IGNORECASE)
-_FOOTNOTE = re.compile(r"(?<=[a-zçğıöşü,.;)])\d{1,3}(?=\s|$)")
-_FIKRA = re.compile(r"(?:^|\n|\s)\((\d{1,2})\)\s")
+DEGISIKLIK_NOTU = re.compile(r"\((?:Ek|Değişik|Mülga|İptal)[^)]*\)", re.IGNORECASE)
+CIKARILMIS_IBARE = re.compile(r"\(\.\.\.\)\s*\d{0,3}")
+DIPNOT_NUMARASI = re.compile(r"(?<=[a-zçğıöşü,.;)])\d{1,3}(?=\s|$)")
+FIKRA_NUMARASI = re.compile(r"(?:^|\n|\s)\((\d{1,2})\)\s")
+CUMLE_SONU = re.compile(r"(?<=[.;])\s+(?=[A-ZÇĞİÖŞÜ(])")
 
 
-def _clean(text: str) -> str:
-    text = _AMENDMENT.sub("", text)
-    text = re.sub(r"\(\.\.\.\)\s*\d{0,3}", "", text)
-    text = _FOOTNOTE.sub("", text)
-    return re.sub(r"\s+", " ", text).strip()
+def metni_temizle(metin: str) -> str:
+    """Degisiklik notlarini, "(...)" ibarelerini ve dipnot numaralarini siler."""
+    metin = DEGISIKLIK_NOTU.sub("", metin)
+    metin = CIKARILMIS_IBARE.sub("", metin)
+    metin = DIPNOT_NUMARASI.sub("", metin)
+    metin = re.sub(r"\s+", " ", metin)
+    return metin.strip()
 
 
-def _body(document: str) -> str:
-    """Embedding başlığını ("... Madde X / Başlık / Konu") at, kanun metnini döndür."""
-    parts = document.split("\n\n", 1)
-    if len(parts) == 2 and parts[0].count("\n") <= 3 and "Madde" in parts[0]:
-        return parts[1]
-    return document
+def kanun_metni(belge: str) -> str:
+    """Belgenin basindaki "Madde X / Baslik / Konu" satirlarini atar."""
+    parcalar = belge.split("\n\n", 1)
+    if len(parcalar) == 2:
+        ust_bilgi = parcalar[0]
+        if ust_bilgi.count("\n") <= 3 and "Madde" in ust_bilgi:
+            return parcalar[1]
+    return belge
 
 
-def _fikralar(text: str) -> list[tuple[str, str]]:
-    matches = list(_FIKRA.finditer(text))
-    if not matches:
-        return [("", text)]
-    result = []
-    for index, match in enumerate(matches):
-        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
-        result.append((match.group(1), text[match.end():end]))
-    return result
+def fikralara_ayir(metin: str) -> list[tuple[str, str]]:
+    """Metni "(1) ... (2) ..." fikralarina ayirir: [("1", metin), ("2", metin)]."""
+    eslesmeler = list(FIKRA_NUMARASI.finditer(metin))
+    if not eslesmeler:
+        return [("", metin)]
+
+    fikralar = []
+    for sira, eslesme in enumerate(eslesmeler):
+        if sira + 1 < len(eslesmeler):
+            bitis = eslesmeler[sira + 1].start()
+        else:
+            bitis = len(metin)
+        fikralar.append((eslesme.group(1), metin[eslesme.end():bitis]))
+    return fikralar
 
 
-def _penalty_sentences(fikra_text: str) -> list[str]:
-    sentences = re.split(r"(?<=[.;])\s+(?=[A-ZÇĞİÖŞÜ(])", _clean(fikra_text))
-    picked = []
-    for sentence in sentences:
-        if not _KEYWORDS.search(sentence):
+def ceza_cumleleri(fikra_metni: str) -> list[str]:
+    """Fikradaki ceza veya sikayet iceren cumleleri dondurur."""
+    cumleler = CUMLE_SONU.split(metni_temizle(fikra_metni))
+
+    secilenler = []
+    for cumle in cumleler:
+        if not CEZA_KELIMELERI.search(cumle):
             continue
-        if len(sentence) > MAX_SENTENCE_CHARS:
-            sentence = "…" + sentence[-MAX_SENTENCE_CHARS:].split(" ", 1)[-1]
-        picked.append(sentence)
-    return picked
+        if len(cumle) > MAKS_CUMLE_UZUNLUGU:
+            son_kisim = cumle[-MAKS_CUMLE_UZUNLUGU:]
+            cumle = "…" + son_kisim.split(" ", 1)[-1]
+        secilenler.append(cumle)
+    return secilenler
 
 
-def build_penalty_index(records: dict) -> dict[str, list[str]]:
-    """ChromaDB kayıtlarından {"TCK 86": ["86/1: ...", "86/2: ..."]} indeksi kurar.
+def ceza_indeksi_olustur(kayitlar: dict) -> dict[str, list[str]]:
+    """ChromaDB kayitlarindan {"TCK 86": ["86/1: ...", "86/2: ..."]} indeksi kurar.
 
-    Parçalanmış (chunk) maddeler sırayla birleştirilir; örtüşmeden doğan
-    tekrar cümleler elenir.
+    Parcalanmis maddeler sirayla birlestirilir; tekrar eden cumleler elenir.
     """
-    grouped: dict[str, list[tuple[int, str]]] = {}
-    for doc, meta in zip(records.get("documents", []), records.get("metadatas", [])):
+    madde_parcalari: dict[str, list[tuple[int, str]]] = {}
+    for belge, meta in zip(kayitlar.get("documents", []), kayitlar.get("metadatas", [])):
         meta = meta or {}
-        source = meta.get("kaynak_kodu") or "TCK"
-        number = str(meta.get("birim_no") or meta.get("madde_no") or "")
-        if source not in PENALTY_SOURCES or not number or meta.get("mulga") or not doc:
+        kaynak = meta.get("kaynak_kodu") or "TCK"
+        numara = str(meta.get("birim_no") or meta.get("madde_no") or "")
+
+        if kaynak not in CEZA_KAYNAKLARI:
             continue
-        grouped.setdefault(f"{source} {number}", []).append((int(meta.get("chunk_no") or 1), doc))
+        if not numara or meta.get("mulga") or not belge:
+            continue
 
-    index: dict[str, list[str]] = {}
-    for key, chunks in grouped.items():
-        number = key.split(" ", 1)[1]
-        text = " ".join(_body(doc) if i == 0 else doc for i, (_, doc) in enumerate(sorted(chunks)))
-        lines, seen = [], set()
-        for fikra_no, fikra_text in _fikralar(text):
-            for sentence in _penalty_sentences(fikra_text):
-                if sentence in seen:
+        parca_no = int(meta.get("chunk_no") or 1)
+        madde_parcalari.setdefault(f"{kaynak} {numara}", []).append((parca_no, belge))
+
+    indeks: dict[str, list[str]] = {}
+    for anahtar, parcalar in madde_parcalari.items():
+        numara = anahtar.split(" ", 1)[1]
+
+        metinler = []
+        for sira, (_, belge) in enumerate(sorted(parcalar)):
+            metinler.append(kanun_metni(belge) if sira == 0 else belge)
+        tam_metin = " ".join(metinler)
+
+        satirlar = []
+        gorulen_cumleler = set()
+        for fikra_no, fikra_metni in fikralara_ayir(tam_metin):
+            for cumle in ceza_cumleleri(fikra_metni):
+                if cumle in gorulen_cumleler:
                     continue
-                seen.add(sentence)
-                label = f"{number}/{fikra_no}" if fikra_no else number
-                lines.append(f"{label}: {sentence}")
-        if lines:
-            index[key] = lines
-    return index
+                gorulen_cumleler.add(cumle)
+                etiket = f"{numara}/{fikra_no}" if fikra_no else numara
+                satirlar.append(f"{etiket}: {cumle}")
+
+        if satirlar:
+            indeks[anahtar] = satirlar
+    return indeks
 
 
-def penalty_table(refs: list[str], index: dict[str, list[str]]) -> str:
-    """Bulunan maddeler için kısa ceza tablosu; yoksa boş metin."""
-    lines, used = [], 0
-    for ref in dict.fromkeys(refs):
-        for line in index.get(ref, [])[:MAX_LINES_PER_ARTICLE]:
-            entry = f"- {ref.split(' ', 1)[0]} {line}"
-            if used + len(entry) > MAX_TABLE_CHARS:
+def ceza_tablosu(referanslar: list[str], indeks: dict[str, list[str]]) -> str:
+    """Bulunan maddeler icin kisa ceza tablosu; tablo bossa bos metin."""
+    satirlar = []
+    kullanilan_uzunluk = 0
+    for referans in dict.fromkeys(referanslar):
+        kaynak = referans.split(" ", 1)[0]
+        for satir in indeks.get(referans, [])[:MADDE_BASINA_MAKS_SATIR]:
+            tablo_satiri = f"- {kaynak} {satir}"
+            if kullanilan_uzunluk + len(tablo_satiri) > MAKS_TABLO_UZUNLUGU:
                 continue
-            lines.append(entry)
-            used += len(entry)
-    if not lines:
+            satirlar.append(tablo_satiri)
+            kullanilan_uzunluk += len(tablo_satiri)
+
+    if not satirlar:
         return ""
-    return "--- CEZA VE ŞİKÂYET TABLOSU (kanun metninden, fıkra bazında) ---\n" + "\n".join(lines) + "\n\n"
+
+    baslik = "--- CEZA VE ŞİKÂYET TABLOSU (kanun metninden, fıkra bazında) ---"
+    return baslik + "\n" + "\n".join(satirlar) + "\n\n"
 
 
-# --- Ceza aralığı doğrulaması ---
-_NUMBERS = {
+SAYILAR = {
     "bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8,
     "dokuz": 9, "on": 10, "yirmi": 20, "otuz": 30, "kırk": 40, "elli": 50,
 }
-_NUM = r"(?:\d+|" + "|".join(sorted(_NUMBERS, key=len, reverse=True)) + r")"
-_AMOUNT = rf"(?:{_NUM}\s+)+(?:yıl|ay|gün)(?:\s+(?:{_NUM}\s+)+(?:yıl|ay|gün))?"
-_RANGE = re.compile(
-    rf"(?<![\wçğıöşü])({_AMOUNT})(?:dan|den|tan|ten)\s+({_AMOUNT})(?:a|e|ya|ye)\s+kadar",
+BIRIM_GUN = {"yıl": 360, "ay": 30, "gün": 1}
+
+SAYI = r"(?:\d+|" + "|".join(sorted(SAYILAR, key=len, reverse=True)) + r")"
+SURE = rf"(?:{SAYI}\s+)+(?:yıl|ay|gün)(?:\s+(?:{SAYI}\s+)+(?:yıl|ay|gün))?"
+ARALIK_DESENI = re.compile(
+    rf"(?<![\wçğıöşü])({SURE})(?:dan|den|tan|ten)\s+({SURE})(?:a|e|ya|ye)\s+kadar",
     re.IGNORECASE,
 )
-_UNIT_DAYS = {"yıl": 360, "ay": 30, "gün": 1}
 
 
-def _to_days(amount: str) -> int:
-    total, current = 0, 0
-    for token in re.findall(rf"{_NUM}|yıl|ay|gün", amount.lower()):
-        if token in _UNIT_DAYS:
-            total += (current or 1) * _UNIT_DAYS[token]
-            current = 0
+def gune_cevir(sure: str) -> int:
+    """"bir yıl altı ay" -> 540 (yil 360, ay 30 gun sayilir)."""
+    toplam_gun = 0
+    sayi = 0
+    for kelime in re.findall(rf"{SAYI}|yıl|ay|gün", sure.lower()):
+        if kelime in BIRIM_GUN:
+            toplam_gun += (sayi or 1) * BIRIM_GUN[kelime]
+            sayi = 0
+        elif kelime.isdigit():
+            sayi += int(kelime)
         else:
-            current += int(token) if token.isdigit() else _NUMBERS[token]
-    return total
+            sayi += SAYILAR[kelime]
+    return toplam_gun
 
 
-def find_ranges(text: str) -> list[tuple[str, tuple[int, int]]]:
-    """Metindeki ceza aralıkları: [("üç aydan iki yıla kadar", (90, 720)), ...]"""
-    normalized = text.replace(" ", " ")
-    return [
-        (match.group(0), (_to_days(match.group(1)), _to_days(match.group(2))))
-        for match in _RANGE.finditer(normalized)
-    ]
+def araliklari_bul(metin: str) -> list[tuple[str, tuple[int, int]]]:
+    """Metindeki ceza araliklari: [("üç aydan iki yıla kadar", (90, 720)), ...]"""
+    metin = metin.replace(" ", " ")
+
+    araliklar = []
+    for eslesme in ARALIK_DESENI.finditer(metin):
+        alt_sinir = gune_cevir(eslesme.group(1))
+        ust_sinir = gune_cevir(eslesme.group(2))
+        araliklar.append((eslesme.group(0), (alt_sinir, ust_sinir)))
+    return araliklar
 
 
-def unsupported_ranges(answer: str, sources: str) -> list[str]:
-    """Yanıtta geçen ama kaynak metinlerde karşılığı olmayan aralıklar."""
-    allowed = {value for _, value in find_ranges(sources)}
-    missing = []
-    for phrase, value in find_ranges(answer):
-        if value not in allowed and phrase not in missing:
-            missing.append(phrase)
-    return missing
+def kaynaksiz_araliklar(yanit: str, kaynaklar: str) -> list[str]:
+    """Yanitta gecen ama kaynak metinlerde karsiligi olmayan araliklar."""
+    kaynaktaki_araliklar = {deger for _, deger in araliklari_bul(kaynaklar)}
+
+    eksikler = []
+    for ifade, deger in araliklari_bul(yanit):
+        if deger not in kaynaktaki_araliklar and ifade not in eksikler:
+            eksikler.append(ifade)
+    return eksikler
 
 
-def range_warning(missing: list[str]) -> str:
-    if not missing:
+def aralik_uyarisi(eksikler: list[str]) -> str:
+    """Kaynaksiz araliklar icin yanitin sonuna eklenecek uyari metni."""
+    if not eksikler:
         return ""
-    listed = "; ".join(f"“{phrase}”" for phrase in missing[:5])
+
+    liste = "; ".join(f"“{ifade}”" for ifade in eksikler[:5])
     return (
         "\n\n> ⚠️ Otomatik kontrol: Şu ceza aralıkları verilen kaynak metinlerde bulunamadı: "
-        f"{listed}. Bu aralıkları ilgili kanun maddesinin güncel metninden doğrulayın."
+        f"{liste}. Bu aralıkları ilgili kanun maddesinin güncel metninden doğrulayın."
     )

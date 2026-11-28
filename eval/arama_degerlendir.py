@@ -1,12 +1,16 @@
-"""Arama (retrieval) ölçümü: eval/vakalar.json'daki beklenen maddeler bulunuyor mu?
+"""Arama olcumu: eval/vakalar.json'daki beklenen maddeler bulunuyor mu?
 
-Kullanım (proje kökünden, FastAPI kapalıyken veya açıkken):
-    python eval/arama_degerlendir.py          # LLM'siz: soru + ontoloji (halk dili) kavramları
-    python eval/arama_degerlendir.py --llm    # Aşama 1'i LM Studio ile çalıştırır (gerçek pipeline'a daha yakın)
+Kullanim (proje kokunden):
+    python eval/arama_degerlendir.py          # LLM'siz: soru + halk dili sozlugu kavramlari
+    python eval/arama_degerlendir.py --llm    # Asama 1'i LM Studio ile calistirir
 
-"beklenen": her grup için en az bir maddenin ilk N_RESULTS içinde olması gerekir (zorunlu).
-"ek": olması iyi olan maddeler; skora ayrı raporlanır.
-Hukuki doğruluğu değil, modele doğru kaynağın gidip gitmediğini ölçer.
+vakalar.json'da:
+  "beklenen": zorunlu madde gruplari. Her gruptan en az bir madde bulunmali.
+              [["TCK 141", "TCK 142"]] -> 141 VEYA 142 yeterli
+              [["TCK 125"], ["TCK 86"]] -> 125 VE 86 ikisi de bulunmali
+  "ek":       olmasi iyi olan maddeler; ayri raporlanir.
+
+Hukuki dogrulugu degil, modele dogru kaynagin gidip gitmedigini olcer.
 """
 
 import argparse
@@ -16,9 +20,9 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "backend"))
-os.chdir(ROOT)
+PROJE_KOKU = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJE_KOKU / "backend"))
+os.chdir(PROJE_KOKU)
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("ANONYMIZED_TELEMETRY", "False")
 
@@ -26,54 +30,81 @@ import chromadb  # noqa: E402
 from openai import AsyncOpenAI  # noqa: E402
 from sentence_transformers import SentenceTransformer  # noqa: E402
 
-import main  # noqa: E402  (backend/main.py: .env doğrulaması ve yardımcı fonksiyonlar)
-from penalties import build_penalty_index, penalty_table  # noqa: E402
-from retrieval import BM25Index, _retrieve_articles  # noqa: E402
+import config  # noqa: E402
+from penalties import ceza_indeksi_olustur, ceza_tablosu  # noqa: E402
+from pipeline import DilModeli, halk_dili_kavramlari, halk_dili_sozlugu_yukle, kavramlari_cikar  # noqa: E402
+from retrieval import BM25Indeksi, maddeleri_bul  # noqa: E402
 
 
-def covered(groups, refs):
-    return [any(key in refs for key in group) for group in groups]
+def gruplari_kontrol_et(gruplar: list[list[str]], bulunanlar: list[str]) -> list[bool]:
+    """Her grup icin: gruptaki maddelerden en az biri bulundu mu?"""
+    sonuclar = []
+    for grup in gruplar:
+        bulundu = any(madde in bulunanlar for madde in grup)
+        sonuclar.append(bulundu)
+    return sonuclar
 
 
-async def run(use_llm: bool):
-    cases = json.loads((ROOT / "eval" / "vakalar.json").read_text(encoding="utf-8"))
-    model = SentenceTransformer(main.EMBEDDING_MODEL_NAME, device="cpu", local_files_only=True)
-    collection = chromadb.PersistentClient(path=main.CHROMA_DB_PATH).get_collection(main.COLLECTION_NAME)
-    records = collection.get(where={"mulga": False}, include=["documents", "metadatas"])
-    lexical, penalties = BM25Index(records), build_penalty_index(records)
-    halk = {}
-    if main.ONTOLOGY_PATH and os.path.isfile(main.ONTOLOGY_PATH):
-        halk = main._build_halk_dili_index(json.loads(Path(main.ONTOLOGY_PATH).read_text(encoding="utf-8")))
-    llm = AsyncOpenAI(base_url=main.LM_STUDIO_BASE_URL, api_key=main.LM_STUDIO_API_KEY, timeout=120) if use_llm else None
+def yuzde(bulunan: int, toplam: int) -> str:
+    return f"{bulunan}/{toplam} = {bulunan / max(1, toplam):.0%}"
 
-    required_hits = required_total = extra_hits = extra_total = 0
-    for case in cases:
-        if llm:
-            concepts, _ = await main._extract_concepts(case["soru"], llm, halk, allow_clarification=False)
+
+async def olc(llm_kullan: bool):
+    vakalar = json.loads((PROJE_KOKU / "eval" / "vakalar.json").read_text(encoding="utf-8"))
+
+    embedding_modeli = SentenceTransformer(config.EMBEDDING_MODELI, device="cpu", local_files_only=True)
+    koleksiyon = chromadb.PersistentClient(path=config.CHROMA_YOLU).get_collection(config.KOLEKSIYON_ADI)
+    kayitlar = koleksiyon.get(where={"mulga": False}, include=["documents", "metadatas"])
+    bm25_indeksi = BM25Indeksi(kayitlar)
+    ceza_indeksi = ceza_indeksi_olustur(kayitlar)
+    halk_dili_sozlugu = halk_dili_sozlugu_yukle(config.ONTOLOJI_YOLU)
+
+    istemci = None
+    dil_modeli = None
+    if llm_kullan:
+        istemci = AsyncOpenAI(base_url=config.LM_STUDIO_ADRESI, api_key=config.LM_STUDIO_ANAHTARI, timeout=120)
+        dil_modeli = DilModeli(istemci, config.MODEL_ADI)
+
+    zorunlu_sonuclar = []
+    ek_sonuclar = []
+    for vaka in vakalar:
+        soru = vaka["soru"]
+        if dil_modeli:
+            kavramlar, _ = await kavramlari_cikar(soru, dil_modeli, halk_dili_sozlugu, ek_soru_izni=False)
         else:
-            concepts = main._expand_with_halk_dili(case["soru"], halk)
-        refs, _, _ = _retrieve_articles(case["soru"], model, collection, main.N_RESULTS, concepts, lexical)
-        required = covered(case["beklenen"], refs)
-        extra = covered(case.get("ek", []), refs)
-        required_hits += sum(required)
-        required_total += len(required)
-        extra_hits += sum(extra)
-        extra_total += len(extra)
-        table = bool(penalty_table(refs, penalties))
-        missing = [" / ".join(group) for group, ok in zip(case["beklenen"], required) if not ok]
-        mark = "✓" if all(required) else "✗"
-        print(f"{mark} {case['id']:<26} tablo={'var' if table else 'yok':<3} eksik={missing or '-'}")
-        print(f"    kavramlar={concepts}")
-        print(f"    bulunan={refs}")
-    if llm:
-        await llm.close()
+            kavramlar = halk_dili_kavramlari(soru, halk_dili_sozlugu)
+
+        bulunanlar, _, _ = maddeleri_bul(
+            soru, embedding_modeli, koleksiyon, config.KAYNAK_SAYISI, kavramlar, bm25_indeksi,
+        )
+
+        zorunlu = gruplari_kontrol_et(vaka["beklenen"], bulunanlar)
+        ek = gruplari_kontrol_et(vaka.get("ek", []), bulunanlar)
+        zorunlu_sonuclar.extend(zorunlu)
+        ek_sonuclar.extend(ek)
+
+        eksik_gruplar = []
+        for grup, bulundu in zip(vaka["beklenen"], zorunlu):
+            if not bulundu:
+                eksik_gruplar.append(" / ".join(grup))
+
+        isaret = "✓" if all(zorunlu) else "✗"
+        tablo = "var" if ceza_tablosu(bulunanlar, ceza_indeksi) else "yok"
+        eksik = ", ".join(eksik_gruplar) or "-"
+        print(f"{isaret} {vaka['id']:<26} tablo={tablo:<3} eksik={eksik}")
+        print(f"    kavramlar={kavramlar}")
+        print(f"    bulunan={bulunanlar}")
+
+    if istemci:
+        await istemci.close()
+
     print("\n" + "=" * 70)
-    print(f"Zorunlu kapsama: {required_hits}/{required_total} = {required_hits / max(1, required_total):.0%}")
-    if extra_total:
-        print(f"Ek (olması iyi) kapsama: {extra_hits}/{extra_total} = {extra_hits / max(1, extra_total):.0%}")
+    print(f"Zorunlu kapsama: {yuzde(sum(zorunlu_sonuclar), len(zorunlu_sonuclar))}")
+    if ek_sonuclar:
+        print(f"Ek (olması iyi) kapsama: {yuzde(sum(ek_sonuclar), len(ek_sonuclar))}")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--llm", action="store_true", help="Kavram çıkarmayı LM Studio ile yap")
-    asyncio.run(run(parser.parse_args().llm))
+    ayristirici = argparse.ArgumentParser()
+    ayristirici.add_argument("--llm", action="store_true", help="Kavram çıkarmayı LM Studio ile yap")
+    asyncio.run(olc(ayristirici.parse_args().llm))

@@ -1,68 +1,42 @@
-"""Çekirdek regresyonları: python -m unittest -v backend.test_main (kökten) veya test_main (backend/ içinden)
+"""Birim testleri.
 
-Kütüphaneler varsa gerçek modülü ve ASGI uçlarını, yoksa saf çekirdeği AST ile
-yükler. Sunucuyu/modeli başlatmaz, paket veya model indirmez. ChromaDB/LM Studio
-sınırları sahte nesnelerle temsil edilir; hukuki doğruluğu ölçmez.
+Calistirma:
+    python -m unittest -v backend.test_main     (proje kokunden)
+    python -m unittest -v test_main             (backend/ icinden)
+
+Arama, ceza tablosu ve analiz akisi yalnizca standart kutuphane kullandigi icin
+her ortamda test edilir. FastAPI uc testleri proje kutuphaneleri kuruluysa calisir.
+ChromaDB, embedding modeli ve LM Studio sahte nesnelerle temsil edilir.
 """
 
-import ast
 import asyncio
-import json
 import importlib.util
+import json
 import os
-import re
+import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
-# Proje kökünden (python -m unittest backend.test_main) veya backend/ içinden çalışabilsin.
-import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from penalties import aralik_uyarisi, araliklari_bul, ceza_indeksi_olustur, ceza_tablosu, kaynaksiz_araliklar
+from pipeline import (
+    DilModeli,
+    analiz_olaylari,
+    halk_dili_kavramlari,
+    kavram_yanitini_coz,
+    kavramlari_cikar,
+    sse_akisi,
+)
+from retrieval import BM25Indeksi, acik_madde_referanslari, kelimelere_ayir, maddeleri_bul
 
-class Response:
-    def __init__(self, **data):
-        self.data = data
-
-    def model_dump(self):
-        return self.data
-
-
-def load_core():
-    # prompts.py ve retrieval.py yalnızca standart kütüphane kullanır; her durumda içe aktarılır.
-    import penalties
-    import prompts
-    import retrieval
-    shared = {**vars(penalties), **vars(prompts), **vars(retrieval)}
-    modules = ("fastapi", "chromadb", "openai", "sentence_transformers", "dotenv")
-    if all(importlib.util.find_spec(name) is not None for name in modules):
-        os.environ["HF_HUB_OFFLINE"] = "1"
-        os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-        os.environ["ANONYMIZED_TELEMETRY"] = "False"
-        import main
-        return {**shared, **vars(main)}
-    tree = ast.parse(Path(__file__).with_name("main.py").read_text(encoding="utf-8"))
-    names = {
-        "_parse_concepts", "_analysis_events", "_sse_events",
-        "_extract_concepts", "_expand_with_halk_dili", "_llm_chat", "_check_missing_concepts",
-    }
-    nodes = [ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0)]
-    for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name in names:
-            nodes.append(node)
-    namespace = {
-        **shared, "asyncio": asyncio, "json": json, "re": re,
-        "AnalyzeResponse": Response, "N_RESULTS": 3, "LM_MODEL_NAME": "local-test",
-    }
-    exec(compile(ast.fix_missing_locations(ast.Module(body=nodes, type_ignores=[])), "main.py", "exec"), namespace)
-    return namespace
+KUTUPHANELER = ("fastapi", "chromadb", "openai", "sentence_transformers", "dotenv")
+KUTUPHANELER_KURULU = all(importlib.util.find_spec(ad) is not None for ad in KUTUPHANELER)
 
 
-core = load_core()
-
-
-def records():
+def ornek_kayitlar():
     return {
         "ids": ["tck-125-c1", "tck-125-c2", "tck-141", "old"],
         "documents": ["Hakaret ve şeref", "Hakaret ikinci parça", "Hırsızlık taşınır mal", "Hırsızlık eski hüküm"],
@@ -75,206 +49,232 @@ def records():
     }
 
 
-class Collection:
-    def query(self, **kwargs):
-        assert kwargs["where"] == {"mulga": False}
-        data = records()
-        # Anlamsal kanal ilgili hırsızlık maddesini kaçırıyor.
-        return {key: [data[key][:2]] for key in ("ids", "documents", "metadatas")}
+class SahteKoleksiyon:
+    """Anlamsal arama hirsizlik maddesini kaciriyormus gibi davranir."""
+
+    def query(self, **ayarlar):
+        assert ayarlar["where"] == {"mulga": False}
+        kayitlar = ornek_kayitlar()
+        return {
+            "ids": [kayitlar["ids"][:2]],
+            "documents": [kayitlar["documents"][:2]],
+            "metadatas": [kayitlar["metadatas"][:2]],
+        }
 
 
-class Embedding:
-    def encode(self, text, **kwargs):
-        assert text.startswith("query: ")
+class SahteEmbedding:
+    def encode(self, metin, **ayarlar):
+        assert metin.startswith("query: ")
         return SimpleNamespace(tolist=lambda: [0.1, 0.2])
 
 
-class SearchTests(unittest.TestCase):
-    def test_turkish_normalization(self):
-        self.assertEqual(core["_search_tokens"]("İŞYERİ HIRSIZLIK"), ["işyeri", "hirsizlik"])
+class AramaTestleri(unittest.TestCase):
+    def test_turkce_harf_esitleme(self):
+        self.assertEqual(kelimelere_ayir("İŞYERİ HIRSIZLIK"), ["işyeri", "hirsizlik"])
 
-    def test_lexical_recovers_missing_dense_result_and_filters_repealed(self):
-        index = core["BM25Index"](records())
-        hits = index.search("hırsızlık", 8)
-        self.assertEqual([hit["doc_id"] for hit in hits], ["tck-141"])
-        self.assertEqual(index.search("bilinmeyenkelime", 8), [])
-        self.assertEqual(len(index.hits), 3)
+    def test_bm25_kacan_maddeyi_bulur_ve_mulgayi_atlar(self):
+        indeks = BM25Indeksi(ornek_kayitlar())
+        sonuclar = indeks.ara("hırsızlık", 8)
+        self.assertEqual([parca["kimlik"] for parca in sonuclar], ["tck-141"])
+        self.assertEqual(indeks.ara("bilinmeyenkelime", 8), [])
+        self.assertEqual(len(indeks.parcalar), 3)
 
-    def test_hybrid_chunk_dedup_and_source_budget(self):
-        refs, text, metas = core["_retrieve_articles"](
-            "hırsızlık", Embedding(), Collection(), 2, [], core["BM25Index"](records()),
+    def test_hibrit_arama_parca_tekrari_ve_kaynak_siniri(self):
+        referanslar, metin, metadatalar = maddeleri_bul(
+            "hırsızlık", SahteEmbedding(), SahteKoleksiyon(), 2, [], BM25Indeksi(ornek_kayitlar()),
         )
-        self.assertEqual(set(refs), {"TCK 125", "TCK 141"})
-        self.assertEqual(len(metas), 2)
-        self.assertIn("Hırsızlık", text)
+        self.assertEqual(set(referanslar), {"TCK 125", "TCK 141"})
+        self.assertEqual(len(metadatalar), 2)
+        self.assertIn("Hırsızlık", metin)
 
-    def test_explicit_article_is_prioritized(self):
-        refs, _, _ = core["_retrieve_articles"](
-            "TCK Madde 141", Embedding(), Collection(), 2, ["hakaret"], core["BM25Index"](records()),
+    def test_acik_madde_once_gelir(self):
+        referanslar, _, _ = maddeleri_bul(
+            "TCK Madde 141", SahteEmbedding(), SahteKoleksiyon(), 2, ["hakaret"], BM25Indeksi(ornek_kayitlar()),
         )
-        self.assertEqual(refs[0], "TCK 141")
-        self.assertEqual(len(refs), len(set(refs)))
-        self.assertEqual(core["_explicit_article_refs"]("TCK 141/1"), {"TCK 141"})
+        self.assertEqual(referanslar[0], "TCK 141")
+        self.assertEqual(len(referanslar), len(set(referanslar)))
+        self.assertEqual(acik_madde_referanslari("TCK 141/1"), {"TCK 141"})
 
-    def test_empty_corpus_and_dense_fallback(self):
-        empty = core["BM25Index"]({"ids": [], "documents": [], "metadatas": []})
-        self.assertEqual(empty.search("hakaret", 3), [])
-        refs, _, _ = core["_retrieve_articles"]("hakaret", Embedding(), Collection(), 3)
-        self.assertEqual(refs, ["TCK 125"])
+    def test_bos_indeks_ve_yalniz_anlamsal_arama(self):
+        bos_indeks = BM25Indeksi({"ids": [], "documents": [], "metadatas": []})
+        self.assertEqual(bos_indeks.ara("hakaret", 3), [])
+        referanslar, _, _ = maddeleri_bul("hakaret", SahteEmbedding(), SahteKoleksiyon(), 3)
+        self.assertEqual(referanslar, ["TCK 125"])
 
-    def test_lexical_ranking_returns_unique_articles(self):
-        hits = core["BM25Index"](records()).search("hakaret", 6)
-        self.assertEqual([hit["display_key"] for hit in hits], ["TCK 125"])
-        self.assertEqual(core["BM25Index"](records()).search("hakaret", 0), [])
+    def test_bm25_her_maddeyi_bir_kez_dondurur(self):
+        sonuclar = BM25Indeksi(ornek_kayitlar()).ara("hakaret", 6)
+        self.assertEqual([parca["anahtar"] for parca in sonuclar], ["TCK 125"])
+        self.assertEqual(BM25Indeksi(ornek_kayitlar()).ara("hakaret", 0), [])
 
-    def test_clarification_format_limit_and_one_question(self):
-        parse = core["_parse_concepts"]
-        raw = json.dumps({"kavramlar": ["hakaret"], "ek_soru": "Ne söyledi? Nerede söyledi?"})
-        self.assertEqual(parse(raw, True), (["hakaret"], "Ne söyledi?"))
-        self.assertEqual(parse(raw, False), (["hakaret"], None))
-        raw = json.dumps({"kavramlar": [], "ek_soru": "x" * 500})
-        self.assertEqual(len(parse(raw, True)[1]), 240)
-        self.assertEqual(parse('{"kavramlar": [', True), ([], None))
-        self.assertEqual(parse("hakaret, tehdit", True), (["hakaret", "tehdit"], None))
+    def test_ek_soru_bicimi_siniri_ve_tek_soru(self):
+        ham = json.dumps({"kavramlar": ["hakaret"], "ek_soru": "Ne söyledi? Nerede söyledi?"})
+        self.assertEqual(kavram_yanitini_coz(ham, True), (["hakaret"], "Ne söyledi?"))
+        self.assertEqual(kavram_yanitini_coz(ham, False), (["hakaret"], None))
 
+        ham = json.dumps({"kavramlar": [], "ek_soru": "x" * 500})
+        self.assertEqual(len(kavram_yanitini_coz(ham, True)[1]), 240)
 
-def completion(text):
-    return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text))])
+        self.assertEqual(kavram_yanitini_coz('{"kavramlar": [', True), ([], None))
+        self.assertEqual(kavram_yanitini_coz("hakaret, tehdit", True), (["hakaret", "tehdit"], None))
 
 
-class Stream:
-    def __init__(self, truncated=False, slow=False):
-        self.closed = False
-        self.truncated = truncated
-        self.slow = slow
-        self.waiting = asyncio.Event()
+def tam_yanit(metin):
+    mesaj = SimpleNamespace(content=metin)
+    return SimpleNamespace(choices=[SimpleNamespace(message=mesaj)])
+
+
+def akis_parcasi(icerik, bitis_nedeni):
+    secim = SimpleNamespace(delta=SimpleNamespace(content=icerik), finish_reason=bitis_nedeni)
+    return SimpleNamespace(choices=[secim])
+
+
+class SahteAkis:
+    def __init__(self, kesik=False, yavas=False):
+        self.kapandi = False
+        self.kesik = kesik
+        self.yavas = yavas
+        self.bekliyor = asyncio.Event()
 
     async def __aenter__(self):
         return self
 
-    async def __aexit__(self, *args):
-        self.closed = True
+    async def __aexit__(self, *hata_bilgisi):
+        self.kapandi = True
 
     async def __aiter__(self):
-        yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content="Türkçe yanıt"), finish_reason=None)])
-        if self.slow:
-            self.waiting.set()
+        yield akis_parcasi("Türkçe yanıt", None)
+        if self.yavas:
+            self.bekliyor.set()
             await asyncio.Event().wait()
-        yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=None), finish_reason="length" if self.truncated else "stop")])
+        yield akis_parcasi(None, "length" if self.kesik else "stop")
 
 
-def state_for(stream=None, clarification=None):
-    raw = json.dumps({"kavramlar": ["hakaret"], "ek_soru": clarification})
-    create = AsyncMock(side_effect=[completion(raw), completion("YOK"), stream or Stream()])
-    state = SimpleNamespace(
-        analysis_lock=asyncio.Semaphore(1), halk_dili_index={},
-        embedding_model=Embedding(), collection=Collection(),
-        lexical_index=core["BM25Index"](records()),
-        llm_client=SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create))),
+def sahte_durum(akis=None, ek_soru=None):
+    kavram_yaniti = json.dumps({"kavramlar": ["hakaret"], "ek_soru": ek_soru})
+    istek_at = AsyncMock(side_effect=[tam_yanit(kavram_yaniti), tam_yanit("YOK"), akis or SahteAkis()])
+    istemci = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=istek_at)))
+
+    durum = SimpleNamespace(
+        analiz_kilidi=asyncio.Semaphore(1),
+        halk_dili_sozlugu={},
+        embedding_modeli=SahteEmbedding(),
+        koleksiyon=SahteKoleksiyon(),
+        bm25_indeksi=BM25Indeksi(ornek_kayitlar()),
+        ceza_indeksi={},
+        kaynak_sayisi=3,
+        dil_modeli=DilModeli(istemci, "local-test"),
     )
-    return state, create
+    return durum, istek_at
 
 
-def request(answered=False):
-    return SimpleNamespace(soru="Bir olay anlatıyorum", ek_soru_yanitlandi=answered,
-                           ek_bilgi="",
-                           analysis_question=lambda: "Bir olay anlatıyorum")
+def sahte_istek(yanitlandi=False):
+    return SimpleNamespace(
+        soru="Bir olay anlatıyorum",
+        ek_soru_yanitlandi=yanitlandi,
+        ek_bilgi="",
+        analiz_metni=lambda: "Bir olay anlatıyorum",
+    )
 
 
-class PipelineTests(unittest.IsolatedAsyncioTestCase):
-    async def test_direct_article_question_does_not_guess_offense(self):
-        state, create = state_for()
-        concepts, clarification = await core["_extract_concepts"](
-            "TCK Madde 125 neyi düzenler?", state.llm_client,
-        )
-        self.assertEqual(concepts, [])
-        self.assertIsNone(clarification)
-        create.assert_not_awaited()
+async def tum_olaylar(istek, durum):
+    return [olay async for olay in analiz_olaylari(istek, durum)]
 
-    async def test_stream_progress_tokens_and_final_result(self):
-        stream = Stream()
-        state, create = state_for(stream)
-        events = [event async for event in core["_analysis_events"](request(), state)]
-        types = [event["type"] for event in events]
-        self.assertLess(types.index("progress"), types.index("token"))
-        self.assertEqual(events[-1]["mutalaa"], "Türkçe yanıt")
-        self.assertEqual(events[-1]["type"], "result")
-        self.assertTrue(stream.closed)
-        self.assertFalse(state.analysis_lock.locked())
-        self.assertTrue(create.call_args.kwargs["stream"])
-        self.assertEqual(create.call_args.kwargs["max_tokens"], 4000)
 
-    async def test_clarification_uses_existing_call_and_stops_analysis(self):
-        state, create = state_for(clarification="Size ne yaptı?")
-        events = [event async for event in core["_analysis_events"](request(), state)]
-        self.assertEqual(create.await_count, 1)
-        self.assertEqual(events[-1]["ek_soru"], "Size ne yaptı?")
-        self.assertNotIn("token", [event["type"] for event in events])
+class AnalizAkisiTestleri(unittest.IsolatedAsyncioTestCase):
+    async def test_dogrudan_madde_sorusunda_suc_tahmin_edilmez(self):
+        durum, istek_at = sahte_durum()
+        kavramlar, ek_soru = await kavramlari_cikar("TCK Madde 125 neyi düzenler?", durum.dil_modeli)
+        self.assertEqual(kavramlar, [])
+        self.assertIsNone(ek_soru)
+        istek_at.assert_not_awaited()
 
-    async def test_answering_or_skipping_prevents_second_clarification(self):
-        state, create = state_for(clarification="Tekrar soru?")
-        events = [event async for event in core["_analysis_events"](request(answered=True), state)]
-        self.assertEqual(create.await_count, 3)
-        self.assertEqual(events[-1]["type"], "result")
-        self.assertFalse(events[-1].get("ek_soru"))
+    async def test_ilerleme_tokenler_ve_sonuc(self):
+        akis = SahteAkis()
+        durum, istek_at = sahte_durum(akis)
+        olaylar = await tum_olaylar(sahte_istek(), durum)
+        turler = [olay["type"] for olay in olaylar]
 
-    async def test_skipped_vague_question_does_not_invent_analysis(self):
-        state, create = state_for()
-        create.side_effect = [completion('{"kavramlar": [], "ek_soru": null}')]
-        events = [event async for event in core["_analysis_events"](request(answered=True), state)]
-        self.assertEqual(create.await_count, 1)
-        self.assertEqual(events[-1]["type"], "result")
-        self.assertEqual(events[-1]["bulunan_madde_numaralari"], [])
-        self.assertIn("somut eylem", events[-1]["mutalaa"])
-        self.assertFalse(events[-1].get("ek_soru"))
+        self.assertLess(turler.index("progress"), turler.index("token"))
+        self.assertEqual(olaylar[-1]["type"], "result")
+        self.assertEqual(olaylar[-1]["mutalaa"], "Türkçe yanıt")
+        self.assertTrue(akis.kapandi)
+        self.assertFalse(durum.analiz_kilidi.locked())
+        self.assertTrue(istek_at.call_args.kwargs["stream"])
+        self.assertEqual(istek_at.call_args.kwargs["max_tokens"], 4000)
 
-    async def test_output_limit_produces_error_not_success(self):
-        state, _ = state_for(Stream(truncated=True))
-        events = [event async for event in core["_analysis_events"](request(), state)]
-        self.assertEqual(events[-1]["type"], "error")
-        self.assertNotIn("result", [event["type"] for event in events])
+    async def test_ek_soru_gelirse_analiz_durur(self):
+        durum, istek_at = sahte_durum(ek_soru="Size ne yaptı?")
+        olaylar = await tum_olaylar(sahte_istek(), durum)
+        self.assertEqual(istek_at.await_count, 1)
+        self.assertEqual(olaylar[-1]["ek_soru"], "Size ne yaptı?")
+        self.assertNotIn("token", [olay["type"] for olay in olaylar])
 
-    async def test_disconnect_closes_model_and_releases_lock(self):
-        stream = Stream(slow=True)
-        state, _ = state_for(stream)
-        events = core["_sse_events"](request(), state)
+    async def test_ikinci_ek_soru_sorulmaz(self):
+        durum, istek_at = sahte_durum(ek_soru="Tekrar soru?")
+        olaylar = await tum_olaylar(sahte_istek(yanitlandi=True), durum)
+        self.assertEqual(istek_at.await_count, 3)
+        self.assertEqual(olaylar[-1]["type"], "result")
+        self.assertFalse(olaylar[-1].get("ek_soru"))
+
+    async def test_belirsiz_olayda_analiz_uydurulmaz(self):
+        durum, istek_at = sahte_durum()
+        istek_at.side_effect = [tam_yanit('{"kavramlar": [], "ek_soru": null}')]
+        olaylar = await tum_olaylar(sahte_istek(yanitlandi=True), durum)
+        self.assertEqual(istek_at.await_count, 1)
+        self.assertEqual(olaylar[-1]["type"], "result")
+        self.assertEqual(olaylar[-1]["bulunan_madde_numaralari"], [])
+        self.assertIn("somut eylem", olaylar[-1]["mutalaa"])
+        self.assertFalse(olaylar[-1].get("ek_soru"))
+
+    async def test_cikti_siniri_hata_olarak_doner(self):
+        durum, _ = sahte_durum(SahteAkis(kesik=True))
+        olaylar = await tum_olaylar(sahte_istek(), durum)
+        self.assertEqual(olaylar[-1]["type"], "error")
+        self.assertNotIn("result", [olay["type"] for olay in olaylar])
+
+    async def test_baglanti_kesilince_model_akisi_kapanir(self):
+        akis = SahteAkis(yavas=True)
+        durum, _ = sahte_durum(akis)
+        sse = sse_akisi(sahte_istek(), durum)
+
         while True:
-            wire = await anext(events)
-            if '"type": "token"' in wire:
+            satir = await anext(sse)
+            if '"type": "token"' in satir:
                 break
-        pending = asyncio.create_task(anext(events))
-        await asyncio.wait_for(stream.waiting.wait(), timeout=2)
-        pending.cancel()
+
+        bekleyen = asyncio.create_task(anext(sse))
+        await asyncio.wait_for(akis.bekliyor.wait(), timeout=2)
+        bekleyen.cancel()
         with self.assertRaises(asyncio.CancelledError):
-            await pending
-        await events.aclose()
-        self.assertTrue(stream.closed)
-        self.assertFalse(state.analysis_lock.locked())
+            await bekleyen
+        await sse.aclose()
 
-    async def test_service_error_is_sanitized(self):
-        state, create = state_for()
-        create.side_effect = RuntimeError("PRIVATE QUESTION CONTENT")
-        events = [event async for event in core["_analysis_events"](request(), state)]
-        self.assertEqual(events[-1]["type"], "error")
-        self.assertNotIn("PRIVATE", json.dumps(events))
-        self.assertFalse(state.analysis_lock.locked())
+        self.assertTrue(akis.kapandi)
+        self.assertFalse(durum.analiz_kilidi.locked())
 
-
-class MatchingTests(unittest.TestCase):
-    def test_title_hits_match_whole_concept_in_law_titles(self):
-        index = core["BM25Index"](records())
-        self.assertEqual([hit["display_key"] for hit in index.title_hits("hakaret")], ["TCK 125"])
-        self.assertEqual(index.title_hits("ceza"), [])
-
-    def test_halk_dili_prefix_entries_match_inflections_only_at_word_start(self):
-        expand = core["_expand_with_halk_dili"]
-        index = {"çaldı*": "hırsızlık", "küfür": "hakaret"}
-        self.assertEqual(expand("Cüzdanımı çaldılar ve küfür etti", index), ["hırsızlık", "hakaret"])
-        self.assertEqual(expand("Bugün çalıştım, küfürbaz değilim", index), [])
+    async def test_hata_mesajinda_soru_icerigi_sizmaz(self):
+        durum, istek_at = sahte_durum()
+        istek_at.side_effect = RuntimeError("PRIVATE QUESTION CONTENT")
+        olaylar = await tum_olaylar(sahte_istek(), durum)
+        self.assertEqual(olaylar[-1]["type"], "error")
+        self.assertNotIn("PRIVATE", json.dumps(olaylar))
+        self.assertFalse(durum.analiz_kilidi.locked())
 
 
-class PenaltyTests(unittest.TestCase):
-    RECORDS = {
+class EslestirmeTestleri(unittest.TestCase):
+    def test_kavram_kanun_basliginda_butun_olarak_aranir(self):
+        indeks = BM25Indeksi(ornek_kayitlar())
+        self.assertEqual([parca["anahtar"] for parca in indeks.baslik_eslesmeleri("hakaret")], ["TCK 125"])
+        self.assertEqual(indeks.baslik_eslesmeleri("ceza"), [])
+
+    def test_yildizli_ifade_yalnizca_kelime_basinda_eslesir(self):
+        sozluk = {"çaldı*": "hırsızlık", "küfür": "hakaret"}
+        self.assertEqual(halk_dili_kavramlari("Cüzdanımı çaldılar ve küfür etti", sozluk), ["hırsızlık", "hakaret"])
+        self.assertEqual(halk_dili_kavramlari("Bugün çalıştım, küfürbaz değilim", sozluk), [])
+
+
+class CezaTablosuTestleri(unittest.TestCase):
+    KAYITLAR = {
         "documents": [
             "Türk Ceza Kanunu Madde 86\nBaşlık: Kasten Yaralama\nKonu: Vücut\n\n"
             "(1) Kasten başkasının vücuduna acı veren kişi, bir yıl altı aydan üç yıla kadar hapis cezası ile cezalandırılır.\n"
@@ -288,53 +288,63 @@ class PenaltyTests(unittest.TestCase):
         ],
     }
 
-    def test_index_extracts_fikra_penalties_and_complaint(self):
-        index = core["build_penalty_index"](self.RECORDS)
-        self.assertEqual(list(index), ["TCK 86"])
-        self.assertTrue(index["TCK 86"][0].startswith("86/1: "))
-        self.assertIn("şikâyeti üzerine", index["TCK 86"][1])
-        self.assertNotIn("Ek fıkra", index["TCK 86"][1])
+    def test_fikra_bazinda_ceza_ve_sikayet_cikarilir(self):
+        indeks = ceza_indeksi_olustur(self.KAYITLAR)
+        self.assertEqual(list(indeks), ["TCK 86"])
+        self.assertTrue(indeks["TCK 86"][0].startswith("86/1: "))
+        self.assertIn("şikâyeti üzerine", indeks["TCK 86"][1])
+        self.assertNotIn("Ek fıkra", indeks["TCK 86"][1])
 
-    def test_table_only_for_retrieved_articles(self):
-        index = core["build_penalty_index"](self.RECORDS)
-        self.assertEqual(core["penalty_table"](["CMK 1"], index), "")
-        self.assertIn("TCK 86/2", core["penalty_table"](["TCK 86"], index))
+    def test_tablo_yalnizca_bulunan_maddeler_icin(self):
+        indeks = ceza_indeksi_olustur(self.KAYITLAR)
+        self.assertEqual(ceza_tablosu(["CMK 1"], indeks), "")
+        self.assertIn("TCK 86/2", ceza_tablosu(["TCK 86"], indeks))
 
-    def test_range_parsing_matches_words_and_digits(self):
-        ranges = core["find_ranges"]("bir yıl altı aydan üç yıla kadar; 18 aydan 3 yıla kadar")
-        self.assertEqual(ranges[0][1], ranges[1][1])
+    def test_yaziyla_ve_rakamla_aralik_ayni_sayilir(self):
+        araliklar = araliklari_bul("bir yıl altı aydan üç yıla kadar; 18 aydan 3 yıla kadar")
+        self.assertEqual(araliklar[0][1], araliklar[1][1])
 
-    def test_unsupported_range_is_flagged(self):
-        source = self.RECORDS["documents"][0]
-        missing = core["unsupported_ranges"]("altı aydan bir yıl altı aya kadar ve 6 aydan 2 yıla kadar", source)
-        self.assertEqual(missing, ["6 aydan 2 yıla kadar"])
-        self.assertIn("Otomatik kontrol", core["range_warning"](missing))
-        self.assertEqual(core["range_warning"]([]), "")
+    def test_kaynakta_olmayan_aralik_isaretlenir(self):
+        kaynak = self.KAYITLAR["documents"][0]
+        eksikler = kaynaksiz_araliklar("altı aydan bir yıl altı aya kadar ve 6 aydan 2 yıla kadar", kaynak)
+        self.assertEqual(eksikler, ["6 aydan 2 yıla kadar"])
+        self.assertIn("Otomatik kontrol", aralik_uyarisi(eksikler))
+        self.assertEqual(aralik_uyarisi([]), "")
 
 
-@unittest.skipUnless("app" in core, "ASGI testleri için proje kütüphaneleri gerekli")
-class EndpointTests(unittest.IsolatedAsyncioTestCase):
-    async def test_sse_endpoint_protocol(self):
+@unittest.skipUnless(KUTUPHANELER_KURULU, "FastAPI uc testleri icin proje kutuphaneleri gerekli")
+class ApiUcuTestleri(unittest.IsolatedAsyncioTestCase):
+    @classmethod
+    def setUpClass(cls):
+        os.environ["HF_HUB_OFFLINE"] = "1"
+        os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+        os.environ["ANONYMIZED_TELEMETRY"] = "False"
+        import main
+        cls.app = main.app
+
+    async def istek_gonder(self, durum, govde):
         import httpx
-        state, _ = state_for()
-        with patch.object(core["app"], "state", state):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=core["app"]), base_url="http://test") as client:
-                response = await client.post("/api/v1/analyze/stream", json={"soru": "Örnek olay anlatımı"})
-        self.assertEqual(response.status_code, 200)
-        self.assertIn("text/event-stream", response.headers["content-type"])
-        events = [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")]
-        self.assertEqual(events[0]["type"], "progress")
-        self.assertEqual(events[-1]["type"], "result")
-        self.assertEqual(events[-1]["mutalaa"], "Türkçe yanıt")
+        with patch.object(self.app, "state", durum):
+            tasima = httpx.ASGITransport(app=self.app)
+            async with httpx.AsyncClient(transport=tasima, base_url="http://test") as istemci:
+                return await istemci.post("/api/v1/analyze/stream", json=govde)
 
-    async def test_validation_rejects_invalid_question_before_model_call(self):
-        import httpx
-        state, create = state_for()
-        with patch.object(core["app"], "state", state):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=core["app"]), base_url="http://test") as client:
-                response = await client.post("/api/v1/analyze/stream", json={"soru": ""})
-        self.assertEqual(response.status_code, 422)
-        create.assert_not_awaited()
+    async def test_sse_protokolu(self):
+        durum, _ = sahte_durum()
+        yanit = await self.istek_gonder(durum, {"soru": "Örnek olay anlatımı"})
+
+        self.assertEqual(yanit.status_code, 200)
+        self.assertIn("text/event-stream", yanit.headers["content-type"])
+        olaylar = [json.loads(satir[6:]) for satir in yanit.text.splitlines() if satir.startswith("data: ")]
+        self.assertEqual(olaylar[0]["type"], "progress")
+        self.assertEqual(olaylar[-1]["type"], "result")
+        self.assertEqual(olaylar[-1]["mutalaa"], "Türkçe yanıt")
+
+    async def test_gecersiz_soru_modele_gitmeden_reddedilir(self):
+        durum, istek_at = sahte_durum()
+        yanit = await self.istek_gonder(durum, {"soru": ""})
+        self.assertEqual(yanit.status_code, 422)
+        istek_at.assert_not_awaited()
 
 
 if __name__ == "__main__":
