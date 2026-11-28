@@ -142,19 +142,10 @@ for item in all_items:
     )
     base_meta = {
         "kaynak_kodu": str(kaynak_kodu),
-        "kaynak_tipi": str(item.get("kaynak_tipi") or "kanun"),
-        "kaynak_adi": str(item.get("kaynak_adi") or item.get("kanun") or ""),
-        "kaynak_no": str(item.get("kaynak_no") or item.get("kanun_no") or ""),
         # birim_no fallback: yeni şema → birim_no; eski şema → madde_no
         "birim_no": str(item.get("birim_no") or item.get("madde_no") or ""),
         "baslik": str(item.get("baslik") or "")[:200],
-        "konu": str(item.get("konu") or ""),
-        "kitap": str(item.get("kitap") or ""),
-        "kisim": str(item.get("kisim") or ""),
-        "bolum": str(item.get("bolum") or ""),
-        "hiyerarsi": str(item.get("hiyerarsi") or "")[:300],
         "mulga": is_mulga,
-        "karakter_sayisi": int(item.get("karakter_sayisi") or len(embedding_text)),
     }
 
     # Chunking gerekli mi? (yalnızca uzun metinler)
