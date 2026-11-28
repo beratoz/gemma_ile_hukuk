@@ -11,6 +11,8 @@ secrets.*.json
 .claude/
 CLAUDE.md
 CONVERSATION_HISTORY.md
+gemmahukukcalisma/
+C--Users-*/
 .gemini/
 .cache/
 models/
