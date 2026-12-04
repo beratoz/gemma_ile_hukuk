@@ -993,11 +993,7 @@
     "resmi_terim": "irtikap",
     "ingilizce_karsilik": "extortion",
     "halk_dili_karsiliklari": [
-      "zorla para alma",
-      "haraç kesme",
-      "zorla alma",
-      "baskıyla para isteme",
-      "şantaj"
+      "baskıyla para isteme"
     ],
     "iliskili_1216_kavramlari": [
       "rüşvet",
@@ -1756,8 +1752,6 @@
     "resmi_terim": "yolsuzluk",
     "ingilizce_karsilik": "corruption",
     "halk_dili_karsiliklari": [
-      "rüşvet",
-      "irtikap",
       "devletten çalma",
       "usulsüzlük",
       "yolsuzluk yapma",

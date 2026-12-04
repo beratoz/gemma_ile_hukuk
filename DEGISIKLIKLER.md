@@ -12,6 +12,7 @@ Her iyileştirme adımı GitHub'da bir **etiket (tag)** olarak saklanır. Bilgis
 | `adim-0-baslangic` | 4 Ara 2026 | İyileştirmelerden önceki hal (E5 + Gemma 4) | Kaynak %65 · yanıtta atıf %70 · arama (LLM'siz) %90 |
 | `adim-1-hizli-duzeltmeler` | 4 Ara 2026 | Çıktı sınırı, ontoloji düzeltmeleri, ceza tablosu, ölçüm düzeltmesi | Kaynak %70 · yanıtta atıf %68 · arama (LLM'siz) %95 |
 | `adim-2-arama` | 4 Ara 2026 | Kavram kotası, kanun metni önceliği, gerekçe/doktrin sınırı, ilişkili maddeler | Kaynak **%100** · yanıtta atıf **%98** · arama (LLM'siz) %95, ek maddeler %100 |
+| `adim-3-kavram` | 4 Ara 2026 | Suç/kurum ayrı kavram çıkarma, özgü suç kuralı, ontolojide irtikap/yolsuzluk düzeltmesi | Kaynak %100 · yanıtta atıf %92 · arama (LLM'li) %100 · yanlış irtikap/müstehcenlik **0** |
 
 ## Nasıl geri dönülür?
 
@@ -31,6 +32,50 @@ git checkout adim-0-baslangic -- backend/prompts.py
 
 - Sonraki adımlar öncekine dayanıyorsa, eski bir adımı geri almak çakışma çıkarabilir; o durumda en kolayı 1. yolla o sürüme bakmak ya da adımları sondan başa doğru geri almaktır.
 - Ontoloji veya backend kodu değiştiyse API'yi yeniden başlatmak yeterlidir (`durdur.bat` → `baslat.bat`). Yeniden indeksleme gerekirse ilgili adımda ayrıca yazılır.
+
+---
+
+## `adim-3-kavram` — 4 Aralık 2026
+
+**Amaç:** Aşama 1'in (kavram çıkarma) yanlış suç üretmesini önlemek ve genel hüküm / usul kurumlarını (meşru savunma, haksız tahrik, HAGB…) ayrıca yakalamak.
+
+| Dosya | Değişiklik | Neden |
+|---|---|---|
+| `backend/prompts.py` | `TERCUMAN_PROMPTU` yeniden yazıldı: çıktı `{"suclar": [...en fazla 5], "kurumlar": [...en fazla 3], "ek_soru"}`; adlar TCK/CMK madde başlığıyla aynı; failin kamu görevlisi olduğu söylenmiyorsa irtikap/rüşvet gibi özgü suçlar yazılmaz; "taşınır mal, zilyet" gibi unsur kelimeleri yazılmaz | Eski örnek `["hırsızlık", "taşınır mal", "zilyet"]` modele unsur kelimesi yazmayı öğretiyordu; suç ve kurumlar aynı 5'lik kotayı paylaşınca meşru savunma/HAGB gibi kurumlar düşebiliyordu |
+| `backend/prompts.py` | `EKSIK_SUC_PROMPTU`: en fazla 3 kavram; "olabilir" suçları önerme kuralı | Eksik suç adımı şantaj sorusuna "müstehcenlik" ekliyor, yanlış TCK 226 kaynaklara giriyordu |
+| `backend/pipeline.py` | `kavram_yanitini_coz` yeni biçimi okuyor (eski `"kavramlar"` ve virgüllü liste de kabul); eksik suç kavramları da resmi terime çevriliyor; kavram sınırı 5 suç + 3 kurum (toplam 8, eksik suçla en fazla 11) | |
+| `backend/pipeline.py` | `resmi_terime_cevir`: kavram zaten bir resmi terimse değiştirilmiyor | Adım 1'deki çeviri, LLM'in doğru yazdığı "şantaj"ı **irtikap**'a, "rüşvet"i **yolsuzluk**'a çeviriyordu (ontolojide bu kelimeler o kavramların halk dili listesindeydi). Adım 1–2'de görülen "irtikap" kavramının asıl kaynağı buydu |
+| `data/ontoloji/ceza_hukuku_ontolojisi.json` | `irtikap`'tan "şantaj", "zorla alma", "zorla para alma", "haraç kesme"; `yolsuzluk`'tan "rüşvet", "irtikap" çıkarıldı | İrtikap yalnızca kamu görevlisinin işleyebildiği bir suç (TCK 250); bu ifadeler şantaj/yağmaya aittir. Soru metninde "şantaj" geçince sözlük de irtikap ekliyordu |
+| `backend/test_main.py` | 2 yeni test (suç/kurum ayrı sınır, resmi terimin başka kavrama çevrilmemesi); 31 test | |
+
+**Ölçüm — arama, Aşama 1 LM Studio ile (`eval/arama_degerlendir.py --llm`, 12B):**
+
+| | adim-2 (eski prompt) | yeni prompt, ontoloji düzeltmesi öncesi | adim-3 |
+|---|---|---|---|
+| Zorunlu maddeler (21) | %100 | %95 (rüşvet vakası düştü) | **%100** |
+| Ek maddeler (5) | %100 | %100 | %100 |
+| Şantaj vakasının kavramları | irtikap, kişisel veriler, şantaj, özel hayat | irtikap, **cinsel taciz**, şantaj, özel hayat | şantaj, kişisel veriler, özel hayat |
+| Fazla/yanlış kavram örnekleri | "silahla nitelikli", "alkollü araç kullanımı", "kamu görevlisinin rüşvet alması" | | yok |
+
+**Ölçüm (Gemma 4 12B, 6 soru × 2):**
+
+| | adim-2 | adim-3 |
+|---|---|---|
+| Kaynak kapsaması | 40/40 = %100 | 40/40 = %100 |
+| Yanıtta atıf | 39/40 = %98 | 37/40 = %92 |
+| Şantaj sorusunda TCK 250 (irtikap) kaynaklarda | 2/2 denemede, **1. sırada** | 0/2 |
+| Şantaj sorusunda "müstehcenlik" kavramı | 1/2 | 0/2 |
+| Ortalama süre | 55,4 sn | 63,4 sn |
+| Otomatik kontrol uyarısı | 1 | 2 (ikisi de "4 yıldan 10 yıla": 158'den türetilmiş aralık, adım 4'te ele alınacak) |
+
+- Kavga sorusunda kurum olarak "haksız tahrik" çıkarıldı, TCK 29 kaynaklarda 3. sıraya yükseldi. İki denemenin kavramları ve kaynakları birebir aynı (kararlılık arttı).
+- Yanıtta atıftaki 3 maddelik düşüş: TCK 129 kavgada iki denemede de anılmadı (adım 2'de 1/2), gece hırsızlığında bir denemede yalnızca 142 anıldı, temel madde 141 anılmadı. Kaynaklar aynı ve mütalaa promptu bu adımda değişmedi; fark mütalaa üretimindeki değişkenlik.
+- **Hâlâ açık (adım 4):** şantaj sorusunun bir denemesinde "bu suçların tamamı TCK 139/1 uyarınca şikâyete tabidir" yazıldı. Yanlış: 139 yalnızca 132–138'i kapsar, şantaj (107) resen takip edilir. Aynı yanıtta "Şantaj (1-3 yıl)" rakamla yazıldığı için otomatik kontrolün dışında kaldı.
+
+- Kavram çıkarmada düşünme (`CONCEPT_REASONING_EFFORT`) de denendi: arama sonucu aynı kaldı (%95, düzeltme öncesi), süre ~2 katına çıktı → kapalı bırakıldı.
+- ⚠️ **Dikkat (uyumlama riski):** Prompttaki örneklerden ikisi ("bıçakla üstüme gelen adam" → meşru savunma; "ehliyetsiz, ceza ertelenir mi" → erteleme/HAGB) ve eksik suç promptundaki "özel fotoğrafı yaymakla tehdit tek başına müstehcenlik değildir" cümlesi, 6 test sorusundaki hatalara bakılarak yazıldı. Bu sorulardaki iyileşme kısmen bu yüzden olabilir; asıl ölçüm 30 soruluk testte.
+
+**Geri alma:** `git revert -m 1 adim-3-kavram` veya `git checkout adim-2-arama -- backend/prompts.py backend/pipeline.py data/ontoloji/ceza_hukuku_ontolojisi.json`. Yeniden indeksleme gerekmez; API'yi yeniden başlatmak yeterli.
 
 ---
 
