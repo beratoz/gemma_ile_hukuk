@@ -11,6 +11,7 @@ Her iyileştirme adımı GitHub'da bir **etiket (tag)** olarak saklanır. Bilgis
 |---|---|---|---|
 | `adim-0-baslangic` | 4 Ara 2026 | İyileştirmelerden önceki hal (E5 + Gemma 4) | Kaynak %65 · yanıtta atıf %70 · arama (LLM'siz) %90 |
 | `adim-1-hizli-duzeltmeler` | 4 Ara 2026 | Çıktı sınırı, ontoloji düzeltmeleri, ceza tablosu, ölçüm düzeltmesi | Kaynak %70 · yanıtta atıf %68 · arama (LLM'siz) %95 |
+| `adim-2-arama` | 4 Ara 2026 | Kavram kotası, kanun metni önceliği, gerekçe/doktrin sınırı, ilişkili maddeler | Kaynak **%100** · yanıtta atıf **%98** · arama (LLM'siz) %95, ek maddeler %100 |
 
 ## Nasıl geri dönülür?
 
@@ -30,6 +31,36 @@ git checkout adim-0-baslangic -- backend/prompts.py
 
 - Sonraki adımlar öncekine dayanıyorsa, eski bir adımı geri almak çakışma çıkarabilir; o durumda en kolayı 1. yolla o sürüme bakmak ya da adımları sondan başa doğru geri almaktır.
 - Ontoloji veya backend kodu değiştiyse API'yi yeniden başlatmak yeterlidir (`durdur.bat` → `baslat.bat`). Yeniden indeksleme gerekirse ilgili adımda ayrıca yazılır.
+
+---
+
+## `adim-2-arama` — 4 Aralık 2026
+
+**Amaç:** Aramanın doğru maddeyi bulduğu halde kesmesini ve kanun metni yerine gerekçe/doktrin göndermesini önlemek.
+
+| Dosya | Değişiklik | Neden |
+|---|---|---|
+| `backend/retrieval.py` | **Kavram kotası:** her kavramın en iyi kanun maddesi (başlıkta geçiyorsa o madde) garantili yer alır (en fazla 5) | Eski yöntem yalnızca RRF puanını topluyordu; 4 benzer kavram aynı madde grubunu şişirince "şantaj" ile bulunan TCK 107 9. sıraya düşüp kesiliyordu |
+| `backend/retrieval.py` | **Kanun metni önceliği:** gerekçe/doktrin seçilirse önce o maddenin kanun metni eklenir; 8 kaynağın en fazla 3'ü gerekçe/doktrin | Meşru savunma sorusunda TCK 25'in doktrini ve gerekçesi geliyor, kanun metni gelmiyordu; ceza tablosu da bu yüzden boş kalıyordu |
+| `backend/retrieval.py` | **İlişkili maddeler** (`ILISKILI_MADDELER`): 25→27, 86→87, 107→106, 125→129, 141→142/143, 157↔158, CMK 231→TCK 50/51 vb.; hakaret + yaralama birlikteyse 29 ve 129 (en fazla 3) | Verideki `referans_maddeler` alanı boş; 143 (gece), 27, 51, 129 hiç gelmiyordu |
+| `backend/retrieval.py` | Türkçe kök (ilk 5 harf) BM25 için eklendi, **varsayılan kapalı** (`BM25_KOK_UZUNLUGU=5` ile açılır) | 36 kavram setinde ve 18 vakada ölçülebilir fark çıkmadı (114/120 ↔ 114/120) |
+| `backend/test_main.py` | 3 yeni test (ilişkili madde kuralı, kanun metni önceliği + yorum sınırı, kavram garantisi); 29 test | |
+
+**Ölçüm (Gemma 4 12B, 6 soru × 2):**
+
+| | adim-1 | adim-2 |
+|---|---|---|
+| Kaynak kapsaması | 28/40 = %70 | 40/40 = **%100** |
+| Yanıtta atıf | 27/40 = %68 | 39/40 = **%98** |
+| Arama, LLM'siz (21 zorunlu / 5 ek madde) | %95 / %60 | %95 / **%100** |
+| Ortalama süre | 58,5 sn | 55,4 sn |
+| Otomatik kontrol uyarısı | 0 | 1 ("4 yıldan 10 yıla": 158/1-f alt sınırından doğru çıkarım, metinde birebir yok) |
+
+- Meşru savunmada kol kırığı için 87/3 ve sınırın aşılması (TCK 27) değerlendirildi; gece hırsızlığında 143 uygulandı; kavgada 29 ve 129 doğru koşulla ele alındı; HAGB'de TCK 50/51 (erteleme, seçenek yaptırım) anlatıldı.
+- ⚠️ **Dikkat:** İlişkili madde tablosu bu 6 sorudaki eksikler görülerek yazıldı; %100 sonucu bu sorulara kısmen uyumlanmış olabilir. Gerçek ölçüm 30 soruluk yeni testte yapılacak.
+- **Hâlâ açık:** 12B şantaj sorusunda "irtikap" kavramı çıkardı (TCK 250 kaynaklara girdi); bir yanıtta "şantaj genellikle şikâyete bağlı" yazıldı (yanlış). Adım 3 ve 4'ün konusu.
+
+**Geri alma:** `git revert -m 1 adim-2-arama` veya `git checkout adim-1-hizli-duzeltmeler -- backend/retrieval.py`. Yeniden indeksleme gerekmez.
 
 ---
 
