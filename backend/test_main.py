@@ -40,8 +40,12 @@ from pipeline import (
 )
 from retrieval import (
     SORGU_ONEKI,
+    MAKS_YORUM_KAYNAGI,
     BM25Indeksi,
+    RRFBirlestirici,
     acik_madde_referanslari,
+    iliskili_maddeler,
+    kaynaklari_sec,
     kelimelere_ayir,
     maddeleri_bul,
     turkce_kucuk_harf,
@@ -120,6 +124,36 @@ class AramaTestleri(unittest.TestCase):
         sonuclar = BM25Indeksi(ornek_kayitlar()).ara("hakaret", 6)
         self.assertEqual([parca["anahtar"] for parca in sonuclar], ["TCK 125"])
         self.assertEqual(BM25Indeksi(ornek_kayitlar()).ara("hakaret", 0), [])
+
+    def test_iliskili_maddeler_ve_birlikte_kurali(self):
+        sonuc = iliskili_maddeler(["TCK 86", "TCK 125"])
+        self.assertEqual(sonuc, ["TCK 87", "TCK 129", "TCK 29"])
+        self.assertEqual(iliskili_maddeler(["TCK 141", "TCK 142"]), ["TCK 143"])
+
+    def test_yorum_secilirse_kanun_metni_once_gelir_ve_yorum_sinirli(self):
+        kimlikler, belgeler, metalar = [], [], []
+        for kaynak in ("TCK", "TCK_GEREKCE", "TCK_DOKTRIN"):
+            for numara in ("25", "26", "27"):
+                kimlikler.append(f"{kaynak}-{numara}")
+                belgeler.append(f"{kaynak} {numara} metni")
+                metalar.append({"kaynak_kodu": kaynak, "birim_no": numara, "baslik": "Başlık", "mulga": False})
+        indeks = BM25Indeksi({"ids": kimlikler, "documents": belgeler, "metadatas": metalar})
+
+        birlestirici = RRFBirlestirici()
+        yorumlar = [indeks.madde_parcasi(f"{kaynak} {numara}")
+                    for kaynak in ("TCK_DOKTRIN", "TCK_GEREKCE") for numara in ("25", "26", "27")]
+        birlestirici.ekle(yorumlar)
+        secilenler = [parca["anahtar"] for parca in kaynaklari_sec(birlestirici, indeks, set(), [], 8)]
+
+        self.assertEqual(secilenler[:2], ["TCK 25", "TCK_DOKTRIN 25"])
+        yorum_sayisi = sum(1 for anahtar in secilenler if "_" in anahtar.split(" ")[0])
+        self.assertEqual(yorum_sayisi, MAKS_YORUM_KAYNAGI)
+
+    def test_kavram_garantisi_tek_kavramli_maddeyi_korur(self):
+        referanslar, _, _ = maddeleri_bul(
+            "olay", SahteEmbedding(), SahteKoleksiyon(), 1, ["hırsızlık"], BM25Indeksi(ornek_kayitlar()),
+        )
+        self.assertEqual(referanslar, ["TCK 141"])
 
     def test_ek_soru_bicimi_siniri_ve_tek_soru(self):
         ham = json.dumps({"kavramlar": ["hakaret"], "ek_soru": "Ne söyledi? Nerede söyledi?"})
