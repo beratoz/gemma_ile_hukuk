@@ -212,12 +212,15 @@ Tarayıcıda aç: **http://localhost:5173**
 | 0 | `adim-0-baslangic` | Başlangıç (12B, E5) | %65 | %70 | %90 |
 | 1 | `adim-1-hizli-duzeltmeler` | Çıktı sınırı 7000, ontoloji düzeltmeleri, ceza tablosunda şikâyet satırları, ölçüm düzeltmesi | %70 | %68 | %95 |
 | 2 | `adim-2-arama` | Kavram kotası, kanun metni önceliği (gerekçe/doktrin en fazla 3), ilişkili maddeler (25→27, 86→87, 141→142/143, CMK 231→TCK 50/51 …) | **%100** | **%98** | %95 (ek maddeler %100) |
+| 3 | `adim-3-kavram` | Kavram çıkarma: suçlar (5) ve genel hüküm/usul kurumları (3) ayrı; kamu görevlisi yoksa irtikap/rüşvet yok; ontolojide "şantaj → irtikap", "rüşvet → yolsuzluk" eşlemeleri kaldırıldı | %100 | %92 | %95 (LLM'li %100) |
 
 Ölçümler: Gemma 4 12B, aynı 6 soru × 2 (`eval/sonuclar/ADIMLAR_KARSILASTIRMA.md`). İlişkili madde tablosu bu 6 sorudaki eksikler görülerek yazıldığı için adım 2 sonucu bu sorulara kısmen uyumlanmış olabilir; asıl ölçüm 30 soruluk yeni testte yapılacak.
 
 **Adım 1'de hukuki içerikte görülen düzelmeler:** hakaretin şikâyete bağlılığı artık TCK 131'den aktarılıyor (önceden tabloda yoktu); gece hırsızlığında 142/4 ("şikâyet aranmaz") iki denemede de doğru uygulandı; "Fotoğraflarımı yaymakla tehdit ediyor" gibi cümlelerden sözlük artık tehdit ve şantaj çıkarıyor.
 
 **Adım 2'de:** kaynaklar artık önce kanun metnini getiriyor; meşru savunmada kol kırığı için 87/3 ve sınırın aşılması (27), gece hırsızlığında 143, kavgada 29 ve 129, HAGB'de TCK 50/51 değerlendirildi.
+
+**Adım 3'te:** şantaj sorusunda kaynakların ilk sırasına giren yanlış TCK 250 (irtikap) ve "müstehcenlik" kavramı tamamen kalktı. Asıl neden ontolojideydi: "şantaj" kelimesi irtikap'ın halk dili listesindeydi, bu yüzden LLM doğru yazsa bile kavram irtikap'a çevriliyordu. Kavgada "haksız tahrik" artık kavram olarak çıkıyor. Yanıtta atıftaki 3 maddelik düşüş (129 ve 141'in anılmaması) mütalaa değişkenliği; kaynaklar aynı. Prompt örneklerinden bazıları test sorularına benzediği için bu sonuç da 30 soruluk testle doğrulanacak.
 
 ---
 

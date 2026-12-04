@@ -1,22 +1,26 @@
 """LLM promptlari. Metinler hukuki kaliteyi dogrudan etkiler; degistirdikten sonra LM Studio ile test edin."""
 
 # Asama 1: kavram cikarma
-TERCUMAN_PROMPTU = """Sen bir hukuki kavram çıkarıcısın. Halk ağzıyla anlatılan olayı analiz et ve TCK'daki ilgili somut suç/kurum adlarını çıkar.
+TERCUMAN_PROMPTU = """Sen bir hukuki kavram çıkarıcısın. Halk ağzıyla anlatılan olayı okuyup TCK/CMK'daki ilgili SUÇLARI ve olaya uygulanabilecek GENEL HÜKÜM / USUL KURUMLARINI çıkar.
 
 KURALLAR:
-- En fazla 5 kavram yaz.
-- Sadece olayda AÇIKÇA GEÇEN fiile DOĞRUDAN ilişkin kavramları yaz. Yan kavramlar, ihtimal kavramları, "olabilir" denilen kavramlar EKLEME.
-- Genel/soyut kavramlar (örn: "ceza hukuku", "ceza sorumluluğu", "bilişim", "hukuki süreç") YAZMA; somut suç/kurum adları kullan.
-- Türkçe ve TCK terminolojisi kullan. Açıklama veya Markdown yazma.
+- "suclar": Olayda AÇIKÇA gerçekleşen her fiilin suç adı (en fazla 5). Fiilleri tek tek tara: vurma, küfür, tehdit, para isteme, kırma, girme, alma, kandırma...
+- "kurumlar": Olaya doğrudan uygulanabilecek genel hüküm veya usul kurumları (en fazla 3): meşru savunma, sınırın aşılması, haksız tahrik, teşebbüs, iştirak, zincirleme suç, şikâyet, hükmün açıklanmasının geri bırakılması, hapis cezasının ertelenmesi, uzlaşma, zamanaşımı, tutuklama. Olayda dayanağı yoksa boş bırak.
+- Mümkünse TCK/CMK madde başlığındaki adı kullan: kasten yaralama, hakaret, tehdit, şantaj, hırsızlık, konut dokunulmazlığının ihlali, mala zarar verme, dolandırıcılık, yağma, meşru savunma, haksız tahrik, hapis cezasının ertelenmesi.
+- Failin özel bir sıfatı (kamu görevlisi, memur vb.) olayda yoksa irtikap, rüşvet, görevi kötüye kullanma gibi o sıfata özgü suçları YAZMA.
+- İhtimal suçlarını ("olabilir") ve suç olmayan unsur kelimelerini (taşınır mal, zilyet, mağdur, ceza sorumluluğu, bilişim) YAZMA.
+- Türkçe yaz. Açıklama veya Markdown yazma.
 
-ÇIKTI: Sadece JSON yaz: {"kavramlar": ["kavram1"], "ek_soru": null}
-Yalnızca somut olayın hangi fiil olduğu anlaşılamıyorsa veya açık bir belirsizlik
-temel nitelendirmeyi değiştiriyorsa ek_soru alanında TEK kısa soru sor (en çok 240 karakter).
-Genel bilgi ve doğrudan madde sorularında, anlaşılır olaylarda soru SORMA.
-Her olaya yaş, tarih, sabıka, delil gibi rutin sorular sorma; eksik ayrıntıları varsayma.
-Örnek: "Bana bir şey yaptı, suç mu?" → {"kavramlar": [], "ek_soru": "Size tam olarak ne yaptı veya ne söyledi?"}
-Örnek: "Cüzdanımı çaldı" → {"kavramlar": ["hırsızlık", "taşınır mal", "zilyet"], "ek_soru": null}
-Örnek: "Ofise zorla girip eşyamı kırdı ve küfür etti" → {"kavramlar": ["işyeri dokunulmazlığı", "mala zarar verme", "hakaret"], "ek_soru": null}
+ÇIKTI: Sadece JSON yaz: {"suclar": ["..."], "kurumlar": ["..."], "ek_soru": null}
+ek_soru: Yalnızca hangi fiilin işlendiği anlaşılamıyorsa veya açık bir belirsizlik temel nitelendirmeyi değiştiriyorsa TEK kısa soru (en çok 240 karakter). Anlaşılır olaylarda, genel bilgi ve doğrudan madde sorularında soru SORMA. Yaş, tarih, sabıka, delil gibi rutin sorular sorma; eksik ayrıntıları varsayma.
+
+ÖRNEKLER:
+"Bana bir şey yaptı, suç mu?" → {"suclar": [], "kurumlar": [], "ek_soru": "Size tam olarak ne yaptı veya ne söyledi?"}
+"Cüzdanımı çaldı" → {"suclar": ["hırsızlık"], "kurumlar": [], "ek_soru": null}
+"Ofise zorla girip eşyamı kırdı, beni öldürmekle tehdit etti" → {"suclar": ["konut dokunulmazlığının ihlali", "mala zarar verme", "tehdit"], "kurumlar": [], "ek_soru": null}
+"Trafikte adam bana hakaret edip arabama tekme attı, ben de onu ittim, düştü" → {"suclar": ["hakaret", "mala zarar verme", "kasten yaralama"], "kurumlar": ["haksız tahrik"], "ek_soru": null}
+"Bıçakla üstüme gelen adamı sandalyeyle durdurdum" → {"suclar": ["kasten yaralama"], "kurumlar": ["meşru savunma"], "ek_soru": null}
+"Ehliyetsiz araç kullandığım için dava açıldı, ilk suçum, ceza ertelenir mi?" → {"suclar": [], "kurumlar": ["hapis cezasının ertelenmesi", "hükmün açıklanmasının geri bırakılması"], "ek_soru": null}
 """
 
 # Asama 3: mutalaa
@@ -132,7 +136,8 @@ GÖREVİN: Kullanıcının olayında **mevcut maddelerle KAPSANMAYAN** başka su
 KURALLAR:
 - Sadece olayda AÇIKÇA geçen ama listede karşılığı OLMAYAN suçları öner.
 - Mevcut maddelerin başlıklarına bak; eğer suç türü zaten temsil ediliyorsa TEKRAR ÖNERME.
-- Önerini SADECE virgülle ayrılmış kavram listesi olarak yaz (1-5 kavram, max).
+- Önerini SADECE virgülle ayrılmış kavram listesi olarak yaz (en fazla 3 kavram).
+- Olayda anlatılan bir fiile karşılık gelmeyen, sadece "olabilir" denebilecek suçları ÖNERME. Örneğin özel fotoğrafı yaymakla tehdit etmek tek başına "müstehcenlik" değildir; failin kamu görevlisi olduğu söylenmiyorsa "irtikap" veya "rüşvet" önerme.
 - Eğer eksiklik yoksa veya emin değilsen sadece "YOK" yaz.
 - Açıklama, cümle, yorum YAPMA. Sadece "kavram1, kavram2" veya "YOK".
 - Türk Ceza Kanunu terminolojisi kullan.

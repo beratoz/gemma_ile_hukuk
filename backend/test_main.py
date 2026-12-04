@@ -155,6 +155,18 @@ class AramaTestleri(unittest.TestCase):
         )
         self.assertEqual(referanslar, ["TCK 141"])
 
+    def test_suclar_ve_kurumlar_ayri_sinirla_cozulur(self):
+        ham = json.dumps({
+            "suclar": ["s1", "s2", "s3", "s4", "s5", "s6"],
+            "kurumlar": ["meşru savunma", "k2", "k3", "k4"],
+            "ek_soru": None,
+        })
+        kavramlar, ek_soru = kavram_yanitini_coz(ham, True)
+        self.assertEqual(kavramlar, ["s1", "s2", "s3", "s4", "s5", "meşru savunma", "k2", "k3"])
+        self.assertIsNone(ek_soru)
+        self.assertEqual(kavram_yanitini_coz('{"suclar": "hatalı", "kurumlar": ["haksız tahrik"]}', True),
+                         (["haksız tahrik"], None))
+
     def test_ek_soru_bicimi_siniri_ve_tek_soru(self):
         ham = json.dumps({"kavramlar": ["hakaret"], "ek_soru": "Ne söyledi? Nerede söyledi?"})
         self.assertEqual(kavram_yanitini_coz(ham, True), (["hakaret"], "Ne söyledi?"))
@@ -327,6 +339,11 @@ class EslestirmeTestleri(unittest.TestCase):
         self.assertEqual(halk_dili_kavramlari("İnternetten aldım", sozluk), ["bilişim"])
         self.assertEqual(resmi_terime_cevir("Meşru Müdafaa", sozluk), "meşru savunma")
         self.assertEqual(resmi_terime_cevir("hırsızlık", sozluk), "hırsızlık")
+
+    def test_resmi_terim_baska_kavrama_cevrilmez(self):
+        sozluk = {"rüşvet": "yolsuzluk", "çorba parası": "rüşvet"}
+        self.assertEqual(resmi_terime_cevir("Rüşvet", sozluk), "Rüşvet")
+        self.assertEqual(resmi_terime_cevir("çorba parası", sozluk), "rüşvet")
 
 
 class CezaTablosuTestleri(unittest.TestCase):

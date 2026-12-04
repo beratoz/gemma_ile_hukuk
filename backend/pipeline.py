@@ -41,7 +41,9 @@ MUTALAA_DUSUNMESI = os.getenv("ANSWER_REASONING_EFFORT", "")
 DUSUNME_EK_TOKENI = 3000
 
 TOPLAM_MAKS_KAVRAM = 8
-LLM_MAKS_KAVRAM = 5
+LLM_MAKS_KAVRAM = 5        # suclar
+LLM_MAKS_KURUM = 3         # genel hukum / usul kurumlari (mesru savunma, HAGB ...)
+EKSIK_SUC_MAKS_KAVRAM = 3
 MAKS_KAVRAM_UZUNLUGU = 100
 MAKS_EK_SORU_UZUNLUGU = 240
 KISA_MADDE_SORUSU_UZUNLUGU = 160
@@ -205,8 +207,12 @@ def resmi_terime_cevir(kavram: str, sozluk: dict[str, str]) -> str:
     """LLM'in yazdigi kavrami sozlukteki resmi terime cevirir: "meşru müdafaa" -> "meşru savunma".
 
     Resmi terim TCK madde basligiyla ayni oldugu icin baslik eslesmesi bulunur.
+    Kavram zaten bir resmi terimse degistirilmez ("rüşvet" -> "yolsuzluk" olmaz).
     """
     anahtar = turkce_kucuk_harf(kavram.strip())
+    resmi_terimler = {turkce_kucuk_harf(terim) for terim in sozluk.values()}
+    if anahtar in resmi_terimler:
+        return kavram
     return sozluk.get(anahtar) or sozluk.get(anahtar + "*") or kavram
 
 
@@ -233,15 +239,15 @@ def ek_soruyu_duzenle(ek_soru, ek_soru_izni: bool) -> str | None:
 
 
 def kavram_yanitini_coz(ham_yanit: str, ek_soru_izni: bool) -> tuple[list[str], str | None]:
-    """Modelin {"kavramlar": [...], "ek_soru": ...} yanitini cozer.
+    """Modelin {"suclar": [...], "kurumlar": [...], "ek_soru": ...} yanitini cozer.
 
-    JSON yoksa virgulle ayrilmis eski bicimi de kabul eder.
+    Eski {"kavramlar": [...]} bicimini ve JSON'suz virgullu listeyi de kabul eder.
+    Suclar once gelir (en fazla 5), sonra kurumlar (en fazla 3).
     """
     try:
         baslangic = ham_yanit.index("{")
         bitis = ham_yanit.rindex("}") + 1
         veri = json.loads(ham_yanit[baslangic:bitis])
-        kavramlar = veri.get("kavramlar", [])
         ek_soru = veri.get("ek_soru")
     except (ValueError, TypeError, AttributeError):
         if any(isaret in ham_yanit for isaret in "{}[]"):
@@ -249,15 +255,26 @@ def kavram_yanitini_coz(ham_yanit: str, ek_soru_izni: bool) -> tuple[list[str], 
         kavramlar = [kavram.strip()[:MAKS_KAVRAM_UZUNLUGU] for kavram in ham_yanit.split(",") if kavram.strip()]
         return kavramlar[:LLM_MAKS_KAVRAM], None
 
-    if not isinstance(kavramlar, list):
-        kavramlar = []
+    if "suclar" in veri or "kurumlar" in veri:
+        suclar = kavram_listesini_temizle(veri.get("suclar"))[:LLM_MAKS_KAVRAM]
+        kurumlar = kavram_listesini_temizle(veri.get("kurumlar"))[:LLM_MAKS_KURUM]
+        kavramlar = suclar + kurumlar
+    else:
+        kavramlar = kavram_listesini_temizle(veri.get("kavramlar"))[:LLM_MAKS_KAVRAM]
+
+    return kavramlar, ek_soruyu_duzenle(ek_soru, ek_soru_izni)
+
+
+def kavram_listesini_temizle(deger) -> list[str]:
+    """Liste olmayan veya bos ogeleri atar, uzunlugu sinirlar."""
+    if not isinstance(deger, list):
+        return []
 
     temiz_kavramlar = []
-    for kavram in kavramlar:
+    for kavram in deger:
         if isinstance(kavram, str) and kavram.strip():
             temiz_kavramlar.append(kavram.strip()[:MAKS_KAVRAM_UZUNLUGU])
-
-    return temiz_kavramlar[:LLM_MAKS_KAVRAM], ek_soruyu_duzenle(ek_soru, ek_soru_izni)
+    return temiz_kavramlar
 
 
 def tekrarlari_sil(kavramlar: list[str]) -> list[str]:
@@ -340,8 +357,8 @@ async def eksik_suclari_bul(
     for kavram in ham_yanit.split(","):
         kavram = kavram.strip()
         if kavram and kavram.upper() != "YOK":
-            eksikler.append(kavram)
-    return eksikler[:LLM_MAKS_KAVRAM]
+            eksikler.append(kavram[:MAKS_KAVRAM_UZUNLUGU])
+    return eksikler[:EKSIK_SUC_MAKS_KAVRAM]
 
 
 async def eksik_suclari_guvenli_bul(soru, referanslar, metadatalar, dil_modeli) -> list[str]:
@@ -420,8 +437,11 @@ async def analiz_olaylari(istek, durum):
             asama = "Eksik suç kontrolü"
             yield ilerleme("Kaynakların kapsamı kontrol ediliyor…")
             eksikler = await eksik_suclari_guvenli_bul(soru, referanslar, metadatalar, durum.dil_modeli)
-            if eksikler:
-                kavramlar = list(dict.fromkeys(kavramlar + eksikler))[:TOPLAM_MAKS_KAVRAM]
+            eksikler = [resmi_terime_cevir(kavram, durum.halk_dili_sozlugu or {}) for kavram in eksikler]
+            yeni_kavramlar = tekrarlari_sil(kavramlar + eksikler)
+            if len(yeni_kavramlar) > len(kavramlar):
+                # Eksik suc onerileri kendi payiyla eklenir; eskiden liste doluysa sessizce atiliyordu
+                kavramlar = yeni_kavramlar[:TOPLAM_MAKS_KAVRAM + EKSIK_SUC_MAKS_KAVRAM]
                 referanslar, kaynak_metni, metadatalar = await kaynaklari_ara(soru, kavramlar, durum)
 
             tablo = ceza_tablosu(referanslar, durum.ceza_indeksi)
