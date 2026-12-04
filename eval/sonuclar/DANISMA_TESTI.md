@@ -79,6 +79,29 @@
 
 **Uyarı:** 4. düzeltme bu 30 sorudaki eksikler görülerek yapılırsa bu set artık bağımsız ölçüm sayılmaz. Etkisini ölçmek için ayrı, yeni bir soru seti gerekir; aksi halde %100'e yakın sonuç yine yanıltıcı olur (6 soruluk sette olduğu gibi).
 
+## Adım 5 sonrası (`adim-5-danisma-duzeltmeleri`)
+
+Öncelik 1–3 düzeltildi (şikâyet kapsamı, HAGB kuralı, aralık kontrolü), 4–5 bilerek yapılmadı. Aynı 30 soru aynı kurulumla 1 kez daha çalıştırıldı: [`danisma30-adim5-12b.md`](danisma30-adim5-12b.md).
+
+| | Önce | Adım 5 |
+|---|---:|---:|
+| Kaynak kapsaması | %82 | **%85** |
+| Yanıtta atıf | %77 | %77 |
+| Otomatik kontrol uyarısı | 4 (dördü yanlış alarm) | 3 (1 gerçek hata, 2 iki suçun toplam cezası) |
+| HAGB / paraya çevirme geçen yanıt | 24 | 27 |
+| Kanunen mümkün olmayan HAGB / paraya çevirme | 5 | **0** |
+| Ortalama süre | 58,0 sn | 60,7 sn |
+
+**Bulgu 2 (şikâyet kapsamı):** tablo artık "TCK 139/1 (yalnızca TCK 132, 133, 134 için)" yazıyor. Instagram sorusunda 136 resen, soyunma odası kamerasında 134 şikâyete bağlı (ikisi de doğru).
+
+**Bulgu 3 (HAGB):** önceki 5 hatalı iddia (nitelikli yağmada HAGB; 106/2, 204/1, 252/4'te paraya çevirme; teşebbüs halindeki öldürmede HAGB) bu çalıştırmada yok. HAGB artık çoğunlukla koşullu yazılıyor ("hükmolunacak ceza alt sınırdan verilirse ve önceki kasıtlı suçtan mahkûmiyet yoksa"); yüksek cezalı suçlarda "mümkün değil" deniyor. Kalan küçük hatalar: 136'nın alt sınırı "iki yılı aşıyor" denildi (tam 2 yıl); sabıka şartı da 231/5'e dayandırıldı; iki yanıt prompttaki "HAGB kuralı" adını kullanıcıya yazdı; TCK 50/2 (seçimlik cezada hapis seçilirse çevrilmez) hiç anılmıyor.
+
+**Bulgu 4 (otomatik kontrol):** bitişik sayılar ("onbeş", "onsekiz") ve oranla hesaplanan aralıklar (89/2-b, 252/4) artık uyarı vermiyor. Bıçaklı yaralama yanıtının 86/1 için yazdığı "altı aydan üç yıla" aralığı yakalandı; kanunda "bir yıl altı aydan üç yıla". Diğer iki uyarı, iki suçun aralıklarının toplanmasından (141 + 158 → 4–13 yıl; 85 + 176 → 2–7 yıl).
+
+**Değişmeyenler:** 165, 245 ve 154 hâlâ kaynaklara gelmiyor; çalıntı telefon 141, tarla 151 ile değerlendiriliyor (Bulgu 1). Havaya ateşte 170 bu kez geldi, ama bu kavram çıkarmanın değişkenliği (kavramlar arasına "genel güvenliğin kasten tehlikeye sokulması" girdi), düzeltmenin etkisi değil.
+
+**Yeni görülen:** iki yanıtta olayda dayanağı olmayan "olası" suç başlıkları: müdür sorusunda "müdür kamu görevlisiyse" diye TCK 250 ve 94, karşılıksız çekte TCK 159/1. Kaynaklar önceki çalıştırmayla aynı; mütalaa değişkenliği. Ayrıca `data/rag/cmk_rag.json`'daki CMK 231 metni eski: AYM'nin iptal dipnotu var, 7589 sayılı Kanunla (RG 31/7/2026) yeniden yazılan hali yok.
+
 ## Sınırlar
 
 - Her soru 1 kez çalıştırıldı; önceki ölçümlerde aynı soruda denemeler arasında atıf ±1–2 madde oynuyordu.

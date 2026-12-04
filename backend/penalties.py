@@ -18,6 +18,8 @@ MAKS_TABLO_UZUNLUGU = 2400
 
 # Sikayet sarti suc maddesinde degil ayri bir maddede duzenlenen suclar.
 # Suc maddesi bulunursa o maddenin sikayet satirlari da tabloya eklenir.
+# TCK 139 kisisel veri suclarini (135, 136, 138) acikca haric tutar; 137 yalnizca
+# nitelikli hal maddesidir, sikayet durumu temel suca baglidir.
 SIKAYET_MADDELERI = {
     "TCK 125": "TCK 131",
     "TCK 127": "TCK 131",
@@ -26,10 +28,6 @@ SIKAYET_MADDELERI = {
     "TCK 132": "TCK 139",
     "TCK 133": "TCK 139",
     "TCK 134": "TCK 139",
-    "TCK 135": "TCK 139",
-    "TCK 136": "TCK 139",
-    "TCK 137": "TCK 139",
-    "TCK 138": "TCK 139",
 }
 SIKAYET_DESENI = re.compile(r"şik[âa]yet", re.IGNORECASE)
 
@@ -162,13 +160,16 @@ def tablo_maddeleri(referanslar: list[str]) -> list[str]:
 
 
 def sikayet_kapsami(sikayet_maddesi: str) -> str:
-    """"TCK 139" -> "TCK 132–138". Metindeki "bu bölümde yer alan suçlar" ifadesinin kapsamı."""
+    """"TCK 139" -> "TCK 132, 133, 134": sikayet maddesinin gercekten kapsadigi suclar.
+
+    Aralik ("132–138") yazilmaz; arada haric tutulan maddeler (135, 136, 138) olabilir.
+    """
     numaralar = [
-        int(suc.split(" ")[1])
+        suc.split(" ")[1]
         for suc, madde in SIKAYET_MADDELERI.items()
         if madde == sikayet_maddesi
     ]
-    return f"TCK {min(numaralar)}–{max(numaralar)}"
+    return "TCK " + ", ".join(numaralar)
 
 
 def tablo_satiri_yaz(kaynak: str, referans: str, satir: str) -> str:
@@ -230,6 +231,27 @@ ALT_SINIR_DESENI = re.compile(rf"(?<![\wçğıöşü.,])({SURE})(?:dan|den|tan|t
 AZ_OLAMAZ_DESENI = re.compile(r"az\s+ol(?:amaz|mamak)", re.IGNORECASE)
 CUMLE_AYIRICI = re.compile(r"[.;\n]")
 
+# Kanunda bitisik yazilan sayilar: "onbeş", "oniki", "yirmibir"
+BIRLESIK_SAYI_DESENI = re.compile(
+    r"\b(on|yirmi|otuz|kırk|elli)(bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz)\b",
+    re.IGNORECASE,
+)
+
+# Kaynakta gecen kesin oranli artirim/indirim ifadeleri ve carpanlari.
+# "oranına kadar" (en fazla) gibi belirsiz oranlar bilerek alinmaz.
+ORAN_IFADELERI = (
+    (re.compile(r"yarı(?:sı)? oranında[^.;]{0,60}?artırılır", re.IGNORECASE), 3 / 2),
+    (re.compile(r"bir katı?(?: oranında)? artırılır", re.IGNORECASE), 2),
+    (re.compile(r"iki katı?(?: oranında)? artırılır", re.IGNORECASE), 3),
+    (re.compile(r"üçte biri? oranında artırılır", re.IGNORECASE), 4 / 3),
+    (re.compile(r"dörtte biri? oranında artırılır", re.IGNORECASE), 5 / 4),
+    (re.compile(r"altıda biri? oranında artırılır", re.IGNORECASE), 7 / 6),
+    (re.compile(r"yarı(?:sı)? oranında indirilir", re.IGNORECASE), 1 / 2),
+    (re.compile(r"üçte biri? oranında indirilir", re.IGNORECASE), 2 / 3),
+)
+ORAN_TOLERANSI = 0.02
+MIN_TOLERANS_GUN = 3
+
 
 def gune_cevir(sure: str) -> int:
     """"bir yıl altı ay" -> 540, "1,5 yıl" -> 540 (yil 360, ay 30 gun sayilir)."""
@@ -247,8 +269,12 @@ def gune_cevir(sure: str) -> int:
 
 
 def metni_duzelt(metin: str) -> str:
-    """Bolunmez boslugu duzeltir; cumle basindaki "İki yıl" da eslessin diye İ/I kucultulur."""
-    return metin.replace(" ", " ").replace("İ", "i").replace("I", "ı")
+    """Bolunmez boslugu duzeltir; cumle basindaki "İki yıl" da eslessin diye İ/I kucultulur.
+
+    Kanundaki bitisik sayilar ayrilir: "onbeş yıla" -> "on beş yıla" (35/2, 149/1).
+    """
+    metin = metin.replace(chr(0xA0), " ").replace("İ", "i").replace("I", "ı")
+    return BIRLESIK_SAYI_DESENI.sub(r"\1 \2", metin)
 
 
 def araliklari_bul(metin: str) -> list[tuple[str, tuple[int, int]]]:
@@ -300,24 +326,54 @@ def kanuni_alt_sinirlari_bul(metin: str) -> set[int]:
     return alt_sinirlar
 
 
+def oranlari_bul(metin: str) -> set[float]:
+    """Kaynakta gecen kesin oranli degisiklikler: "yarı oranında artırılır" -> {1.5}"""
+    metin = metni_duzelt(metin)
+    return {carpan for desen, carpan in ORAN_IFADELERI if desen.search(metin)}
+
+
+def yakin_mi(deger: float, hedef: float) -> bool:
+    """Gun hesabindaki yuvarlama farklarina tolerans: en az MIN_TOLERANS_GUN gun."""
+    return abs(deger - hedef) <= max(MIN_TOLERANS_GUN, hedef * ORAN_TOLERANSI)
+
+
+def oranla_turetilmis_mi(aralik: tuple[int, int], kaynaktaki_araliklar: set, carpanlar: set[float]) -> bool:
+    """Aralik, kaynaktaki bir araligin kaynakta gecen bir oranla carpimi mi?
+
+    Ornek: 89/1 "dört aydan iki yıla" + 89/2 "yarı oranında artırılır" -> "6 aydan 3 yıla".
+    """
+    alt, ust = aralik
+    for kaynak_alt, kaynak_ust in kaynaktaki_araliklar:
+        for carpan in carpanlar:
+            if yakin_mi(alt, kaynak_alt * carpan) and yakin_mi(ust, kaynak_ust * carpan):
+                return True
+    return False
+
+
 def kaynaksiz_araliklar(yanit: str, kaynaklar: str) -> list[str]:
     """Yanitta gecen ama kaynak metinlerde karsiligi olmayan araliklar ve ust sinirlar.
 
-    Kanuni alt sinirdan turetilen aralik ("dört yıldan az olamaz" + "on yıla kadar"
-    -> "4 yıldan 10 yıla kadar") kaynakli sayilir.
+    Kaynakli sayilan turetmeler:
+    - kanuni alt sinirdan: "dört yıldan az olamaz" + "on yıla kadar" -> "4 yıldan 10 yıla kadar"
+    - kaynakta gecen kesin bir oranla: 252/1 "dört yıldan oniki yıla" + 252/4 "yarı oranında
+      indirilir" -> "2 yıldan 6 yıla kadar"
     """
     kaynaktaki_araliklar = {deger for _, deger in araliklari_bul(kaynaklar)}
     ust_sinirlar = ust_sinirlari_bul(kaynaklar)
     alt_sinirlar = kanuni_alt_sinirlari_bul(kaynaklar)
+    carpanlar = oranlari_bul(kaynaklar)
 
     eksikler = []
     for ifade, (alt, ust) in araliklari_bul(yanit):
-        turetilmis = alt in alt_sinirlar and ust in ust_sinirlar
-        if (alt, ust) not in kaynaktaki_araliklar and not turetilmis and ifade not in eksikler:
+        alt_sinirdan = alt in alt_sinirlar and ust in ust_sinirlar
+        orandan = oranla_turetilmis_mi((alt, ust), kaynaktaki_araliklar, carpanlar)
+        kaynakli = (alt, ust) in kaynaktaki_araliklar or alt_sinirdan or orandan
+        if not kaynakli and ifade not in eksikler:
             eksikler.append(ifade)
 
     for ifade, ust in tek_sinirlari_bul(yanit):
-        if ust not in ust_sinirlar and ifade not in eksikler:
+        orandan = any(yakin_mi(ust, sinir * carpan) for sinir in ust_sinirlar for carpan in carpanlar)
+        if ust not in ust_sinirlar and not orandan and ifade not in eksikler:
             eksikler.append(ifade)
     return eksikler
 
