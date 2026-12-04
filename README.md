@@ -203,6 +203,51 @@ Tarayıcıda aç: **http://localhost:5173**
 
 ---
 
+## 🧠 LLM Karşılaştırması — Gemma 4 E2B vs Gemma 4 12B — 4 Aralık 2026
+
+Aynı 6 soru ve aynı embedding (E5) ile yalnızca LLM değiştirildi: **Gemma 4 E2B** (mevcut) ve **Gemma 4 12B** (`gemma-4-12b-it-qat`, Q4_0, 7,15 GB). Her soru 2'şer kez çalıştırıldı. İki modelde de **mütalaa düşünerek** üretildi (LM Studio'da Gemma 4 varsayılan olarak düşünür); kavram çıkarma her ikisinde de düşünmesiz.
+
+| | Gemma 4 E2B | Gemma 4 12B |
+|---|---|---|
+| Kapsama (getirilen kaynaklarda beklenen madde) | 26/40 = %65 | 22/40 = %55 |
+| Ortalama süre | 19,5 sn | 56,7 sn |
+| VRAM (16384 bağlam) | ~4 GB | ~9,1 GB |
+| Kesilen / hatalı yanıt | 0 | 0 |
+
+**Kapsama neden düştü?** Kapsama yalnızca *aramanın getirdiği kaynakları* ölçer, yanıtın doğruluğunu ölçmez. 12B, Aşama 1'de daha az kavram çıkardı. Örneğin şantaj sorusunda "tehdit" kavramı çıkmadığı için TCK 106 ve 107 kaynaklara gelmedi.
+
+**Yanıt kalitesi (ceza aralıkları `tck_rag.json` ile kontrol edildi):**
+
+| Soru | Gemma 4 E2B | Gemma 4 12B |
+|---|---|---|
+| Kavga + küfür + tokat | 86/2 doğru; "hakarette şikâyet aranmaz" (yanlış) | 86/2 ve 125/1 doğru, TCK 29 (haksız tahrik) ele alındı, şikâyet bilgisi doğru |
+| Gece kapı kırıp TV çalma | 116/4 yerine 116/1, 142 yerine 141; şikâyet bilgisi karışık | 116/4, 142/2-h (5–10 yıl), 151/1 ve 142/4 (şikâyet aranmaz) **hepsi doğru** |
+| Fotoğraf şantajı | 106, 107, 134 bulundu | 134/2, 136 ve 139 (resen takip) doğru; 107 kaynakta olmadığı için aralık uydurmadı. **Hata:** TCK 226 (müstehcenlik) yanlış uygulandı |
+| İnternet dolandırıcılığı | "Şikâyete tabi" (yanlış) | 157/1 aralığı ve resen takip doğru |
+| Meşru savunma | Ev sahibine TCK 116 ve 29 uygulandı, aralık yok | TCK 25: orantılıysa ceza verilmez (doğru); TCK 27/2 eksik |
+| HAGB | Genel, belirsiz | CMK 231 (2 yıl sınırı, 5 yıl denetim) ve CGTİK 16/3 doğru; zararın giderilmesi şartı eksik |
+
+**Sonuç:** 12B, E2B'nin her soruda yaptığı usul hatalarını (şikâyet, yanlış fıkra) büyük ölçüde gidermiş; kaynakta olmayan bilgiyi uydurmak yerine yazmamayı seçiyor. Bedeli ~3 kat süre ve ~2 kat VRAM. Zayıf nokta artık LLM değil, Aşama 1'in kavram çıkarması ve arama.
+
+**Eklenenler / değişenler:**
+- `backend/pipeline.py`: düşünme seviyesi `.env`'den ayarlanabilir: `CONCEPT_REASONING_EFFORT` (kavram çıkarma ve eksik suç kontrolü, varsayılan `none`) ve `ANSWER_REASONING_EFFORT` (mütalaa, varsayılan boş = modelin varsayılanı). Düşünme açılırsa yanıt sınırına 2048 token pay eklenir. Varsayılanlarla davranış değişmedi.
+- `eval/embedding_karsilastirma.py`: kayıtlara düşünme ayarı eklendi; `karsilastir` komutuna `--rapor`, `--baslik`, `--aciklama` seçenekleri eklendi.
+- `eval/sonuclar/gemma4-12b.md` / `.json` (tüm mütalaalar) ve `LLM_KARSILASTIRMA.md`.
+
+**12B'ye geçmek için:**
+```powershell
+~/.lmstudio/bin/lms unload --all
+~/.lmstudio/bin/lms load gemma-4-12b-it-qat --context-length 16384 --parallel 1 --yes
+```
+ardından `.env`'de `LM_MODEL_NAME=gemma-4-12b-it-qat`. (`baslat.bat` şimdilik E2B yükler.)
+
+```bash
+python eval/embedding_karsilastirma.py calistir --etiket gemma4-12b
+python eval/embedding_karsilastirma.py karsilastir e5-base gemma4-12b --rapor LLM_KARSILASTIRMA.md --baslik "LLM karşılaştırması"
+```
+
+---
+
 ## 🔬 Embedding Modeli Karşılaştırması — 4 Aralık 2026
 
 Şu anki `intfloat/multilingual-e5-base` ile Google'ın `google/embeddinggemma-2` modeli uçtan uca karşılaştırıldı. Aynı 6 soru (kavga, gece hırsızlık, şantaj, internet dolandırıcılığı, meşru savunma, HAGB) her modelle **2'şer kez** çalıştırıldı. LLM her iki testte de **Gemma 4 E2B** idi; değişen tek şey embedding modeli ve koleksiyondu.
