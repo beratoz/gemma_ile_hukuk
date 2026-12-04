@@ -4,6 +4,7 @@
 - Embedding modeli: `intfloat/multilingual-e5-base`
 - Koleksiyon: `tck_koleksiyonu_e5` (1695 belge)
 - LLM: `google/gemma-4-e2b`
+- Düşünme: kavram çıkarma `none`, mütalaa `varsayılan`
 - Tekrar: her soru 2 kez
 
 **Kapsama:** 26/40 = 65% · **Ortalama süre:** 19.5 sn · **Hatalı deneme:** 0 · **Otomatik kontrol uyarısı:** 0 · **Ek soru (kapsamaya katılmadı):** 0

@@ -125,6 +125,8 @@ def calistir(etiket: str, api_adresi: str, tekrar_sayisi: int):
         "koleksiyon": env.get("COLLECTION_NAME"),
         "belge_sayisi": saglik.get("collection_doc_count"),
         "llm": env.get("LM_MODEL_NAME"),
+        "kavram_dusunmesi": env.get("CONCEPT_REASONING_EFFORT", "none"),
+        "mutalaa_dusunmesi": env.get("ANSWER_REASONING_EFFORT") or "varsayılan",
         "tekrar_sayisi": tekrar_sayisi,
         "sonuclar": [],
     }
@@ -186,6 +188,13 @@ def ozet_hesapla(kayit: dict) -> dict:
     }
 
 
+def dusunme_metni(kayit: dict) -> str:
+    """Eski kayitlarda alan yoksa o gunku varsayilan gecerliydi."""
+    kavram = kayit.get("kavram_dusunmesi", "none")
+    mutalaa = kayit.get("mutalaa_dusunmesi", "varsayılan")
+    return f"kavram çıkarma `{kavram}`, mütalaa `{mutalaa}`"
+
+
 def kapsama_hucresi(sonuc: dict) -> str:
     if ek_soru_soruldu(sonuc):
         return "ek soru"
@@ -204,6 +213,7 @@ def rapor_yaz(kayit: dict) -> str:
         f"- Embedding modeli: `{kayit['embedding_modeli']}`",
         f"- Koleksiyon: `{kayit['koleksiyon']}` ({kayit['belge_sayisi']} belge)",
         f"- LLM: `{kayit['llm']}`",
+        f"- Düşünme: {dusunme_metni(kayit)}",
         f"- Tekrar: her soru {kayit['tekrar_sayisi']} kez",
         "",
         f"**Kapsama:** {ozet['toplam_bulunan']}/{ozet['toplam_beklenen']} = {ozet['kapsama']:.0%} · "
@@ -251,7 +261,12 @@ def rapor_yaz(kayit: dict) -> str:
     return "\n".join(satirlar) + "\n"
 
 
-def karsilastir(etiketler: list[str]):
+VARSAYILAN_RAPOR = "KARSILASTIRMA.md"
+VARSAYILAN_BASLIK = "Embedding modeli karşılaştırması"
+VARSAYILAN_ACIKLAMA = "Aynı sorular, aynı LLM; yalnızca embedding modeli ve koleksiyon değişiyor."
+
+
+def karsilastir(etiketler: list[str], rapor_adi: str, baslik_metni: str, aciklama: str):
     kayitlar = []
     for etiket in etiketler:
         yol = SONUC_KLASORU / f"{etiket}.json"
@@ -262,9 +277,9 @@ def karsilastir(etiketler: list[str]):
     baslik = "| | " + " | ".join(k["etiket"] for k in kayitlar) + " |"
     ayirici = "|---|" + "---|" * len(kayitlar)
     satirlar = [
-        "# Embedding modeli karşılaştırması",
+        f"# {baslik_metni}",
         "",
-        "Aynı sorular, aynı LLM; yalnızca embedding modeli ve koleksiyon değişiyor.",
+        aciklama,
         "",
         "## Modeller",
         "",
@@ -272,7 +287,7 @@ def karsilastir(etiketler: list[str]):
     for kayit in kayitlar:
         satirlar.append(
             f"- **{kayit['etiket']}**: `{kayit['embedding_modeli']}` — koleksiyon `{kayit['koleksiyon']}`, "
-            f"LLM `{kayit['llm']}`, {kayit['tarih']}"
+            f"LLM `{kayit['llm']}`, düşünme: {dusunme_metni(kayit)}, {kayit['tarih']}"
         )
 
     ozetler = [ozet_hesapla(k) for k in kayitlar]
@@ -311,7 +326,7 @@ def karsilastir(etiketler: list[str]):
             hucreler.append(hucre)
         satirlar.append(f"| {kimlik} | " + " | ".join(hucreler) + " |")
 
-    cikti = SONUC_KLASORU / "KARSILASTIRMA.md"
+    cikti = SONUC_KLASORU / rapor_adi
     cikti.write_text("\n".join(satirlar) + "\n", encoding="utf-8")
     print(f"Yazıldı: {cikti}")
 
@@ -327,12 +342,15 @@ def main():
 
     karsilastir_komutu = alt.add_parser("karsilastir", help="Kayıtlı sonuçlardan KARSILASTIRMA.md üretir")
     karsilastir_komutu.add_argument("etiketler", nargs="+")
+    karsilastir_komutu.add_argument("--rapor", default=VARSAYILAN_RAPOR, help="Çıktı dosyasının adı")
+    karsilastir_komutu.add_argument("--baslik", default=VARSAYILAN_BASLIK)
+    karsilastir_komutu.add_argument("--aciklama", default=VARSAYILAN_ACIKLAMA)
 
     argumanlar = ayristirici.parse_args()
     if argumanlar.komut == "calistir":
         calistir(argumanlar.etiket, argumanlar.api.rstrip("/"), argumanlar.tekrar)
     else:
-        karsilastir(argumanlar.etiketler)
+        karsilastir(argumanlar.etiketler, argumanlar.rapor, argumanlar.baslik, argumanlar.aciklama)
 
 
 if __name__ == "__main__":

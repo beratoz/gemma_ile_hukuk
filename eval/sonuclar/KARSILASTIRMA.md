@@ -4,8 +4,8 @@ Aynı sorular, aynı LLM; yalnızca embedding modeli ve koleksiyon değişiyor.
 
 ## Modeller
 
-- **e5-base**: `intfloat/multilingual-e5-base` — koleksiyon `tck_koleksiyonu_e5`, LLM `google/gemma-4-e2b`, 2026-12-04T14:55:24
-- **embeddinggemma-2**: `google/embeddinggemma-2` — koleksiyon `tck_koleksiyonu_gemma2`, LLM `google/gemma-4-e2b`, 2026-12-04T14:50:57
+- **e5-base**: `intfloat/multilingual-e5-base` — koleksiyon `tck_koleksiyonu_e5`, LLM `google/gemma-4-e2b`, düşünme: kavram çıkarma `none`, mütalaa `varsayılan`, 2026-12-04T14:55:24
+- **embeddinggemma-2**: `google/embeddinggemma-2` — koleksiyon `tck_koleksiyonu_gemma2`, LLM `google/gemma-4-e2b`, düşünme: kavram çıkarma `none`, mütalaa `varsayılan`, 2026-12-04T14:50:57
 
 ## Özet
 

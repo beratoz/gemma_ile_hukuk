@@ -32,6 +32,12 @@ EKSIK_SUC_MAKS_TOKEN = 300
 MUTALAA_SICAKLIGI = 0.1
 MUTALAA_MAKS_TOKEN = 4000
 
+# Dusunme (reasoning_effort): "none" kapatir, "low"/"high" acar, bos = modelin varsayilani.
+# LM Studio'da Gemma 4 varsayilan olarak dusunur; dusunce metni ayri alanda gelir, ekrana basilmaz.
+KAVRAM_DUSUNMESI = os.getenv("CONCEPT_REASONING_EFFORT", "none")
+MUTALAA_DUSUNMESI = os.getenv("ANSWER_REASONING_EFFORT", "")
+DUSUNME_EK_TOKENI = 2048
+
 TOPLAM_MAKS_KAVRAM = 8
 LLM_MAKS_KAVRAM = 5
 MAKS_KAVRAM_UZUNLUGU = 100
@@ -62,6 +68,13 @@ HATA_MESAJI = (
 
 class CiktiSiniriAsildi(Exception):
     """Model yaniti maks_token sinirinda kesildi."""
+
+
+def dusunme_payi(dusunme_seviyesi: str) -> int:
+    """Dusunme aciksa dusunce token'lari yanit sinirini yemesin diye ek pay verir."""
+    if dusunme_seviyesi == "none":
+        return 0
+    return DUSUNME_EK_TOKENI
 
 
 class DilModeli:
@@ -99,8 +112,19 @@ class DilModeli:
             return cevap.choices[0].message.content.strip()
         return ""
 
-    async def yanit_akisi(self, sistem_promptu: str, mesaj: str, sicaklik: float, maks_token: int):
+    async def yanit_akisi(
+        self,
+        sistem_promptu: str,
+        mesaj: str,
+        sicaklik: float,
+        maks_token: int,
+        dusunme_seviyesi: str | None = None,
+    ):
         """Yaniti parca parca (token token) dondurur."""
+        ek_ayarlar = {}
+        if dusunme_seviyesi:
+            ek_ayarlar["reasoning_effort"] = dusunme_seviyesi
+
         akis = await self.istemci.chat.completions.create(
             model=self.model_adi,
             messages=[
@@ -110,6 +134,7 @@ class DilModeli:
             temperature=sicaklik,
             max_tokens=maks_token,
             stream=True,
+            extra_body=ek_ayarlar,
         )
 
         sinira_ulasti = False
@@ -258,8 +283,8 @@ async def kavramlari_cikar(
         prompt,
         soru,
         sicaklik=KAVRAM_SICAKLIGI,
-        maks_token=KAVRAM_MAKS_TOKEN,
-        dusunme_seviyesi="none",
+        maks_token=KAVRAM_MAKS_TOKEN + dusunme_payi(KAVRAM_DUSUNMESI),
+        dusunme_seviyesi=KAVRAM_DUSUNMESI,
     )
     llm_kavramlari, ek_soru = kavram_yanitini_coz(ham_yanit, ek_soru_izni)
     sozluk_kavramlari = halk_dili_kavramlari(soru, halk_dili_sozlugu or {})
@@ -291,8 +316,8 @@ async def eksik_suclari_bul(
         EKSIK_SUC_PROMPTU,
         mesaj,
         sicaklik=EKSIK_SUC_SICAKLIGI,
-        maks_token=EKSIK_SUC_MAKS_TOKEN,
-        dusunme_seviyesi="none",
+        maks_token=EKSIK_SUC_MAKS_TOKEN + dusunme_payi(KAVRAM_DUSUNMESI),
+        dusunme_seviyesi=KAVRAM_DUSUNMESI,
     )
 
     if not ham_yanit or ham_yanit.upper().startswith("YOK"):
@@ -403,6 +428,7 @@ async def analiz_olaylari(istek, durum):
                     mesaj,
                     sicaklik=MUTALAA_SICAKLIGI,
                     maks_token=MUTALAA_MAKS_TOKEN,
+                    dusunme_seviyesi=MUTALAA_DUSUNMESI or None,
                 ):
                     parcalar.append(parca)
                     yield {"type": "token", "content": parca}
