@@ -203,6 +203,38 @@ Tarayıcıda aç: **http://localhost:5173**
 
 ---
 
+## 🔬 Embedding Modeli Karşılaştırması — 4 Aralık 2026
+
+Şu anki `intfloat/multilingual-e5-base` ile Google'ın `google/embeddinggemma-2` modeli uçtan uca karşılaştırıldı. Aynı 6 soru (kavga, gece hırsızlık, şantaj, internet dolandırıcılığı, meşru savunma, HAGB) her modelle **2'şer kez** çalıştırıldı. LLM her iki testte de **Gemma 4 E2B** idi; değişen tek şey embedding modeli ve koleksiyondu.
+
+| | E5-base (mevcut) | EmbeddingGemma 2 |
+|---|---|---|
+| Kapsama (beklenen maddelerden bulunan) | 26/40 = **%65** | 28/40 = **%70** |
+| Ortalama süre | 19,5 sn | 19,4 sn |
+| Hatalı / kesilen yanıt | 0 | 0 |
+| İndirme boyutu | ~1,1 GB | ~1,5 GB |
+
+**Farklar kısaca:**
+- **Tek fark kavga sorusunda:** EmbeddingGemma 2 TCK 129'u (karşılıklı hakaret) iki denemede de buldu ve yanıtta kullandı; E5 bulamadı. Diğer 5 soruda iki model aynı maddeleri buldu.
+- **İkisinin de kaçırdıkları:** TCK 29 (haksız tahrik), 143 (gece vakti), meşru savunma sorusunda 27/86/87, HAGB'de TCK 51. Bunların sebebi embedding değil, Aşama 1'in kavramları eksik çıkarması.
+- **Sonuç:** Yön EmbeddingGemma 2'den yana, ama 12 denemede tek soruluk fark kesin bir üstünlük için yetersiz. Proje şimdilik **E5 ile çalışmaya devam ediyor.**
+
+**Eklenenler:**
+- `eval/karsilastirma_sorulari.json`: 6 soru ve beklenen maddeler (veriden doğrulandı).
+- `eval/embedding_karsilastirma.py`: soruları çalışan API'ye gönderir (`calistir`) ve sonuçları karşılaştırır (`karsilastir`). Sistem netleştirme sorusu sorarsa sabit bir ek bilgiyle yanıtlar.
+- `eval/sonuclar/`: her model için ayrıntılı rapor (`e5-base.md`, `embeddinggemma-2.md`; tüm mütalaalar dahil), ham `.json` ve `KARSILASTIRMA.md`.
+- Embedding önekleri artık `.env`'den ayarlanabiliyor: `EMBEDDING_QUERY_PREFIX`, `EMBEDDING_DOCUMENT_PREFIX`. Varsayılan E5 (`query: ` / `passage: `), mevcut davranış değişmedi.
+
+**EmbeddingGemma 2'ye geçmek için:** `.env`'de `EMBEDDING_MODEL_NAME=google/embeddinggemma-2`, yeni bir `COLLECTION_NAME`, `EMBEDDING_QUERY_PREFIX="task: search result | query: "` ve `EMBEDDING_DOCUMENT_PREFIX="title: none | text: "` ayarlanır, ardından `backend/tck_indeksleme.py` bir kez çalıştırılır (~5 dk). Model sadece metin için kullanılsa bile `pillow` ve `torchvision` (CPU) paketlerini istiyor. `google/embeddinggemma-300m` Hugging Face'te lisans onayı gerektirdiği için bu testte yer almadı.
+
+```bash
+# API ve LM Studio açıkken, proje kökünden
+python eval/embedding_karsilastirma.py calistir --etiket e5-base
+python eval/embedding_karsilastirma.py karsilastir e5-base embeddinggemma-2
+```
+
+---
+
 ## 🧾 Okunabilir Kod — 20 Kasım 2026
 
 Kodun sunulabilir ve kolay okunur olması için yapılan düzenleme. **Davranış değişmedi**: aynı promptlar, aynı arama ve ceza tablosu, aynı API.

@@ -30,7 +30,7 @@ from pipeline import (
     kavramlari_cikar,
     sse_akisi,
 )
-from retrieval import BM25Indeksi, acik_madde_referanslari, kelimelere_ayir, maddeleri_bul
+from retrieval import SORGU_ONEKI, BM25Indeksi, acik_madde_referanslari, kelimelere_ayir, maddeleri_bul
 
 KUTUPHANELER = ("fastapi", "chromadb", "openai", "sentence_transformers", "dotenv")
 KUTUPHANELER_KURULU = all(importlib.util.find_spec(ad) is not None for ad in KUTUPHANELER)
@@ -64,7 +64,7 @@ class SahteKoleksiyon:
 
 class SahteEmbedding:
     def encode(self, metin, **ayarlar):
-        assert metin.startswith("query: ")
+        assert metin.startswith(SORGU_ONEKI)
         return SimpleNamespace(tolist=lambda: [0.1, 0.2])
 
 

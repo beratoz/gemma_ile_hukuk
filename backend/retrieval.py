@@ -10,6 +10,7 @@ Iki kanalin siralamalari Reciprocal Rank Fusion (RRF) ile birlestirilir.
 from __future__ import annotations
 
 import math
+import os
 import re
 from collections import Counter, defaultdict
 from typing import TYPE_CHECKING
@@ -20,6 +21,9 @@ if TYPE_CHECKING:
 
 
 BASLIK_KAYNAKLARI = ("TCK", "CMK")
+
+# Embedding modeline gore sorgu oneki (E5: "query: ", EmbeddingGemma: "task: search result | query: ")
+SORGU_ONEKI = os.getenv("EMBEDDING_QUERY_PREFIX", "query: ")
 
 DURAK_KELIMELERI = {
     "ve", "veya", "ile", "bir", "bu", "su", "o", "da", "de",
@@ -195,8 +199,8 @@ def anlamsal_ara(
     koleksiyon: "chromadb.Collection",
     limit: int,
 ) -> list[dict]:
-    """E5 vektoru ile ChromaDB'de arama yapar."""
-    vektor = embedding_modeli.encode("query: " + sorgu, normalize_embeddings=True).tolist()
+    """Embedding vektoru ile ChromaDB'de arama yapar."""
+    vektor = embedding_modeli.encode(SORGU_ONEKI + sorgu, normalize_embeddings=True).tolist()
     sonuc = koleksiyon.query(query_embeddings=[vektor], n_results=limit, where={"mulga": False})
 
     parcalar = []
