@@ -35,6 +35,7 @@ from pipeline import (
     halk_dili_kavramlari,
     kavram_yanitini_coz,
     kavramlari_cikar,
+    ornekleme_ayarlari,
     resmi_terime_cevir,
     sse_akisi,
 )
@@ -345,6 +346,10 @@ class EslestirmeTestleri(unittest.TestCase):
         self.assertEqual(resmi_terime_cevir("Rüşvet", sozluk), "Rüşvet")
         self.assertEqual(resmi_terime_cevir("çorba parası", sozluk), "rüşvet")
 
+    def test_ornekleme_ayarlari_bos_degerleri_gondermez(self):
+        self.assertEqual(ornekleme_ayarlari("", ""), {})
+        self.assertEqual(ornekleme_ayarlari("0.95", "64"), {"top_p": 0.95, "top_k": 64})
+
 
 class CezaTablosuTestleri(unittest.TestCase):
     KAYITLAR = {
@@ -384,6 +389,23 @@ class CezaTablosuTestleri(unittest.TestCase):
         self.assertIn("Otomatik kontrol", aralik_uyarisi(eksikler))
         self.assertEqual(aralik_uyarisi([]), "")
 
+    def test_tek_sinir_ve_rakamli_aralik_kontrol_edilir(self):
+        kaynak = "(1) ... bir yıldan üç yıla kadar hapis cezası verilir. İki yıl veya daha az süreyle hapis."
+        yanit = "Şantaj (1-3 yıl), üç yıla kadar, 2 yıla kadar; ayrıca 2-5 yıl ve beş yıla kadar."
+        self.assertEqual(kaynaksiz_araliklar(yanit, kaynak), ["2-5 yıl", "beş yıla kadar"])
+
+    def test_ondalikli_sure_tek_parca_okunur(self):
+        self.assertEqual(araliklari_bul("1,5 yıldan 4,5 yıla kadar"), [("1,5 yıldan 4,5 yıla kadar", (540, 1620))])
+        self.assertEqual(kaynaksiz_araliklar("4,5 yıla kadar", "bir yıldan beş yıla kadar"), ["4,5 yıla kadar"])
+
+    def test_kanuni_alt_sinirdan_turetilen_aralik_kabul_edilir(self):
+        kaynak = (
+            "(1) ... üç yıldan on yıla kadar hapis cezası verilir. Ancak, (f) bendinde hapis cezasının "
+            "alt sınırı dört yıldan, adli para cezasının miktarı menfaatin iki katından az olamaz."
+        )
+        yanit = "158/1-f: 4 yıldan 10 yıla kadar; yanlış örnek: 4 yıldan 12 yıla kadar"
+        self.assertEqual(kaynaksiz_araliklar(yanit, kaynak), ["4 yıldan 12 yıla kadar"])
+
     def test_sikayet_satiri_madde_siniri_asilsa_da_kalir(self):
         satirlar = [f"142/{no}: ceza cümlesi" for no in range(1, 6)] + ["142/6: şikâyet aranmaz."]
         secilenler = madde_satirlarini_sec(satirlar)
@@ -396,7 +418,7 @@ class CezaTablosuTestleri(unittest.TestCase):
             "TCK 131": ["131/1: hakaret suçunun soruşturulması mağdurun şikayetine bağlıdır.", "131/2: ceza diğer cümle"],
         }
         tablo = ceza_tablosu(["TCK 125"], indeks)
-        self.assertIn("TCK 131/1", tablo)
+        self.assertIn("TCK 131/1 (yalnızca TCK 125–130 için):", tablo)
         self.assertNotIn("131/2", tablo)
 
 

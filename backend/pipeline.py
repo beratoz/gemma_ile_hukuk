@@ -29,8 +29,13 @@ KAVRAM_SICAKLIGI = 0.3
 KAVRAM_MAKS_TOKEN = 512
 EKSIK_SUC_SICAKLIGI = 0.3
 EKSIK_SUC_MAKS_TOKEN = 300
-MUTALAA_SICAKLIGI = 0.1
 MUTALAA_MAKS_TOKEN = 4000
+
+# Mutalaa ornekleme ayarlari. Google'in Gemma 4 onerisi: sicaklik 1.0, top_p 0.95, top_k 64.
+# top_p / top_k bos birakilirsa istege eklenmez (sunucunun varsayilani kullanilir).
+MUTALAA_SICAKLIGI = float(os.getenv("ANSWER_TEMPERATURE", "0.1"))
+MUTALAA_TOP_P = os.getenv("ANSWER_TOP_P", "")
+MUTALAA_TOP_K = os.getenv("ANSWER_TOP_K", "")
 
 # Dusunme (reasoning_effort): "none" kapatir, "low"/"high" acar, bos = modelin varsayilani.
 # LM Studio'da Gemma 4 varsayilan olarak dusunur; dusunce metni ayri alanda gelir, ekrana basilmaz.
@@ -81,6 +86,16 @@ def dusunme_payi(dusunme_seviyesi: str) -> int:
     return DUSUNME_EK_TOKENI
 
 
+def ornekleme_ayarlari(top_p: str, top_k: str) -> dict:
+    """.env'deki top_p / top_k degerlerini istek govdesine eklenecek sozluge cevirir."""
+    ayarlar = {}
+    if top_p:
+        ayarlar["top_p"] = float(top_p)
+    if top_k:
+        ayarlar["top_k"] = int(top_k)
+    return ayarlar
+
+
 class DilModeli:
     """LM Studio'ya (OpenAI uyumlu API) istek atan kucuk sarmalayici."""
 
@@ -123,9 +138,10 @@ class DilModeli:
         sicaklik: float,
         maks_token: int,
         dusunme_seviyesi: str | None = None,
+        ornekleme: dict | None = None,
     ):
-        """Yaniti parca parca (token token) dondurur."""
-        ek_ayarlar = {}
+        """Yaniti parca parca (token token) dondurur. ornekleme: {"top_p": .., "top_k": ..}"""
+        ek_ayarlar = dict(ornekleme or {})
         if dusunme_seviyesi:
             ek_ayarlar["reasoning_effort"] = dusunme_seviyesi
 
@@ -462,6 +478,7 @@ async def analiz_olaylari(istek, durum):
                     sicaklik=MUTALAA_SICAKLIGI,
                     maks_token=MUTALAA_MAKS_TOKEN + dusunme_payi(MUTALAA_DUSUNMESI),
                     dusunme_seviyesi=MUTALAA_DUSUNMESI or None,
+                    ornekleme=ornekleme_ayarlari(MUTALAA_TOP_P, MUTALAA_TOP_K),
                 ):
                     parcalar.append(parca)
                     yield {"type": "token", "content": parca}

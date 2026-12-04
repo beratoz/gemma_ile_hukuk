@@ -14,6 +14,7 @@ Yalnizca standart kutuphane kullanir.
 
 import argparse
 import json
+import os
 import re
 import time
 import urllib.request
@@ -158,6 +159,7 @@ def calistir(etiket: str, api_adresi: str, tekrar_sayisi: int):
         "llm": env.get("LM_MODEL_NAME"),
         "kavram_dusunmesi": env.get("CONCEPT_REASONING_EFFORT", "none"),
         "mutalaa_dusunmesi": env.get("ANSWER_REASONING_EFFORT") or "varsayılan",
+        "mutalaa_ornekleme": ornekleme_metni(env),
         "tekrar_sayisi": tekrar_sayisi,
         "sonuclar": [],
     }
@@ -224,11 +226,27 @@ def ozet_hesapla(kayit: dict) -> dict:
     }
 
 
+def ayar_oku(env: dict, anahtar: str) -> str:
+    """Once .env, yoksa ortam degiskeni (A/B denemesinde API ortam degiskeniyle baslatilir)."""
+    return env.get(anahtar) or os.environ.get(anahtar, "")
+
+
+def ornekleme_metni(env: dict) -> str:
+    """Ornek: "sıcaklık 1.0, top_p 0.95, top_k 64"."""
+    parcalar = [f"sıcaklık {ayar_oku(env, 'ANSWER_TEMPERATURE') or '0.1'}"]
+    for anahtar, ad in (("ANSWER_TOP_P", "top_p"), ("ANSWER_TOP_K", "top_k")):
+        deger = ayar_oku(env, anahtar)
+        if deger:
+            parcalar.append(f"{ad} {deger}")
+    return ", ".join(parcalar)
+
+
 def dusunme_metni(kayit: dict) -> str:
     """Eski kayitlarda alan yoksa o gunku varsayilan gecerliydi."""
     kavram = kayit.get("kavram_dusunmesi", "none")
     mutalaa = kayit.get("mutalaa_dusunmesi", "varsayılan")
-    return f"kavram çıkarma `{kavram}`, mütalaa `{mutalaa}`"
+    ornekleme = kayit.get("mutalaa_ornekleme", "sıcaklık 0.1")
+    return f"kavram çıkarma `{kavram}`, mütalaa `{mutalaa}` ({ornekleme})"
 
 
 def kapsama_hucresi(sonuc: dict) -> str:

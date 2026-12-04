@@ -4,7 +4,7 @@
 - Embedding modeli: `intfloat/multilingual-e5-base`
 - Koleksiyon: `tck_koleksiyonu_e5` (1695 belge)
 - LLM: `gemma-4-12b-it-qat`
-- Düşünme: kavram çıkarma `none`, mütalaa `varsayılan`
+- Düşünme: kavram çıkarma `none`, mütalaa `varsayılan` (sıcaklık 0.1)
 - Tekrar: her soru 2 kez
 
 **Kaynak kapsaması:** 40/40 = 100% · **Yanıtta atıf:** 37/40 = 92% · **Ortalama süre:** 63.4 sn · **Hatalı deneme:** 0 · **Otomatik kontrol uyarısı:** 2 · **Ek soru (kapsamaya katılmadı):** 0
