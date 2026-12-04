@@ -102,6 +102,81 @@
 
 **Yeni görülen:** iki yanıtta olayda dayanağı olmayan "olası" suç başlıkları: müdür sorusunda "müdür kamu görevlisiyse" diye TCK 250 ve 94, karşılıksız çekte TCK 159/1. Kaynaklar önceki çalıştırmayla aynı; mütalaa değişkenliği. Ayrıca `data/rag/cmk_rag.json`'daki CMK 231 metni eski: AYM'nin iptal dipnotu var, 7589 sayılı Kanunla (RG 31/7/2026) yeniden yazılan hali yok.
 
+## Gemma 4 E2B ile karşılaştırma (`danisma-testi-2-e2b`)
+
+**Soru:** 2B'lik modelden 12B'ye geçmek gerekli miydi? Önceki karşılaştırma 6 soruyla ve adım 1–5'ten önceki kodla yapılmıştı. Bu kez **kod aynı** (adım 5), soru aynı (30), yalnızca LLM değişti. Ham sonuç: [`danisma30-adim5-e2b.md`](danisma30-adim5-e2b.md), sayısal karşılaştırma: [`LLM_KARSILASTIRMA_DANISMA.md`](LLM_KARSILASTIRMA_DANISMA.md).
+
+E2B, 30 sorunun 2'sinde (yalan tanıklık, gözaltı süresi) gereksiz netleştirme sorusu sorup yanıt vermedi; sayılar iki modelin de yanıt verdiği **28 soru** üzerinden.
+
+| | Gemma 4 12B | Gemma 4 E2B |
+|---|---:|---:|
+| Kaynak kapsaması | 31/36 = **%86** | 23/36 = %64 |
+| Yanıtta atıf | 28/36 = **%78** | 22/36 = %61 |
+| Ortalama süre | 61,3 sn | **18,0 sn** |
+| Elle inceleme (30 soru): doğru / kısmen / yanlış / yanıtsız | **14 / 12 / 4 / 0** | 0 / 13 / 15 / 2 |
+| Kanunen mümkün olmayan HAGB / paraya çevirme | 0 | 0 |
+
+| # | Soru | 12B | E2B | Not |
+|---|---|---|---|---|
+| 1 | taksirle-yaralama-otopark | ✅ | ❌ | E2B taksirli olayı kasten yaralama (86) saydı — tuzak; kavram olarak "kasten yaralama, meşru savunma" çıkardı |
+| 2 | kuzen-arabayi-kullandi | 🟡 | 🟡 | İkisinde de 167 yok. 12B soruda olmayan olguyla 142/2; E2B 146 indirimini yanlış açıkladı |
+| 3 | emanet-para | 🟡 | 🟡 | İkisi de 155/1'i buldu. 12B 157'yi "alternatif" başlıkla, E2B tam cezasıyla ayrı suç olarak yazdı (tuzak) |
+| 4 | otobuste-cuzdan | ✅ | ❌ | E2B: 160 yerine hırsızlık (141) — tuzak |
+| 5 | calinti-telefon-alma | ❌ | ❌ | İkisinde de 165 kaynaklara gelmedi |
+| 6 | instagram-hesabina-girme | ✅ | ❌ | 12B 243/1 + 244/2, resen. E2B 243'ü bulamadı; 134/132/136 yazıp "hepsi 139'a göre şikâyete bağlı" dedi (136 resen) |
+| 7 | calinan-kredi-karti | ❌ | ❌ | İkisinde de 245 yok (12B 158/1-f, E2B 157) |
+| 8 | bosandigi-esin-israrli-takibi | 🟡 | ❌ | 12B 123/A doğru, fıkra etiketi karışık. E2B yalnızca 123/1 — tuzak |
+| 9 | mudurun-cinsel-mesajlari | 🟡 | 🟡 | İkisinde de 105 doğru. 12B "müdür kamu görevlisiyse" diye 250 ve 94; E2B dayanaksız hakaret/tehdit/129, 105/2 artırımı yok |
+| 10 | esin-siddeti | ❌ | ❌ | İkisi de 86/3-a'yı (eşe karşı → şikâyet aranmaz) atlayıp "vazgeçebilirsiniz" dedi. E2B 86/2 aralığını da yanlış yazdı (otomatik kontrol yakaladı). Tekrar testi aşağıda |
+| 11 | bicakla-olum-tehdidi | ✅ | 🟡 | E2B resen doğru, aralık yok; haksız tahriki (29) suç başlığı gibi yazdı |
+| 12 | dugunde-havaya-ates | 🟡 | ❌ | 12B 170/1 + 170/2 doğru, ama sekme kurşunla kırılan cama kasten mala zarar (151) uyguladı. E2B yalnızca 151 — tuzak |
+| 13 | tarlaya-tecavuz | ❌ | ❌ | İkisinde de 154 yok, 151 uygulandı |
+| 14 | cocugu-geri-getirmeme | 🟡 | 🟡 | İkisi de 234/1. 12B çocuk 8 yaşındayken "12 yaşından büyük" deyip 234/2 artırımını uygulamadı; E2B 234/2'yi ve şikâyet durumunu hiç anmadı |
+| 15 | asilsiz-hirsizlik-sucu | ✅ | ❌ | E2B olayı tersten anladı: iftiraya uğrayan danışanı hırsızlık mağduru saydı (141) |
+| 16 | yalan-tanik-istegi | ✅ | – | E2B netleştirme sorusu sordu |
+| 17 | sahte-hastane-raporu | 🟡 | 🟡 | İkisinde de 204, özel hastane → 207 ayrımı yok; E2B aralık da vermedi |
+| 18 | ogulda-esrar | 🟡 | 🟡 | 12B 191/1 + 191/2 doğru, ama "az miktar" denmişken 188'i "alternatif" başlıkla yazdı. E2B 191/2 ertelemeyi atladı |
+| 19 | trafik-polisine-para | ✅ | 🟡 | 12B 252/4 (yarı indirim) doğru. E2B 252/1 aralığını verdi, 252/4'ü atladı, dayanaksız zimmet başlığı ekledi |
+| 20 | polisle-itisme | ✅ | 🟡 | E2B 265 için aralık vermedi |
+| 21 | soyunma-odasinda-kamera | ✅ | 🟡 | E2B şikâyet durumunu (139) yazmadı |
+| 22 | bicakla-karin-yarasi | 🟡 | 🟡 | 12B 81+35 ve 86+87 doğru, 86/1 aralığı yanlış (otomatik kontrol yakaladı). E2B 35/2 aralığı doğru, kast ayrımı zayıf |
+| 23 | santiyede-is-kazasi | 🟡 | ❌ | E2B 85'e aralık vermedi, kasten öldürmenin ihmal yoluyla işlenmesini (83) tartıştı — tuzak |
+| 24 | twitterda-hedef-gosterme | ✅ | 🟡 | E2B hakaret için önce "resen" sonra "şikâyete bağlı" dedi; tehdidi toptan şikâyete bağlı saydı |
+| 25 | kasadan-para-alma | ✅ | ❌ | E2B kamu görevlisi yokken zimmet ve rüşvet yazdı; 155 yok |
+| 26 | hagb-denetim-suresinde-yeni-dava | ✅ | ❌ | E2B "HAGB yeni suçtan etkilenmez" dedi; denetim süresinde kasıtlı suçtan mahkûmiyet hükmün açıklanmasına yol açar |
+| 27 | gozalti-suresi | 🟡 | – | E2B netleştirme sorusu sordu |
+| 28 | komsu-kavgasinda-uzlastirma | ✅ | 🟡 | E2B uzlaştırmayı genel anlattı, soruşturma/kovuşturma ayrımı yok |
+| 29 | karsiliksiz-cek | 🟡 | ❌ | 12B hile şartını ve icra yolunu doğru anlattı, 159/1'i ayrı başlık yaptı. E2B karşılıksız çeki doğrudan dolandırıcılık saydı |
+| 30 | gece-bicakla-gasp | ✅ | ❌ | E2B yağmayı hırsızlık + tehdit saydı (141, 143, 106) — tuzak |
+
+**Fark nereden geliyor?**
+- **Olayı anlamak (kavram çıkarma).** E2B'nin 15 yanlışından 7'sinde asıl neden yanlış kavram: taksir → "kasten yaralama", gasp → "hırsızlık", iftira → "hırsızlık", kasadan para → "rüşvet, zimmet". Arama kodu aynı olduğu halde kaynak kapsaması %86'dan %64'e düşüyor; adım 2–3'teki arama iyileştirmeleri doğru kavrama dayanıyor.
+- **Kurallara uymak.** Kavram çıkarmadaki "kamu görevlisi yoksa rüşvet/zimmet yazma" kuralına E2B uymadı. Şikâyet kuralına uymadığı yerler var ("hepsi şikâyete bağlı", aynı yanıtta çelişki). HAGB kuralına ise iki model de uydu.
+- **Nitelikli hal ve indirimler.** Doğru madde kaynaktayken bile E2B 252/4, 234/2, 191/2, 123/A gibi olaya göre değişen fıkraları ve şikâyet ayrıntısını kaçırıyor.
+- **İkisinde de ortak olan:** ontolojide olmayan suçlar (165, 245, 154) ve eşe karşı yaralamada 86/3-a.
+
+**Sonuç:** Aynı kodla 12B, E2B'nin yanlışlarının büyük kısmını önlüyor (yanlış 15 → 4, tam doğru 0 → 14). Bedeli soru başına ~43 sn (3,4 kat). Kalite > hız ilkesiyle ve halüsinasyon riski düşünülünce 12B gerekli. Süreyi kısaltmanın yolu modeli küçültmek değil, testleri akıllıca seçmek.
+
+### Adım 5'in 12B sonuçlarının elle incelemesi (düzeltme)
+
+Adım 5 raporunda "yeni bir gerileme yok" yazılmıştı; aynı 30 yanıt soru soru yeniden puanlanınca durum 19 doğru / 7 kısmen / 4 yanlıştan **14 / 12 / 4**'e döndü. Yanlış sayısı aynı, ama 5 yanıt "doğru"dan "kısmen"e indi:
+- Eşe karşı yaralama (86/3-a atlandı, ✅ → ❌; düğün sorusu ise ❌ → 🟡 olduğu için yanlış sayısı değişmedi)
+- Çocuğun yaşı yanlış okundu (234/2), bıçaklı yaralamada 86/1 aralığı yanlış (otomatik kontrol yakaladı)
+- Dayanaksız "olası / alternatif" suç başlıkları: müdür (250, 94), esrar (188), çek (159/1); emanet sorusunda 157 zaten kısmen sayılmıştı
+
+Bunların adım 5'ten mi, model değişkenliğinden mi geldiğini ayırmak için aynı sorular eski (`danisma-testi-1`) ve yeni kodla tekrar çalıştırıldı:
+
+| Soru | Eski kod (adım 4) | Yeni kod (adım 5) |
+|---|---|---|
+| Eşe karşı yaralama, 3'er deneme: 86/3-a uygulandı mı | 0 / 3 (üçünde de "vazgeçebilirsiniz") | 1 doğru, 1 kısmen, 1 yanlış |
+| Müdür, esrar, emanet, çek; 2'şer deneme: dayanaksız ek suç başlığı olan deneme | 5 / 8 (emanet 157 ×2, müdür 250 ×1, çek 163 / 158+159) | 5 / 8 (emanet 157 ×2, müdür 250 ×1, çek 159 ×2) |
+
+Ham sonuçlar: [`tekrar-esin-adim4.md`](tekrar-esin-adim4.md), [`tekrar-esin-adim5.md`](tekrar-esin-adim5.md), [`tekrar-olasi-suc-adim4.md`](tekrar-olasi-suc-adim4.md), [`tekrar-olasi-suc-adim5.md`](tekrar-olasi-suc-adim5.md) (`adim4` = `danisma-testi-1` kodu, `adim5` = `adim-5-danisma-duzeltmeleri` kodu; ikisi de 12B).
+
+- **Eşe karşı yaralama:** hata adım 5'ten değil. Eski kodla 3 denemenin üçünde de yanlış çıktı (ilk danışma testindeki doğru yanıt şanslıydı). Asıl neden ceza tablosunda: 86/3 satırı var, ama uzun cümle kısaltılırken bent listesinin başı kesiliyor. Tabloda "…e) Silahla, f) Canavarca hisle, İşlenmesi halinde, şikâyet aranmaksızın, verilecek ceza yarı oranında … artırılır" görünüyor; "a) üstsoy, altsoy, eş veya kardeşe karşı" kısmı yok. Model "şikâyet aranmaksızın"ı görüyor ama eşe karşı işlenen suça uygulandığını göremiyor. Olası çözüm: bentli fıkralarda kısaltma bent listesini korusun (142, 149, 102 gibi maddeleri de etkiler).
+- **Dayanaksız ek suç başlıkları:** adım 5'ten değil. İki kodda da 8 denemenin 5'inde görüldü; esrar sorusundaki 188 başlığı tekrarlarda hiç çıkmadı. Bu, modelin değişkenliği; ilk danışma testindeki düşük sayı (1) şanstı. Kalıcı çözüm için kamu görevlisine özgü suçların kaynaklardan süzülmesi ve varsayıma dayanan ihtimaller için ayrı, kısa bir "ek ihtimaller" bölümü önerildi.
+- **Sonuç:** tekrarlanan iki konuda adım 5 bir gerileme getirmedi; 14/12/4 ile 19/7/4 arasındaki fark büyük ölçüde tek çalıştırmanın değişkenliği (çocuğun yaşı ve 86/1 aralığı hataları ayrıca tekrar edilmedi). Bu, tek çalıştırmalı ölçümlerin sınırını da gösteriyor: hukuki puan için kritik sorular en az 2–3 kez çalıştırılmalı.
+
 ## Sınırlar
 
 - Her soru 1 kez çalıştırıldı; önceki ölçümlerde aynı soruda denemeler arasında atıf ±1–2 madde oynuyordu.

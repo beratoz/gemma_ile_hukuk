@@ -16,6 +16,7 @@ Her iyileştirme adımı GitHub'da bir **etiket (tag)** olarak saklanır. Bilgis
 | `adim-4-mutalaa` | 4 Ara 2026 | Şikâyet kuralı + tabloda şikâyet kapsamı, genişletilmiş aralık kontrolü, kusurluluk/teşebbüs/iştirak, sıcaklık A/B (0.1 kaldı) | Kaynak %100 · yanıtta atıf %95 · şikâyet hatası **0** · otomatik uyarı 0 |
 | `danisma-testi-1` | 4 Ara 2026 | 30 yeni danışma sorusuyla ölçüm (backend kodu değişmedi) | *30 soru × 1:* kaynak %82 · yanıtta atıf %77 · elle: 19 doğru / 7 kısmen / 4 yanlış |
 | `adim-5-danisma-duzeltmeleri` | 4 Ara 2026 | Danışma testinin bulduğu 3 düzeltme: TCK 139 şikâyet kapsamı (135/136/138 resen), HAGB/paraya çevirme koşullu kuralı, aralık kontrolünde bitişik sayılar ve oranla türetilen aralıklar | Kaynak %100 · yanıtta atıf %92 · otomatik uyarı 0 · *30 soru:* kaynak %85 · atıf %77 · kanunen mümkün olmayan HAGB/paraya çevirme **5 → 0** |
+| `danisma-testi-2-e2b` | 4 Ara 2026 | Aynı kodla (adım 5) 30 soru Gemma 4 E2B ile; adım 5'in 12B yanıtlarının elle incelemesi; eski/yeni kodla tekrar testi (backend kodu değişmedi) | *28 ortak soru:* 12B kaynak %86 / atıf %78 · E2B %64 / %61 · elle 12B 14/12/4 · E2B 0/13/15 (+2 yanıtsız) |
 
 ## Nasıl geri dönülür?
 
@@ -35,6 +36,42 @@ git checkout adim-0-baslangic -- backend/prompts.py
 
 - Sonraki adımlar öncekine dayanıyorsa, eski bir adımı geri almak çakışma çıkarabilir; o durumda en kolayı 1. yolla o sürüme bakmak ya da adımları sondan başa doğru geri almaktır.
 - Ontoloji veya backend kodu değiştiyse API'yi yeniden başlatmak yeterlidir (`durdur.bat` → `baslat.bat`). Yeniden indeksleme gerekirse ilgili adımda ayrıca yazılır.
+
+---
+
+## `danisma-testi-2-e2b` — 4 Aralık 2026
+
+**Amaç:** "12B'ye geçmek gerekli miydi?" sorusunu aynı kodla cevaplamak. İlk E2B–12B karşılaştırması 6 soruyla ve adım 1–5'ten önceki kodla yapılmıştı. Yalnızca ölçüm; uygulama kodu değişmedi.
+
+| Dosya | Değişiklik |
+|---|---|
+| `eval/sonuclar/danisma30-adim5-e2b.{json,md}` | 30 soru, adım 5 kodu, Gemma 4 E2B (`google/gemma-4-e2b`, 16384 bağlam). Ölçüm aracı model adını `.env`'den okuduğu için kayda önce 12B yazılmıştı; elle düzeltildi |
+| `eval/sonuclar/LLM_KARSILASTIRMA_DANISMA.md` | 12B ve E2B'nin soru bazında karşılaştırması (`karsilastir` çıktısı) |
+| `eval/sonuclar/tekrar-esin-adim{4,5}.{json,md}`, `tekrar-olasi-suc-adim{4,5}.{json,md}` | Sorunlu sorular eski (`danisma-testi-1`) ve yeni (adım 5) kodla 12B'de 2–3'er kez |
+| `eval/sonuclar/DANISMA_TESTI.md` | E2B karşılaştırması (soru soru), adım 5 sonuçlarının elle incelemesi ve tekrar testi |
+| `README.md` | "12B gerekli miydi?" bölümü; eski LLM karşılaştırmasına güncelleme notu |
+
+**Sonuç (28 ortak soru; E2B 2 soruda yalnızca netleştirme sorusu sordu):**
+
+| | 12B | E2B |
+|---|---:|---:|
+| Kaynak kapsaması | %86 | %64 |
+| Yanıtta atıf | %78 | %61 |
+| Elle (30 soru): doğru / kısmen / yanlış / yanıtsız | 14 / 12 / 4 / 0 | 0 / 13 / 15 / 2 |
+| Ortalama süre | 61,3 sn | 18,0 sn |
+
+- E2B'nin 15 yanlışının 7'sinde asıl neden kavram çıkarma (taksir → kasten yaralama, gasp → hırsızlık, kasadan para → rüşvet/zimmet). Arama kodu aynı olduğu halde kaynak kapsaması düşüyor.
+- E2B prompt kurallarına daha az uyuyor (kamu görevlisi yokken zimmet; şikâyette çelişki), nitelikli hal ve indirimleri kaçırıyor (252/4, 234/2, 191/2, 123/A). HAGB kuralına iki model de uydu (0 hata).
+- Karar: 12B kalıyor.
+
+**Adım 5'in elle incelemesi (düzeltme):** Adım 5 sonrası 12B yanıtları soru soru puanlanınca 19/7/4 yerine 14/12/4 çıktı. Bu adımda önce "yeni gerileme yok" denmişti; bu eksik bir incelemeydi. Nedenleri ayırmak için tekrar testi yapıldı:
+- Eşe karşı yaralamada 86/3-a: eski kodla 3 denemenin 3'ü yanlış, yeni kodla 1 doğru, 1 kısmen, 1 yanlış. Hata adım 5'ten değil. Asıl neden ceza tablosunda: uzun 86/3 cümlesi kısaltılırken "a) üstsoy, altsoy, eş veya kardeşe karşı" bendi kesiliyor; model "şikâyet aranmaksızın"ı görüyor ama eşe uygulandığını göremiyor.
+- Dayanaksız ek suç başlıkları (250, 157, 159, 163): iki kodda da 8 denemenin 5'inde. Adım 5'ten değil, model değişkenliği.
+- Çıkarım: tek çalıştırmalı elle puan ±5 yanıt oynayabiliyor; kritik sorular 2–3 kez çalıştırılmalı.
+
+**Yeni açık konular:** bentli fıkralarda tablo kısaltmasının bent listesini koruması; ölçüm aracının model adını çalışan ortamdan da okuyabilmesi.
+
+**Geri alma:** Yalnızca ölçüm ve belge dosyaları; `git revert -m 1 danisma-testi-2-e2b`.
 
 ---
 
