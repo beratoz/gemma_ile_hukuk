@@ -406,6 +406,22 @@ class CezaTablosuTestleri(unittest.TestCase):
         yanit = "158/1-f: 4 yıldan 10 yıla kadar; yanlış örnek: 4 yıldan 12 yıla kadar"
         self.assertEqual(kaynaksiz_araliklar(yanit, kaynak), ["4 yıldan 12 yıla kadar"])
 
+    def test_bitisik_yazilan_sayilar_okunur(self):
+        kaynak = "müebbet hapis cezası yerine on yıldan onsekiz yıla kadar; on yıldan onbeş yıla kadar hapis"
+        self.assertEqual(araliklari_bul("on yıldan onbeş yıla kadar")[0][1], (3600, 5400))
+        self.assertEqual(kaynaksiz_araliklar("10 yıldan 18 yıla kadar ve 10 yıldan 15 yıla kadar", kaynak), [])
+
+    def test_oranla_turetilen_aralik_kabul_edilir(self):
+        artirim = "(1) ... dört aydan iki yıla kadar hapis cezası. (2) ... birinci fıkraya göre belirlenen ceza, yarı oranında artırılır."
+        yanit = "89/2-b ile 6 aydan 3 yıla kadar; yanlış örnek: 6 aydan 4 yıla kadar, ayrıca 3 yıla kadar"
+        self.assertEqual(kaynaksiz_araliklar(yanit, artirim), ["6 aydan 4 yıla kadar"])
+
+        indirim = "(1) ... dört yıldan oniki yıla kadar hapis. (4) ... verilecek ceza yarı oranında indirilir."
+        self.assertEqual(kaynaksiz_araliklar("iki yıldan altı yıla kadar", indirim), [])
+
+        oransiz = "(1) ... dört yıldan oniki yıla kadar hapis cezası ile cezalandırılır."
+        self.assertEqual(kaynaksiz_araliklar("iki yıldan altı yıla kadar", oransiz), ["iki yıldan altı yıla kadar"])
+
     def test_sikayet_satiri_madde_siniri_asilsa_da_kalir(self):
         satirlar = [f"142/{no}: ceza cümlesi" for no in range(1, 6)] + ["142/6: şikâyet aranmaz."]
         secilenler = madde_satirlarini_sec(satirlar)
@@ -418,8 +434,18 @@ class CezaTablosuTestleri(unittest.TestCase):
             "TCK 131": ["131/1: hakaret suçunun soruşturulması mağdurun şikayetine bağlıdır.", "131/2: ceza diğer cümle"],
         }
         tablo = ceza_tablosu(["TCK 125"], indeks)
-        self.assertIn("TCK 131/1 (yalnızca TCK 125–130 için):", tablo)
+        self.assertIn("TCK 131/1 (yalnızca TCK 125, 127, 129, 130 için):", tablo)
         self.assertNotIn("131/2", tablo)
+
+    def test_kisisel_veri_suclarina_sikayet_kapsami_yayilmaz(self):
+        indeks = {
+            "TCK 134": ["134/1: bir yıldan üç yıla kadar hapis cezası ile cezalandırılır."],
+            "TCK 136": ["136/1: iki yıldan dört yıla kadar hapis cezası ile cezalandırılır."],
+            "TCK 139": ["139/1: Kişisel verilerin kaydedilmesi ... hariç, bu bölümde yer alan suçların soruşturulması şikayete bağlıdır."],
+        }
+        self.assertNotIn("TCK 139", ceza_tablosu(["TCK 136"], indeks))
+        self.assertIn("TCK 139/1 (yalnızca TCK 132, 133, 134 için):", ceza_tablosu(["TCK 134"], indeks))
+        self.assertIn("TCK 139/1 (yalnızca TCK 132, 133, 134 için):", ceza_tablosu(["TCK 136", "TCK 139"], indeks))
 
 
 @unittest.skipUnless(KUTUPHANELER_KURULU, "FastAPI uc testleri icin proje kutuphaneleri gerekli")

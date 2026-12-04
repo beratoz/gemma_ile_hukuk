@@ -15,6 +15,7 @@ Her iyileştirme adımı GitHub'da bir **etiket (tag)** olarak saklanır. Bilgis
 | `adim-3-kavram` | 4 Ara 2026 | Suç/kurum ayrı kavram çıkarma, özgü suç kuralı, ontolojide irtikap/yolsuzluk düzeltmesi | Kaynak %100 · yanıtta atıf %92 · arama (LLM'li) %100 · yanlış irtikap/müstehcenlik **0** |
 | `adim-4-mutalaa` | 4 Ara 2026 | Şikâyet kuralı + tabloda şikâyet kapsamı, genişletilmiş aralık kontrolü, kusurluluk/teşebbüs/iştirak, sıcaklık A/B (0.1 kaldı) | Kaynak %100 · yanıtta atıf %95 · şikâyet hatası **0** · otomatik uyarı 0 |
 | `danisma-testi-1` | 4 Ara 2026 | 30 yeni danışma sorusuyla ölçüm (backend kodu değişmedi) | *30 soru × 1:* kaynak %82 · yanıtta atıf %77 · elle: 19 doğru / 7 kısmen / 4 yanlış |
+| `adim-5-danisma-duzeltmeleri` | 4 Ara 2026 | Danışma testinin bulduğu 3 düzeltme: TCK 139 şikâyet kapsamı (135/136/138 resen), HAGB/paraya çevirme koşullu kuralı, aralık kontrolünde bitişik sayılar ve oranla türetilen aralıklar | Kaynak %100 · yanıtta atıf %92 · otomatik uyarı 0 · *30 soru:* kaynak %85 · atıf %77 · kanunen mümkün olmayan HAGB/paraya çevirme **5 → 0** |
 
 ## Nasıl geri dönülür?
 
@@ -34,6 +35,58 @@ git checkout adim-0-baslangic -- backend/prompts.py
 
 - Sonraki adımlar öncekine dayanıyorsa, eski bir adımı geri almak çakışma çıkarabilir; o durumda en kolayı 1. yolla o sürüme bakmak ya da adımları sondan başa doğru geri almaktır.
 - Ontoloji veya backend kodu değiştiyse API'yi yeniden başlatmak yeterlidir (`durdur.bat` → `baslat.bat`). Yeniden indeksleme gerekirse ilgili adımda ayrıca yazılır.
+
+---
+
+## `adim-5-danisma-duzeltmeleri` — 4 Aralık 2026
+
+**Amaç:** 30 soruluk danışma testinin bulduğu üç kod/prompt hatasını düzeltmek (raporda öncelik 1–3). Ontoloji eklemesi (öncelik 4) bilerek yapılmadı: o 30 sorudan bakarak eklenirse set bağımsız ölçüm olmaktan çıkar.
+
+| Dosya | Değişiklik | Neden |
+|---|---|---|
+| `backend/penalties.py` | `SIKAYET_MADDELERI`'nden TCK 135, 136, 137, 138 çıkarıldı. Tablodaki kapsam artık aralık değil liste: `TCK 139/1 (yalnızca TCK 132, 133, 134 için)`, `TCK 131/1 (yalnızca TCK 125, 127, 129, 130 için)` | TCK 139 kişisel verilerin kaydedilmesini (135), verileri verme/ele geçirmeyi (136) ve yok etmemeyi (138) açıkça hariç tutar; 137 yalnızca nitelikli hal maddesidir. Eski tablo "132–138" yazdığı için bir yanıt 136'yı şikâyete bağlı saydı |
+| `backend/penalties.py` | Aralık kontrolü kanundaki bitişik sayıları okuyor ("onbeş yıla" → "on beş yıla") | 35/2 ("onsekiz") ve 149/1 ("onbeş") metinleri okunamıyor, doğru yazılan aralık yanlış alarm veriyordu |
+| `backend/penalties.py` | Kaynakta kesin oranlı artırım/indirim ifadesi varsa ("yarı oranında artırılır", "bir kat artırılır", "yarı oranında indirilir" …), kaynaktaki bir aralığın o oranla hesaplanmış hali (±%2, en az 3 gün tolerans) kaynaklı sayılıyor. "Oranına kadar" gibi belirsiz oranlar alınmadı | 89/2-b ile ×1,5 ve 252/4 ile ÷2 doğru hesaplanan aralıklar yanlış alarm veriyordu |
+| `backend/prompts.py` | `MUTALAA_PROMPTU`: örnek cümledeki "İlk suç ise HAGB veya paraya çevirme ihtimali var" kaldırıldı; yerine **HAGB KURALI**: HAGB yalnızca hükmolunan ceza 2 yıl veya daha azsa (CMK 231/5) ve kasıtlı suçtan önceki mahkûmiyet yoksa; paraya çevirme kural olarak 1 yıl veya daha az hapiste (TCK 49/2, 50/1), taksirli suçlarda daha uzun hapiste de (50/4, bilinçli taksir hariç). Önce suçun alt sınırına bakılır; alt sınır uygun değilse hiç anılmaz, uygunsa koşullu yazılır. 5. adım, Pratik Sonuç ve son özet satırı bu kurala bağlandı | Örnek cümle 30 yanıtın 24'üne kalıp olarak geçti; 10–15 yıllık nitelikli yağmada HAGB, alt sınırı 2 yıl olan suçlarda paraya çevirme yazıldı |
+| `backend/prompts.py` | ŞİKÂYET kuralı: tablodaki "(yalnızca TCK ... için)" kapsamında sayılmayan suçlara şikâyet şartı uygulanmaz | Kapsam artık aralık değil liste olduğu için kural metni de buna uyduruldu |
+| `backend/test_main.py` | 3 yeni test (bitişik sayılar, oranla türetilen aralık: artırım/indirim/oran yoksa uyarı, kişisel veri suçlarında şikâyet kapsamı); hakaret kapsamı testi güncellendi; 38 test | |
+| `eval/sonuclar/danisma30-adim5-12b.{json,md}`, `adim5-12b.{json,md}` | Gerçek LM Studio sonuçları (30 soru × 1, 6 soru × 2) | |
+| `eval/sonuclar/ADIMLAR_KARSILASTIRMA.md`, `DANISMA_TESTI.md` | Adım 5 sütunu ve "Adım 5 sonrası" bölümü | |
+
+**Ölçüm — 30 danışma sorusu** (`danisma-testi-1` → `adim-5`, her soru 1 kez)
+
+| | danisma-testi-1 | adim-5 |
+|---|---:|---:|
+| Kaynak kapsaması | 32/39 = %82 | 33/39 = **%85** |
+| Yanıtta atıf | 30/39 = %77 | 30/39 = %77 |
+| Otomatik kontrol uyarısı | 4 (dördü de yanlış alarm) | 3: **1 gerçek hata** + 2 iki suçun cezasının toplamı |
+| HAGB / paraya çevirme geçen yanıt | 24/30 | 27/30 |
+| Kanunen mümkün olmayan HAGB / paraya çevirme | 5 | **0** |
+| 136'yı şikâyete bağlı sayan yanıt | 1 | **0** |
+| Ortalama süre | 58,0 sn | 60,7 sn |
+
+- Yakalanan gerçek hata: bıçaklı yaralama yanıtı 86/1'i "altı aydan üç yıla" yazdı; kanun "bir yıl altı aydan üç yıla". Diğer iki uyarı iki suçun aralıklarının toplanması (141 + 158 → "4 yıldan 13 yıla"; 85 + 176 → "iki yıldan yedi yıla"): kaynakta tek bir aralık olarak geçmediği için uyarı veriyor; yanlış hesap değil.
+- Eski sonuçlar yeni kontrolle yeniden denetlendi: danışma testindeki 4 yanlış alarm 0'a, `adim4-12b-t1`'deki 1 yanlış alarm 0'a indi; `embeddinggemma-2`'deki gerçek yanlış aralık (86/2 "altı aydan bir yıla") hâlâ yakalanıyor.
+- Kaynak kapsamasındaki artış (düğünde havaya ateşte 170 geldi) kavram çıkarma değişkenliği; bu adımın değişikliklerinden kaynaklanmıyor. Yanıtta atıfta komşu kavgası 1 → 0 göründü, ama yanıt "CMK Madde 254/1 ve 253" yazmış; ölçüm "CMK" öneki olmayan 253'ü saymıyor.
+
+**Ölçüm — 6 soru × 2:** kaynak 40/40 = %100, yanıtta atıf 37/40 = %92 (adım 4'te %95; kavga ve HAGB sorularında birer denemede 1–2 madde anılmadı, kaynaklar aynı), otomatik uyarı 0, ortalama 62,8 sn. 12 yanıtın 9'unda HAGB/paraya çevirme geçiyor, hiçbiri kanuna aykırı değil (internet dolandırıcılığında alt sınır 4 yıl olduğu için "HAGB mümkün değil" doğru yazıldı).
+
+**Kalan sorunlar (bu adımda düzeltilmedi):**
+- `data/rag/cmk_rag.json` CMK 231'in eski hali: AYM'nin 231/5–14 iptal dipnotu var, 7589 sayılı Kanunla (RG 31/7/2026) yeniden yazılan metin yok. Eşikler (2 yıl, 5 yıl denetim) değişmedi, ama 231/14'ün yeni istisnaları kaynaklarda görünmüyor. Veri güncellenip yeniden indekslenmeli.
+- HAGB kuralı TCK 50/2'yi kapsamıyor (seçimlik cezada hapis seçilirse artık paraya çevrilmez). Bir yanıt 136'nın alt sınırını "iki yılı aşıyor" diye yazdı (alt sınır tam 2 yıl); üç yanıt HAGB'nin sabıka şartını da 231/5'e dayandırdı (eski metinde 231/6-a; promptta iki şart aynı cümlede); iki yanıt prompttaki "HAGB kuralı" adını kullanıcıya yazdı.
+- Olayda dayanağı olmayan "olası" suçlar: müdürün cinsel mesajlarında "müdür kamu görevlisiyse" diye TCK 250 (irtikap) ve 94 (işkence), karşılıksız çekte 159/1 ayrı suç başlığı olarak yazıldı. Kaynaklar önceki çalıştırmayla aynı; mütalaa değişkenliği.
+- Ontoloji eksikleri (165, 245, 154, 167, CMK 154) duruyor: çalıntı telefon hâlâ 141, tarla hâlâ 151 ile değerlendiriliyor. Eklendiğinde etkisi yeni ve ayrı bir soru setiyle ölçülmeli.
+
+**Geri alma:**
+
+```powershell
+# Adımın tamamı
+git revert -m 1 adim-5-danisma-duzeltmeleri
+# Yalnızca kod (ölçüm dosyaları kalsın)
+git checkout danisma-testi-1 -- backend/penalties.py backend/prompts.py backend/test_main.py
+```
+
+Yeniden indeksleme gerekmez; API'yi yeniden başlatmak yeterli.
 
 ---
 
