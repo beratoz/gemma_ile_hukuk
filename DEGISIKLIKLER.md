@@ -14,6 +14,7 @@ Her iyileştirme adımı GitHub'da bir **etiket (tag)** olarak saklanır. Bilgis
 | `adim-2-arama` | 4 Ara 2026 | Kavram kotası, kanun metni önceliği, gerekçe/doktrin sınırı, ilişkili maddeler | Kaynak **%100** · yanıtta atıf **%98** · arama (LLM'siz) %95, ek maddeler %100 |
 | `adim-3-kavram` | 4 Ara 2026 | Suç/kurum ayrı kavram çıkarma, özgü suç kuralı, ontolojide irtikap/yolsuzluk düzeltmesi | Kaynak %100 · yanıtta atıf %92 · arama (LLM'li) %100 · yanlış irtikap/müstehcenlik **0** |
 | `adim-4-mutalaa` | 4 Ara 2026 | Şikâyet kuralı + tabloda şikâyet kapsamı, genişletilmiş aralık kontrolü, kusurluluk/teşebbüs/iştirak, sıcaklık A/B (0.1 kaldı) | Kaynak %100 · yanıtta atıf %95 · şikâyet hatası **0** · otomatik uyarı 0 |
+| `danisma-testi-1` | 4 Ara 2026 | 30 yeni danışma sorusuyla ölçüm (backend kodu değişmedi) | *30 soru × 1:* kaynak %82 · yanıtta atıf %77 · elle: 19 doğru / 7 kısmen / 4 yanlış |
 
 ## Nasıl geri dönülür?
 
@@ -33,6 +34,29 @@ git checkout adim-0-baslangic -- backend/prompts.py
 
 - Sonraki adımlar öncekine dayanıyorsa, eski bir adımı geri almak çakışma çıkarabilir; o durumda en kolayı 1. yolla o sürüme bakmak ya da adımları sondan başa doğru geri almaktır.
 - Ontoloji veya backend kodu değiştiyse API'yi yeniden başlatmak yeterlidir (`durdur.bat` → `baslat.bat`). Yeniden indeksleme gerekirse ilgili adımda ayrıca yazılır.
+
+---
+
+## `danisma-testi-1` — 4 Aralık 2026
+
+**Amaç:** Adım 1–4'ün yeni sorulara genellenip genellenmediğini ölçmek. Önceki ölçümlerin 6 sorusu bazı düzeltmelerde örnek alındığı için bağımsız değildi.
+
+| Dosya | Değişiklik |
+|---|---|
+| `eval/danisma_sorulari.json` | **Yeni.** Hukuk bürosuna danışan birinin dilinde 30 soru, 39 beklenen madde; her soruda beklenen fıkra/aralık, şikâyet durumu ve "tuzak" notu (`data/rag/` metinleriyle doğrulandı). Netleştirme sorusu soran 2 soruya danışanın sabit yanıtı (`ek_bilgi`) eklendi |
+| `eval/embedding_karsilastirma.py` | `calistir --sorular <dosya>` ile başka bir soru dosyası kullanılabiliyor; beklenen maddede alternatif yazılabiliyor (`"TCK 204\|TCK 207"`: biri yeterli) |
+| `eval/sonuclar/danisma30-12b.{json,md}` | Ham sonuç ve 30 yanıtın tamamı |
+| `eval/sonuclar/DANISMA_TESTI.md` | Soru soru hukuki inceleme, bulgular ve önerilen düzeltmeler |
+
+**Sonuç:** kaynak kapsaması %82 (6 soruluk sette %100), yanıtta atıf %77, ortalama 58 sn. Elle inceleme: 19 doğru, 7 kısmen, 4 yanlış. Yanlışların dördünde de doğru madde kaynaklara gelmedi (165, 245, 170, 154 ontolojide yok).
+
+**Bulunan ve henüz düzeltilmeyen sorunlar** (ayrıntı ve öncelik sırası raporda):
+- `backend/penalties.py`: `SIKAYET_MADDELERI` 135, 136 ve 138'i de TCK 139'a bağlıyor; kanun bunları açıkça hariç tutar. Tablo "yalnızca TCK 132–138 için" yazdığı için bir yanıt 136'yı şikâyete bağlı saydı.
+- `backend/prompts.py`: örnek cümle ("İlk suç ise HAGB veya paraya çevirme ihtimali var") 24/30 yanıta kalıp olarak geçti; 10–15 yıllık suçta bile HAGB yazıldı.
+- `backend/penalties.py`: otomatik kontrolün 4 uyarısı da yanlış alarm: bitişik sayı kelimeleri ("onbeş", "onsekiz") ve artırım/indirimle türetilen aralıklar tanınmıyor.
+- Ontoloji: 165, 245, 170, 154, 167 ve müdafi ile görüşme (CMK 154) yok. Bu 30 sorudan bakarak eklenirse, etkisi yeni ve ayrı bir soru setiyle ölçülmeli.
+
+**Geri alma:** Yalnızca ölçüm dosyaları eklendi; `git revert -m 1 danisma-testi-1` hepsini kaldırır. Uygulamanın davranışı değişmez.
 
 ---
 

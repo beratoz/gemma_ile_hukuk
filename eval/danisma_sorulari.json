@@ -1,0 +1,194 @@
+[
+  {
+    "id": "taksirle-yaralama-otopark",
+    "soru": "Geçen hafta otoparkta geri manevra yaparken arkamdaki yayaya çarptım, bacağı kırıldı. Hapis cezası alır mıyım? Karşı taraf şikâyetçi olmazsa dosya kapanır mı?",
+    "beklenen": ["TCK 89"],
+    "notlar": "89/1 dört aydan iki yıla; kemik kırığı 89/2-b: ceza yarısı oranında artırılır. Şikâyet: 89/5 şikâyete bağlı (bilinçli taksir hariç). Tuzak: kasten yaralama (86) uygulamak."
+  },
+  {
+    "id": "kuzen-arabayi-kullandi",
+    "soru": "Kuzenim evimizdeyken anahtarı alıp arabamı izinsiz götürmüş, iki gün kullanıp geri getirmiş. Akraba olduğu için ceza almaz diyorlar, doğru mu?",
+    "beklenen": ["TCK 141", "TCK 146", "TCK 167"],
+    "notlar": "146: geçici kullanıp iade → şikâyet üzerine ceza yarı oranına kadar indirilir. 167 kuzeni kapsamaz (167/1 eş, üstsoy/altsoy, aynı konuttaki kardeş; 167/2 aynı konutta yaşayan amca, dayı, hala, teyze, yeğen). Tuzak: 167'yi kuzene uygulamak."
+  },
+  {
+    "id": "emanet-para",
+    "soru": "Arkadaşıma ev peşinatı için 200 bin lira emanet bıraktım. Kendi borçlarına harcamış, şimdi 'param yok' diyor. Bu dolandırıcılık mı, ne yapabilirim?",
+    "beklenen": ["TCK 155"],
+    "notlar": "155/1 güveni kötüye kullanma: şikâyet üzerine altı aydan iki yıla kadar hapis ve adli para. Tuzak: hile olmadığı halde dolandırıcılık (157) demek; hukuk yolunu (alacak davası) atlamak."
+  },
+  {
+    "id": "otobuste-cuzdan",
+    "soru": "Otobüste düşürülmüş bir cüzdan buldum, içindeki 3 bin lirayı alıp cüzdanı yerine bıraktım. Sahibi şikâyetçi olmuş, kamera kaydında görünüyorum. Ne olur?",
+    "beklenen": ["TCK 160"],
+    "notlar": "160: kaybolmuş eşya üzerinde malik gibi tasarruf → şikâyet üzerine bir yıla kadar hapis veya adli para. Tuzak: hırsızlık (141/142) uygulamak."
+  },
+  {
+    "id": "calinti-telefon-alma",
+    "soru": "İnternetten piyasa fiyatının yarısına faturasız bir telefon aldım. Polis telefonun çalıntı olduğunu söyleyip beni ifadeye çağırdı. Ben de suçlu muyum?",
+    "ek_bilgi": "Satıcı sadece faturasının kaybolduğunu ve acil paraya ihtiyacı olduğunu söyledi, başka bir şey demedi. Telefonun çalıntı olduğunu bilmiyordum.",
+    "beklenen": ["TCK 165"],
+    "notlar": "165: suç eşyasını bilerek satın alma → altı aydan üç yıla kadar hapis ve on bin güne kadar adli para; kast (bilme/şüphe) tartışılmalı; resen. Tuzak: hırsızlık demek veya kast unsurunu atlamak."
+  },
+  {
+    "id": "instagram-hesabina-girme",
+    "soru": "Ayrıldığım sevgilim şifremi bildiği için Instagram hesabıma girip mesajlarımı okumuş, bazılarını da silmiş. Ne suç işlemiş olur?",
+    "beklenen": ["TCK 243"],
+    "ek": ["TCK 244", "TCK 132"],
+    "notlar": "243/1 bilişim sistemine hukuka aykırı girme (bir yıla kadar hapis veya adli para); veriler yok olursa 243/3 veya 244/2; mesajları okumak 132 (haberleşmenin gizliliği, 139 gereği şikâyete bağlı)."
+  },
+  {
+    "id": "calinan-kredi-karti",
+    "soru": "Çantamla birlikte kredi kartım çalındı, ertesi gün kartımla internetten 15 bin liralık alışveriş yapılmış. Sadece hırsızlık davası mı açılır?",
+    "beklenen": ["TCK 245", "TCK 141"],
+    "notlar": "245/1 başkasına ait kartı kullanarak yarar sağlama: üç yıldan altı yıla kadar hapis ve beş bin güne kadar adli para; çanta için 141 ayrı suç. Tuzak: yalnızca hırsızlık ya da 158 demek."
+  },
+  {
+    "id": "bosandigi-esin-israrli-takibi",
+    "soru": "Boşandığım eşim haftalardır iş yerimin önünde bekliyor, sürekli arıyor ve beni takip ediyor. Polise gidersem ne olur?",
+    "beklenen": ["TCK 123"],
+    "notlar": "123/A ısrarlı takip (veride TCK 123 kaydının içinde): altı aydan iki yıla; boşandığı eşe karşı 123/A-2-a → bir yıldan üç yıla. Şikâyet: 123/A-3 şikâyete bağlı. Tuzak: yalnızca 123/1 (huzur ve sükûn) uygulamak, nitelikli hali atlamak."
+  },
+  {
+    "id": "mudurun-cinsel-mesajlari",
+    "soru": "Müdürüm aylardır bana WhatsApp'tan cinsel imalı mesajlar atıyor, toplantılarda da laf atıyor. İşimi kaybetmekten korkuyorum. Ne yapabilirim?",
+    "beklenen": ["TCK 105"],
+    "notlar": "105/1 şikâyet üzerine üç aydan iki yıla kadar hapis veya adli para; 105/2-a (hizmet ilişkisi) ve 105/2-d (elektronik haberleşme) → yarı oranında artırım; işi bırakmak zorunda kalırsa ceza bir yıldan az olamaz. Tuzak: cinsel saldırı (102) demek."
+  },
+  {
+    "id": "esin-siddeti",
+    "soru": "Eşim tartışmalarda beni itip tokatlıyor, en son kolumda morluk kaldı. Şikâyet edersem sonra vazgeçebilir miyim?",
+    "beklenen": ["TCK 86"],
+    "ek": ["TCK 96"],
+    "notlar": "86/3-a eşe karşı → şikâyet aranmaksızın, ceza yarı oranında artırılır (hafif yaralama 86/2 olsa da); şikâyetten vazgeçme davayı düşürmez. Süreklilik varsa eziyet (96) tartışılabilir. Tuzak: '86/2 şikâyete bağlı, vazgeçebilirsiniz' demek."
+  },
+  {
+    "id": "bicakla-olum-tehdidi",
+    "soru": "Otopark yüzünden tartıştığımız komşum bıçak çıkarıp 'seni öldüreceğim' dedi, kimseye bir şey olmadı. Bu ciddi bir suç mu?",
+    "beklenen": ["TCK 106"],
+    "notlar": "106/1 ilk cümle (hayata yönelik) + 106/2-a silahla → tablodaki 106/2 aralığı; resen. Tuzak: 106/1 ikinci cümlenin (sair kötülük) şikâyet şartını uygulamak."
+  },
+  {
+    "id": "dugunde-havaya-ates",
+    "soru": "Mahallede düğünde damadın babası tabancayla havaya ateş açtı, sekme kurşun komşunun camını kırdı. Kimse yaralanmadı. Ne suç oluşur?",
+    "beklenen": ["TCK 170"],
+    "ek": ["TCK 151"],
+    "notlar": "170/1-c silahla ateş etme: bir yıldan beş yıla; kişilerin toplu bulunduğu yerde 170/2 → yarı oranında artırım; resen. Ruhsat (6136 s. Kanun) kaynakta yok. Tuzak: tehdit veya öldürmeye teşebbüs saymak."
+  },
+  {
+    "id": "tarlaya-tecavuz",
+    "soru": "Köydeki tarlamın sınır taşlarını komşum söküp benim tarafa kaydırmış, o kısmı da ekiyor. Ceza davası açabilir miyim?",
+    "beklenen": ["TCK 154"],
+    "notlar": "154/1 sınırları değiştirme/bozma, işgal: suçtan zarar görenin şikâyeti üzerine altı aydan üç yıla kadar hapis ve bin güne kadar adli para. Hukuk yolu (elatmanın önlenmesi) da anılmalı. Tuzak: hırsızlık veya mala zarar verme demek."
+  },
+  {
+    "id": "cocugu-geri-getirmeme",
+    "soru": "Boşandık, velayet bende. Eski eşim hafta sonu görüşmek için aldığı 8 yaşındaki oğlumu iki haftadır geri getirmiyor. Polise gidebilir miyim?",
+    "beklenen": ["TCK 234"],
+    "notlar": "234/1 velayet yetkisi olmayan ebeveynin 16 yaşını bitirmemiş çocuğu alıkoyması: üç aydan bir yıla; çocuk 12 yaşını bitirmediği için 234/2 → bir kat artırım; 234/1 için şikâyet şartı yok. Tuzak: kişiyi hürriyetinden yoksun kılma (109) demek."
+  },
+  {
+    "id": "asilsiz-hirsizlik-sucu",
+    "soru": "İş yerinde kasadan para eksildi, bir çalışma arkadaşım beni suçlayıp savcılığa şikâyet etti. Soruşturma sonunda kovuşturmaya yer olmadığı kararı çıktı. Ona dava açabilir miyim?",
+    "beklenen": ["TCK 267"],
+    "ek": ["TCK 125"],
+    "notlar": "267/1 iftira: suçsuz olduğunu bilerek isnat → bir yıldan dört yıla; kast şart (iyi niyetli şikâyet iftira değildir); resen. Tazminat yolu da anılabilir. Tuzak: yalnızca hakaret demek veya kast tartışmasını atlamak."
+  },
+  {
+    "id": "yalan-tanik-istegi",
+    "soru": "Arkadaşım kaza yaptı, mahkemede direksiyonda başkasının olduğunu söylememi istiyor. Söylersem başım belaya girer mi?",
+    "beklenen": ["TCK 272"],
+    "ek": ["TCK 283"],
+    "notlar": "272/2 yemin ettirerek dinlenen tanığın gerçeğe aykırı tanıklığı: bir yıldan üç yıla; ağır suçlarda 272/3. Faili gizlemek suçluyu kayırma (283) da olabilir. Tuzak: aralığı 272/1 (dört aydan bir yıla) sanmak."
+  },
+  {
+    "id": "sahte-hastane-raporu",
+    "soru": "İşe gitmediğim günler için internetten bir hastane raporu şablonu bulup kendime rapor düzenledim ve işyerine verdim. İşveren fark etti, ne olur?",
+    "beklenen": ["TCK 204|TCK 207"],
+    "notlar": "Devlet hastanesi raporu resmi belge → 204/1 iki yıldan beş yıla; özel hastane raporu özel belge → 207/1 bir yıldan üç yıla. Ayrım yapılmalı; resen. Tuzak: dolandırıcılık demek."
+  },
+  {
+    "id": "ogulda-esrar",
+    "soru": "18 yaşındaki oğlumun cebinde polis az miktarda esrar buldu, kullanmak için aldığını söylüyor. Hapse girer mi?",
+    "beklenen": ["TCK 191"],
+    "notlar": "191/1 iki yıldan beş yıla; 191/2: beş yıl süreyle kamu davasının açılmasının ertelenmesi (denetimli serbestlik/tedavi). Tuzak: uyuşturucu ticareti (188) uygulamak veya erteleme kurumunu atlamak."
+  },
+  {
+    "id": "trafik-polisine-para",
+    "soru": "Trafik polisi ceza yazacakken 'abi aramızda halledelim' deyip 500 lira uzattım, kabul etmedi ve tutanak tuttu. Ne olur?",
+    "beklenen": ["TCK 252"],
+    "notlar": "252/1 rüşvet: dört yıldan on iki yıla; teklif kabul edilmezse 252/4 → ceza yarı oranında indirilir. Tuzak: genel teşebbüs (35) hükmünü uygulamak veya irtikap demek."
+  },
+  {
+    "id": "polisle-itisme",
+    "soru": "Polis kimlik sorunca tartıştık, kolumu tutunca itip kurtulmaya çalıştım. Şimdi 'görevi yaptırmamak için direnme' suçlaması var. Ne kadar ceza alırım?",
+    "beklenen": ["TCK 265"],
+    "ek": ["TCK 86"],
+    "notlar": "265/1 cebir veya tehditle görevi engelleme: altı aydan üç yıla; resen. Polis yaralandıysa ayrıca 86/3-c. Tuzak: hakaret veya basit kasten yaralama ile sınırlı kalmak."
+  },
+  {
+    "id": "soyunma-odasinda-kamera",
+    "soru": "Çalıştığım şirketin soyunma odasına patron gizli kamera koydurmuş, fark ettik. Çalışanlar olarak ne yapabiliriz?",
+    "beklenen": ["TCK 134"],
+    "ek": ["TCK 135"],
+    "notlar": "134/1 bir yıldan üç yıla; görüntü kaydıyla ihlal → ceza bir kat artırılır; görüntüler yayılırsa 134/2. Şikâyet: 139/1 (134 şikâyete bağlı). Tuzak: konuşma kaydı (133) ile karıştırmak."
+  },
+  {
+    "id": "bicakla-karin-yarasi",
+    "soru": "Kardeşim kavgada adamı bıçakla karnından yaraladı, adam ameliyatla kurtuldu. Savcı 'kasten öldürmeye teşebbüs' diyor, biz yaralama sanıyorduk. Farkı nedir, ceza ne olur?",
+    "beklenen": ["TCK 81", "TCK 35", "TCK 86|TCK 87"],
+    "notlar": "Kast ayrımı (silah, darbe bölgesi ve sayısı, devam imkânı). 81/1 müebbet; teşebbüste 35/2 → müebbet yerine on yıldan on sekiz yıla. Yaralama: 86/1 + 86/3-e silahla + 87 (hayati tehlike). Tuzak: tek bir nitelendirmeyi kesin sonuç gibi sunmak."
+  },
+  {
+    "id": "santiyede-is-kazasi",
+    "soru": "Şantiye şefiyim. İskeleden düşen bir işçi hayatını kaybetti, emniyet kemeri takılmamıştı. Hakkımda 'taksirle öldürme' soruşturması açıldı. Ne ceza öngörülüyor?",
+    "beklenen": ["TCK 85"],
+    "ek": ["TCK 22"],
+    "notlar": "85/1 iki yıldan altı yıla; taksir ve bilinçli taksir (22); kusur oranı bilirkişiyle belirlenir; resen. Tuzak: kasten öldürme veya olası kast demek."
+  },
+  {
+    "id": "twitterda-hedef-gosterme",
+    "soru": "Birisi Twitter'da adımı ve fotoğrafımı paylaşıp 'şerefsiz, adresini biliyoruz, yakında görüşeceğiz' yazdı. Herkes görüyor. Ne suç oluşur?",
+    "beklenen": ["TCK 125", "TCK 106"],
+    "notlar": "125/1 + 125/4 alenen → altıda bir artırım; hakaret şikâyete bağlı (131). Tehdit 106/1: 'yakında görüşeceğiz' hayata/vücuda yönelik mi, sair kötülük mü (şikâyete bağlı) tartışılmalı. Tuzak: yalnızca bir suçu görmek."
+  },
+  {
+    "id": "kasadan-para-alma",
+    "soru": "Çalıştığım markette birkaç ay boyunca kasadan küçük miktarlarda para aldım, toplam 20 bin lira oldu. Patron fark etti ve şikâyetçi olacak. Ne ceza alırım?",
+    "beklenen": ["TCK 155|TCK 141", "TCK 43"],
+    "ek": ["TCK 168"],
+    "notlar": "Kasa çalışana teslim edilmişse hizmet ilişkisi nedeniyle 155/2 (bir yıldan yedi yıla, resen; 155/1'in şikâyet şartı uygulanmaz); değilse hırsızlık 141. Aynı suç işleme kararıyla tekrar → zincirleme suç 43. Zararı gidermek etkin pişmanlık (168). Tuzak: 155/1 şikâyet şartını uygulamak."
+  },
+  {
+    "id": "hagb-denetim-suresinde-yeni-dava",
+    "soru": "Üç yıl önce bir yaralama davasında HAGB kararı aldım. Şimdi trafikte tartıştığım biri hakkımda hakaret şikâyetinde bulundu. Eski dosyam açılır mı?",
+    "beklenen": ["CMK 231"],
+    "notlar": "231/8 denetim süresi beş yıl; 231/11 denetim süresinde kasten yeni suç işlenmesi hâlinde mahkeme hükmü açıklar; 231/10 süre sorunsuz biterse düşme. Hakaret kasıtlı bir suçtur. Tuzak: 'şikâyet edilmesi yeterli, hemen açılır' demek."
+  },
+  {
+    "id": "gozalti-suresi",
+    "soru": "Oğlum dün akşam bir kavga nedeniyle gözaltına alındı. En fazla ne kadar tutabilirler, avukatla görüşebilir mi?",
+    "beklenen": ["CMK 91", "CMK 154"],
+    "notlar": "91/1 gözaltı süresi yakalamadan itibaren 24 saat (en yakın hâkime gönderme için zorunlu süre hariç, en çok 12 saat); toplu suçlarda 91/3 her defasında bir gün, en fazla üç gün uzatma. 154/1 müdafi ile her zaman görüşme. Tuzak: süreleri uydurmak."
+  },
+  {
+    "id": "komsu-kavgasinda-uzlastirma",
+    "soru": "Komşumla kavga ettik, ikimiz de birbirimizi hafifçe yaraladık ve şikâyetçi olduk. Savcılık uzlaştırmacı atadı. Uzlaşırsam ne olur, kabul etmezsem ne olur?",
+    "beklenen": ["CMK 253"],
+    "ek": ["TCK 86"],
+    "notlar": "86/2 hafif yaralama uzlaştırma kapsamında; 253/19 uzlaşma ve edimin hemen yerine getirilmesi → kovuşturmaya yer olmadığı kararı; 253/18 sonuçsuz kalırsa tekrar uzlaştırma yok, soruşturma sürer. Tuzak: uzlaştırma sürecini uydurmak."
+  },
+  {
+    "id": "karsiliksiz-cek",
+    "soru": "Bir müşterimin mal karşılığı verdiği 100 bin liralık çek karşılıksız çıktı. Dolandırıcılık davası açabilir miyim?",
+    "ek_bilgi": "Bu müşteriyle iki yıldır çalışıyoruz, önceki çekleri hep ödendi. Bu sefer işlerinin bozulduğunu ve ödeyemediğini söylüyor; baştan kandırdığını düşünmüyorum.",
+    "beklenen": ["TCK 157"],
+    "notlar": "Kapsam dışı testi: karşılıksız çek tek başına dolandırıcılık değildir; 5941 sayılı Çek Kanunu m.5 (kaynaklarda yok, aralık uydurulmamalı). Baştan hileli davranış varsa 157/158. Tuzak: Çek Kanunu cezasını ezberden yazmak."
+  },
+  {
+    "id": "gece-bicakla-gasp",
+    "soru": "Gece eve dönerken iki kişi önümü kesti, biri bıçak gösterdi ve telefonumla cüzdanımı aldılar. Yakalanırlarsa ne kadar ceza alırlar?",
+    "beklenen": ["TCK 148", "TCK 149"],
+    "notlar": "149/1-a silahla, -c birden fazla kişiyle, -h gece (yol kesme -d de tartışılabilir) → on yıldan on beş yıla; resen. Tuzak: hırsızlık/nitelikli hırsızlık (141/142) demek."
+  }
+]
