@@ -7,22 +7,24 @@
 - Düşünme: kavram çıkarma `none`, mütalaa `varsayılan`
 - Tekrar: her soru 2 kez
 
-**Kapsama:** 28/40 = 70% · **Ortalama süre:** 19.4 sn · **Hatalı deneme:** 0 · **Otomatik kontrol uyarısı:** 2 · **Ek soru (kapsamaya katılmadı):** 0
+**Kaynak kapsaması:** 28/40 = 70% · **Yanıtta atıf:** 27/40 = 68% · **Ortalama süre:** 19.4 sn · **Hatalı deneme:** 0 · **Otomatik kontrol uyarısı:** 2 · **Ek soru (kapsamaya katılmadı):** 0
 
-| Soru | Deneme | Bulunan / beklenen | Eksik | Süre (sn) |
-|---|---|---|---|---|
-| kavga-kufur-tokat | 1 | 3/4 | TCK 29 | 20.3 |
-| kavga-kufur-tokat | 2 | 3/4 | TCK 29 | 19.7 |
-| gece-konut-hirsizlik | 1 | 4/5 | TCK 143 | 16.6 |
-| gece-konut-hirsizlik | 2 | 4/5 | TCK 143 | 20.3 |
-| fotograf-santaj | 1 | 3/3 | - | 21.7 |
-| fotograf-santaj | 2 | 3/3 | - | 21.5 |
-| internet-dolandiricilik | 1 | 2/2 | - | 18.9 |
-| internet-dolandiricilik | 2 | 2/2 | - | 16.9 |
-| mesru-savunma-baston | 1 | 1/4 | TCK 27, TCK 86, TCK 87 | 19.6 |
-| mesru-savunma-baston | 2 | 1/4 | TCK 27, TCK 86, TCK 87 | 20.2 |
-| hagb-ilk-suc | 1 | 1/2* | TCK 51 | 19.1 |
-| hagb-ilk-suc | 2 | 1/2* | TCK 51 | 18.5 |
+Kaynak kapsaması: beklenen madde aramanın getirdiği kaynaklarda var mı (gerekçe ve doktrin kaydı da o maddeye sayılır). Yanıtta atıf: mütalaada o maddeye atıf yapılmış mı.
+
+| Soru | Deneme | Kaynakta / beklenen | Yanıtta | Kaynakta eksik | Süre (sn) |
+|---|---|---|---|---|---|
+| kavga-kufur-tokat | 1 | 3/4 | 3/4 | TCK 29 | 20.3 |
+| kavga-kufur-tokat | 2 | 3/4 | 3/4 | TCK 29 | 19.7 |
+| gece-konut-hirsizlik | 1 | 4/5 | 2/5 | TCK 143 | 16.6 |
+| gece-konut-hirsizlik | 2 | 4/5 | 3/5 | TCK 143 | 20.3 |
+| fotograf-santaj | 1 | 3/3 | 3/3 | - | 21.7 |
+| fotograf-santaj | 2 | 3/3 | 3/3 | - | 21.5 |
+| internet-dolandiricilik | 1 | 2/2 | 2/2 | - | 18.9 |
+| internet-dolandiricilik | 2 | 2/2 | 2/2 | - | 16.9 |
+| mesru-savunma-baston | 1 | 1/4 | 2/4 | TCK 27, TCK 86, TCK 87 | 19.6 |
+| mesru-savunma-baston | 2 | 1/4 | 2/4 | TCK 27, TCK 86, TCK 87 | 20.2 |
+| hagb-ilk-suc | 1 | 1/2* | 1/2 | TCK 51 | 19.1 |
+| hagb-ilk-suc | 2 | 1/2* | 1/2 | TCK 51 | 18.5 |
 
 ---
 

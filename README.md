@@ -203,18 +203,34 @@ Tarayıcıda aç: **http://localhost:5173**
 
 ---
 
+## 🛠️ İyileştirme Adımları — 4 Aralık 2026
+
+12B karşılaştırmasından sonra kod, arama ve ayarlar ölçerek incelendi; bulunan sorunlar adım adım düzeltiliyor. **Her adım GitHub'da ayrı bir etiket (tag)**; ayrıntılar, değişen dosyalar ve geri alma komutları [`DEGISIKLIKLER.md`](DEGISIKLIKLER.md) dosyasında.
+
+| Adım | Etiket | Ne değişti | Kaynak kapsaması | Yanıtta atıf | Arama (LLM'siz, 18 vaka) |
+|---|---|---|---|---|---|
+| 0 | `adim-0-baslangic` | Başlangıç (12B, E5) | %65 | %70 | %90 |
+| 1 | `adim-1-hizli-duzeltmeler` | Çıktı sınırı 7000, ontoloji düzeltmeleri, ceza tablosunda şikâyet satırları, ölçüm düzeltmesi | %70 | %68 | %95 |
+
+Ölçümler: Gemma 4 12B, aynı 6 soru × 2 (`eval/sonuclar/ADIMLAR_KARSILASTIRMA.md`).
+
+**Adım 1'de hukuki içerikte görülen düzelmeler:** hakaretin şikâyete bağlılığı artık TCK 131'den aktarılıyor (önceden tabloda yoktu); gece hırsızlığında 142/4 ("şikâyet aranmaz") iki denemede de doğru uygulandı; "Fotoğraflarımı yaymakla tehdit ediyor" gibi cümlelerden sözlük artık tehdit ve şantaj çıkarıyor.
+
+---
+
 ## 🧠 LLM Karşılaştırması — Gemma 4 E2B vs Gemma 4 12B — 4 Aralık 2026
 
 Aynı 6 soru ve aynı embedding (E5) ile yalnızca LLM değiştirildi: **Gemma 4 E2B** (mevcut) ve **Gemma 4 12B** (`gemma-4-12b-it-qat`, Q4_0, 7,15 GB). Her soru 2'şer kez çalıştırıldı. İki modelde de **mütalaa düşünerek** üretildi (LM Studio'da Gemma 4 varsayılan olarak düşünür); kavram çıkarma her ikisinde de düşünmesiz.
 
 | | Gemma 4 E2B | Gemma 4 12B |
 |---|---|---|
-| Kapsama (getirilen kaynaklarda beklenen madde) | 26/40 = %65 | 22/40 = %55 |
+| Kaynak kapsaması (gerekçe/doktrin dahil)* | 27/40 = %68 | 26/40 = %65 |
+| Yanıtta atıf (beklenen maddeye atıf yapıldı mı)* | 26/40 = %65 | 28/40 = **%70** |
 | Ortalama süre | 19,5 sn | 56,7 sn |
 | VRAM (16384 bağlam) | ~4 GB | ~9,1 GB |
 | Kesilen / hatalı yanıt | 0 | 0 |
 
-**Kapsama neden düştü?** Kapsama yalnızca *aramanın getirdiği kaynakları* ölçer, yanıtın doğruluğunu ölçmez. 12B, Aşama 1'de daha az kavram çıkardı. Örneğin şantaj sorusunda "tehdit" kavramı çıkmadığı için TCK 106 ve 107 kaynaklara gelmedi.
+\* *Düzeltilmiş ölçü (adım 1).* İlk raporda kapsama %65 / %55 görünüyordu, çünkü eski ölçü yalnızca kaynaklara bakıyor ve `TCK_DOKTRIN 29` gibi kayıtları TCK 29'a saymıyordu. Düzeltilmiş ölçüyle 12B, beklenen maddelere yanıtında en çok atıf yapan model. 12B'nin Aşama 1'de daha az kavram çıkarması yine de bazı maddeleri kaçırtıyor (örn. şantaj sorusunda TCK 107).
 
 **Yanıt kalitesi (ceza aralıkları `tck_rag.json` ile kontrol edildi):**
 

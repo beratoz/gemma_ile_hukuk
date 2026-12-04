@@ -45,10 +45,14 @@ ACIK_MADDE_DESENI = re.compile(
 )
 
 
+def turkce_kucuk_harf(metin: str) -> str:
+    """Turkceye uygun kucuk harf: "İ" -> "i", "I" -> "ı" (str.lower() "İ"yi "i̇" yapar)."""
+    return metin.translate(str.maketrans({"I": "ı", "İ": "i"})).lower()
+
+
 def kelimelere_ayir(metin: str) -> list[str]:
     """Metni kucuk harfe cevirip kelimelere ayirir; Turkce I/i ve sapkali harfleri esitler."""
-    metin = metin.translate(str.maketrans({"I": "ı", "İ": "i"}))
-    metin = metin.lower()
+    metin = turkce_kucuk_harf(metin)
     metin = metin.translate(str.maketrans("ıâîû", "iaiu"))
 
     kelimeler = re.findall(r"\w+", metin)

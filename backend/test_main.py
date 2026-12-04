@@ -21,16 +21,31 @@ from unittest.mock import AsyncMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from penalties import aralik_uyarisi, araliklari_bul, ceza_indeksi_olustur, ceza_tablosu, kaynaksiz_araliklar
+from penalties import (
+    aralik_uyarisi,
+    araliklari_bul,
+    ceza_indeksi_olustur,
+    ceza_tablosu,
+    kaynaksiz_araliklar,
+    madde_satirlarini_sec,
+)
 from pipeline import (
     DilModeli,
     analiz_olaylari,
     halk_dili_kavramlari,
     kavram_yanitini_coz,
     kavramlari_cikar,
+    resmi_terime_cevir,
     sse_akisi,
 )
-from retrieval import SORGU_ONEKI, BM25Indeksi, acik_madde_referanslari, kelimelere_ayir, maddeleri_bul
+from retrieval import (
+    SORGU_ONEKI,
+    BM25Indeksi,
+    acik_madde_referanslari,
+    kelimelere_ayir,
+    maddeleri_bul,
+    turkce_kucuk_harf,
+)
 
 KUTUPHANELER = ("fastapi", "chromadb", "openai", "sentence_transformers", "dotenv")
 KUTUPHANELER_KURULU = all(importlib.util.find_spec(ad) is not None for ad in KUTUPHANELER)
@@ -200,7 +215,7 @@ class AnalizAkisiTestleri(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(akis.kapandi)
         self.assertFalse(durum.analiz_kilidi.locked())
         self.assertTrue(istek_at.call_args.kwargs["stream"])
-        self.assertEqual(istek_at.call_args.kwargs["max_tokens"], 4000)
+        self.assertEqual(istek_at.call_args.kwargs["max_tokens"], 7000)  # 4000 yanit + 3000 dusunme payi
 
     async def test_ek_soru_gelirse_analiz_durur(self):
         durum, istek_at = sahte_durum(ek_soru="Size ne yaptı?")
@@ -272,6 +287,13 @@ class EslestirmeTestleri(unittest.TestCase):
         self.assertEqual(halk_dili_kavramlari("Cüzdanımı çaldılar ve küfür etti", sozluk), ["hırsızlık", "hakaret"])
         self.assertEqual(halk_dili_kavramlari("Bugün çalıştım, küfürbaz değilim", sozluk), [])
 
+    def test_turkce_buyuk_harf_ve_resmi_terim(self):
+        self.assertEqual(turkce_kucuk_harf("İNTERNET IRZ"), "internet ırz")
+        sozluk = {"internet*": "bilişim", "meşru müdafaa": "meşru savunma"}
+        self.assertEqual(halk_dili_kavramlari("İnternetten aldım", sozluk), ["bilişim"])
+        self.assertEqual(resmi_terime_cevir("Meşru Müdafaa", sozluk), "meşru savunma")
+        self.assertEqual(resmi_terime_cevir("hırsızlık", sozluk), "hırsızlık")
+
 
 class CezaTablosuTestleri(unittest.TestCase):
     KAYITLAR = {
@@ -310,6 +332,21 @@ class CezaTablosuTestleri(unittest.TestCase):
         self.assertEqual(eksikler, ["6 aydan 2 yıla kadar"])
         self.assertIn("Otomatik kontrol", aralik_uyarisi(eksikler))
         self.assertEqual(aralik_uyarisi([]), "")
+
+    def test_sikayet_satiri_madde_siniri_asilsa_da_kalir(self):
+        satirlar = [f"142/{no}: ceza cümlesi" for no in range(1, 6)] + ["142/6: şikâyet aranmaz."]
+        secilenler = madde_satirlarini_sec(satirlar)
+        self.assertEqual(len(secilenler), 5)
+        self.assertEqual(secilenler[-1], "142/6: şikâyet aranmaz.")
+
+    def test_hakaret_icin_sikayet_maddesi_tabloya_eklenir(self):
+        indeks = {
+            "TCK 125": ["125/1: üç aydan iki yıla kadar hapis cezası ile cezalandırılır."],
+            "TCK 131": ["131/1: hakaret suçunun soruşturulması mağdurun şikayetine bağlıdır.", "131/2: ceza diğer cümle"],
+        }
+        tablo = ceza_tablosu(["TCK 125"], indeks)
+        self.assertIn("TCK 131/1", tablo)
+        self.assertNotIn("131/2", tablo)
 
 
 @unittest.skipUnless(KUTUPHANELER_KURULU, "FastAPI uc testleri icin proje kutuphaneleri gerekli")

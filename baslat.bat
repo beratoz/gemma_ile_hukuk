@@ -12,6 +12,13 @@ set "API_ADRESI=http://127.0.0.1:8000/health"
 set "ARAYUZ_ADRESI=http://localhost:5173"
 set "BEKLEME_SINIRI=60"
 
+rem Model adi .env'deki LM_MODEL_NAME'den okunur (yoksa yukaridaki varsayilan kalir)
+if exist "%PROJE%.env" (
+    for /f "usebackq tokens=1,* delims==" %%a in ("%PROJE%.env") do (
+        if /i "%%a"=="LM_MODEL_NAME" set "MODEL=%%b"
+    )
+)
+
 echo ================================================
 echo   TCK Hukuk Asistani baslatiliyor
 echo ================================================

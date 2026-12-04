@@ -636,12 +636,16 @@
     "resmi_terim": "hakaret",
     "ingilizce_karsilik": "defamation",
     "halk_dili_karsiliklari": [
-      "küfür",
+      "küfür*",
       "sövme",
       "aşağılama",
       "ağır laf etme",
       "şerefine laf etme",
-      "iftira"
+      "küfret*",
+      "küfür et*",
+      "sövdü*",
+      "sövüyor*",
+      "hakaret et*"
     ],
     "iliskili_1216_kavramlari": [
       "suç",
@@ -1143,12 +1147,12 @@
     ]
   },
   "mesru_mudafaa": {
-    "resmi_terim": "meşru müdafaa",
+    "resmi_terim": "meşru savunma",
     "ingilizce_karsilik": "self-defence",
     "halk_dili_karsiliklari": [
       "kendini savunma",
       "nefsi müdafaa",
-      "meşru savunma",
+      "meşru müdafaa",
       "kendini koruma",
       "savunma hakkı"
     ],
@@ -1847,7 +1851,8 @@
       "bitireceğim",
       "canını yakarım",
       "canını yakacağım",
-      "gebertirim"
+      "gebertirim",
+      "tehdit*"
     ],
     "iliskili_1216_kavramlari": []
   },
@@ -1908,7 +1913,10 @@
       "ifşa edeceğ*",
       "rezil ederim",
       "para vermezsem*",
-      "para vermezsen*"
+      "para vermezsen*",
+      "yaymakla*",
+      "ifşa etmekle*",
+      "yayacağım*"
     ],
     "iliskili_1216_kavramlari": []
   },
@@ -1957,5 +1965,38 @@
       "nefsi müdafaa"
     ],
     "iliskili_1216_kavramlari": []
+  },
+  "iftira": {
+    "resmi_terim": "iftira",
+    "ingilizce_karsilik": "false accusation",
+    "halk_dili_karsiliklari": [
+      "iftira at*",
+      "iftira et*",
+      "suçsuz yere suçla*",
+      "yalan yere şikayet*",
+      "işlemediğim bir suçla*"
+    ],
+    "iliskili_1216_kavramlari": [
+      "ihbar",
+      "şikayet",
+      "suç isnadı"
+    ]
+  },
+  "haksiz_tahrik": {
+    "resmi_terim": "haksız tahrik",
+    "ingilizce_karsilik": "unjust provocation",
+    "halk_dili_karsiliklari": [
+      "haksız tahrik",
+      "tahrik et*",
+      "kışkırt*",
+      "sinirlendirdi*",
+      "çileden çıkar*"
+    ],
+    "iliskili_1216_kavramlari": [
+      "haksız fiil",
+      "hiddet",
+      "şiddetli elem",
+      "ceza indirimi"
+    ]
   }
 }

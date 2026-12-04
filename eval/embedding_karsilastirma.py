@@ -14,6 +14,7 @@ Yalnizca standart kutuphane kullanir.
 
 import argparse
 import json
+import re
 import time
 import urllib.request
 from datetime import datetime
@@ -28,6 +29,10 @@ VARSAYILAN_API = "http://127.0.0.1:8000"
 VARSAYILAN_TEKRAR = 2
 ISTEK_ZAMAN_ASIMI_SANIYESI = 660
 OTOMATIK_KONTROL_ISARETI = "Otomatik kontrol"
+ATIF_DESENI = re.compile(
+    r"\b(TCK|CMK|CGT[İI]K)(?:'?n[ıi]n)?\s*(?:madde(?:si)?|m\.)?\s*(\d+)",
+    re.IGNORECASE,
+)
 
 
 def env_oku() -> dict:
@@ -101,14 +106,40 @@ def analiz_et(api_adresi: str, soru: str, ek_soru: str = "", ek_bilgi: str = "")
     return sonuc
 
 
-def kapsama_hesapla(beklenenler: list[str], kaynaklar: list[str]) -> dict:
-    bulunanlar = [madde for madde in beklenenler if madde in kaynaklar]
-    eksikler = [madde for madde in beklenenler if madde not in kaynaklar]
+def kaynak_maddeleri(kaynaklar: list[str]) -> set[str]:
+    """Gerekce ve doktrin kayitlari ayni TCK maddesine aittir: "TCK_DOKTRIN 29" -> "TCK 29"."""
+    maddeler = set()
+    for kaynak in kaynaklar:
+        maddeler.add(kaynak.replace("TCK_GEREKCE ", "TCK ").replace("TCK_DOKTRIN ", "TCK "))
+    return maddeler
+
+
+def yanittaki_atiflar(mutalaa: str) -> set[str]:
+    """Mutalaada adi gecen maddeler: "TCK Madde 86/2", "CMK 231" -> {"TCK 86", "CMK 231"}."""
+    atiflar = set()
+    for kanun, numara in ATIF_DESENI.findall(mutalaa):
+        kanun = kanun.upper().replace("İ", "I")
+        atiflar.add(f"{kanun} {numara}")
+    return atiflar
+
+
+def kapsama_hesapla(beklenenler: list[str], kaynaklar: list[str], mutalaa: str = "") -> dict:
+    """Kaynak kapsamasi (gerekce/doktrin dahil) ve yanitta atif yapilan beklenen maddeler."""
+    maddeler = kaynak_maddeleri(kaynaklar)
+    atiflar = yanittaki_atiflar(mutalaa)
+    bulunanlar = [madde for madde in beklenenler if madde in maddeler]
+    eksikler = [madde for madde in beklenenler if madde not in maddeler]
     return {
         "bulunan": bulunanlar,
         "eksik": eksikler,
         "oran": round(len(bulunanlar) / max(1, len(beklenenler)), 3),
+        "yanitta": [madde for madde in beklenenler if madde in atiflar],
     }
+
+
+def sonuc_kapsamasi(sonuc: dict) -> dict:
+    """Kayittaki kapsamayi guncel kurallarla yeniden hesaplar (eski kayitlar da ayni olcuyle)."""
+    return kapsama_hesapla(sonuc["beklenen"], sonuc["kaynaklar"], sonuc.get("mutalaa", ""))
 
 
 def calistir(etiket: str, api_adresi: str, tekrar_sayisi: int):
@@ -145,7 +176,7 @@ def calistir(etiket: str, api_adresi: str, tekrar_sayisi: int):
                 analiz["sure_sn"] = round(analiz["sure_sn"] + ilk_sure, 1)
 
             analiz["yanitlanan_ek_soru"] = yanitlanan_ek_soru
-            kapsama = kapsama_hesapla(soru["beklenen"], analiz["kaynaklar"])
+            kapsama = kapsama_hesapla(soru["beklenen"], analiz["kaynaklar"], analiz["mutalaa"])
             kayit["sonuclar"].append({
                 "id": soru["id"],
                 "soru": soru["soru"],
@@ -156,6 +187,7 @@ def calistir(etiket: str, api_adresi: str, tekrar_sayisi: int):
             })
             print(
                 f"    {analiz['sure_sn']} sn, kapsama {len(kapsama['bulunan'])}/{len(soru['beklenen'])}, "
+                f"yanıtta {len(kapsama['yanitta'])}/{len(soru['beklenen'])}, "
                 f"eksik: {', '.join(kapsama['eksik']) or '-'}, hata: {len(analiz['hatalar'])}",
                 flush=True,
             )
@@ -174,12 +206,16 @@ def ek_soru_soruldu(sonuc: dict) -> bool:
 
 def ozet_hesapla(kayit: dict) -> dict:
     olculenler = [s for s in kayit["sonuclar"] if not ek_soru_soruldu(s)]
+    kapsamalar = [sonuc_kapsamasi(s) for s in olculenler]
     toplam_beklenen = sum(len(s["beklenen"]) for s in olculenler)
-    toplam_bulunan = sum(len(s["kapsama"]["bulunan"]) for s in olculenler)
+    toplam_bulunan = sum(len(k["bulunan"]) for k in kapsamalar)
+    toplam_yanitta = sum(len(k["yanitta"]) for k in kapsamalar)
     return {
         "kapsama": toplam_bulunan / max(1, toplam_beklenen),
         "toplam_bulunan": toplam_bulunan,
         "toplam_beklenen": toplam_beklenen,
+        "yanitta": toplam_yanitta / max(1, toplam_beklenen),
+        "toplam_yanitta": toplam_yanitta,
         "ortalama_sure": sum(s["sure_sn"] for s in olculenler) / max(1, len(olculenler)),
         "hatali_deneme": sum(1 for s in olculenler if s["hatalar"]),
         "otomatik_kontrol": sum(1 for s in olculenler if s["otomatik_kontrol_uyarisi"]),
@@ -198,7 +234,8 @@ def dusunme_metni(kayit: dict) -> str:
 def kapsama_hucresi(sonuc: dict) -> str:
     if ek_soru_soruldu(sonuc):
         return "ek soru"
-    hucre = f"{len(sonuc['kapsama']['bulunan'])}/{len(sonuc['beklenen'])}"
+    kapsama = sonuc_kapsamasi(sonuc)
+    hucre = f"{len(kapsama['bulunan'])}/{len(sonuc['beklenen'])}"
     if sonuc.get("yanitlanan_ek_soru"):
         hucre += "*"
     return hucre
@@ -216,22 +253,28 @@ def rapor_yaz(kayit: dict) -> str:
         f"- Düşünme: {dusunme_metni(kayit)}",
         f"- Tekrar: her soru {kayit['tekrar_sayisi']} kez",
         "",
-        f"**Kapsama:** {ozet['toplam_bulunan']}/{ozet['toplam_beklenen']} = {ozet['kapsama']:.0%} · "
+        f"**Kaynak kapsaması:** {ozet['toplam_bulunan']}/{ozet['toplam_beklenen']} = {ozet['kapsama']:.0%} · "
+        f"**Yanıtta atıf:** {ozet['toplam_yanitta']}/{ozet['toplam_beklenen']} = {ozet['yanitta']:.0%} · "
         f"**Ortalama süre:** {ozet['ortalama_sure']:.1f} sn · "
         f"**Hatalı deneme:** {ozet['hatali_deneme']} · "
         f"**Otomatik kontrol uyarısı:** {ozet['otomatik_kontrol']} · "
         f"**Ek soru (kapsamaya katılmadı):** {ozet['ek_soru']}",
         "",
-        "| Soru | Deneme | Bulunan / beklenen | Eksik | Süre (sn) |",
-        "|---|---|---|---|---|",
+        KAPSAMA_ACIKLAMASI,
+        "",
+        "| Soru | Deneme | Kaynakta / beklenen | Yanıtta | Kaynakta eksik | Süre (sn) |",
+        "|---|---|---|---|---|---|",
     ]
     for sonuc in kayit["sonuclar"]:
+        kapsama = sonuc_kapsamasi(sonuc)
         if ek_soru_soruldu(sonuc):
             eksik = "-"
+            yanitta = "-"
         else:
-            eksik = ", ".join(sonuc["kapsama"]["eksik"]) or "-"
+            eksik = ", ".join(kapsama["eksik"]) or "-"
+            yanitta = f"{len(kapsama['yanitta'])}/{len(sonuc['beklenen'])}"
         satirlar.append(
-            f"| {sonuc['id']} | {sonuc['tekrar']} | {kapsama_hucresi(sonuc)} | {eksik} | {sonuc['sure_sn']} |"
+            f"| {sonuc['id']} | {sonuc['tekrar']} | {kapsama_hucresi(sonuc)} | {yanitta} | {eksik} | {sonuc['sure_sn']} |"
         )
 
     satirlar += ["", "---", "", "## Yanıtlar", ""]
@@ -261,6 +304,10 @@ def rapor_yaz(kayit: dict) -> str:
     return "\n".join(satirlar) + "\n"
 
 
+KAPSAMA_ACIKLAMASI = (
+    "Kaynak kapsaması: beklenen madde aramanın getirdiği kaynaklarda var mı "
+    "(gerekçe ve doktrin kaydı da o maddeye sayılır). Yanıtta atıf: mütalaada o maddeye atıf yapılmış mı."
+)
 VARSAYILAN_RAPOR = "KARSILASTIRMA.md"
 VARSAYILAN_BASLIK = "Embedding modeli karşılaştırması"
 VARSAYILAN_ACIKLAMA = "Aynı sorular, aynı LLM; yalnızca embedding modeli ve koleksiyon değişiyor."
@@ -292,8 +339,11 @@ def karsilastir(etiketler: list[str], rapor_adi: str, baslik_metni: str, aciklam
 
     ozetler = [ozet_hesapla(k) for k in kayitlar]
     satirlar += ["", "## Özet", "", baslik, ayirici]
-    satirlar.append("| Kapsama | " + " | ".join(
+    satirlar.append("| Kaynak kapsaması | " + " | ".join(
         f"{o['toplam_bulunan']}/{o['toplam_beklenen']} = {o['kapsama']:.0%}" for o in ozetler
+    ) + " |")
+    satirlar.append("| Yanıtta atıf | " + " | ".join(
+        f"{o['toplam_yanitta']}/{o['toplam_beklenen']} = {o['yanitta']:.0%}" for o in ozetler
     ) + " |")
     satirlar.append("| Ortalama süre (sn) | " + " | ".join(f"{o['ortalama_sure']:.1f}" for o in ozetler) + " |")
     satirlar.append("| Hatalı deneme | " + " | ".join(str(o["hatali_deneme"]) for o in ozetler) + " |")
@@ -302,7 +352,9 @@ def karsilastir(etiketler: list[str], rapor_adi: str, baslik_metni: str, aciklam
 
     satirlar += [
         "",
-        "## Soru bazında kapsama (deneme 1 / deneme 2 …)",
+        "## Soru bazında kaynak kapsaması (deneme 1 / deneme 2 …)",
+        "",
+        KAPSAMA_ACIKLAMASI,
         "",
         "`*` = sistem netleştirme sorusu sordu, sabit ek bilgiyle yanıtlandı.",
         "",
@@ -319,7 +371,7 @@ def karsilastir(etiketler: list[str], rapor_adi: str, baslik_metni: str, aciklam
                 madde
                 for s in denemeler
                 if not ek_soru_soruldu(s)
-                for madde in s["kapsama"]["eksik"]
+                for madde in sonuc_kapsamasi(s)["eksik"]
             })
             if eksikler:
                 hucre += f" (eksik: {', '.join(eksikler)})"
