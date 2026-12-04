@@ -13,6 +13,7 @@ Her iyileştirme adımı GitHub'da bir **etiket (tag)** olarak saklanır. Bilgis
 | `adim-1-hizli-duzeltmeler` | 4 Ara 2026 | Çıktı sınırı, ontoloji düzeltmeleri, ceza tablosu, ölçüm düzeltmesi | Kaynak %70 · yanıtta atıf %68 · arama (LLM'siz) %95 |
 | `adim-2-arama` | 4 Ara 2026 | Kavram kotası, kanun metni önceliği, gerekçe/doktrin sınırı, ilişkili maddeler | Kaynak **%100** · yanıtta atıf **%98** · arama (LLM'siz) %95, ek maddeler %100 |
 | `adim-3-kavram` | 4 Ara 2026 | Suç/kurum ayrı kavram çıkarma, özgü suç kuralı, ontolojide irtikap/yolsuzluk düzeltmesi | Kaynak %100 · yanıtta atıf %92 · arama (LLM'li) %100 · yanlış irtikap/müstehcenlik **0** |
+| `adim-4-mutalaa` | 4 Ara 2026 | Şikâyet kuralı + tabloda şikâyet kapsamı, genişletilmiş aralık kontrolü, kusurluluk/teşebbüs/iştirak, sıcaklık A/B (0.1 kaldı) | Kaynak %100 · yanıtta atıf %95 · şikâyet hatası **0** · otomatik uyarı 0 |
 
 ## Nasıl geri dönülür?
 
@@ -32,6 +33,52 @@ git checkout adim-0-baslangic -- backend/prompts.py
 
 - Sonraki adımlar öncekine dayanıyorsa, eski bir adımı geri almak çakışma çıkarabilir; o durumda en kolayı 1. yolla o sürüme bakmak ya da adımları sondan başa doğru geri almaktır.
 - Ontoloji veya backend kodu değiştiyse API'yi yeniden başlatmak yeterlidir (`durdur.bat` → `baslat.bat`). Yeniden indeksleme gerekirse ilgili adımda ayrıca yazılır.
+
+---
+
+## `adim-4-mutalaa` — 4 Aralık 2026
+
+**Amaç:** Mütalaada şikâyet genellemesini, kaçan ceza aralıklarını ve yanlış otomatik uyarıları azaltmak; Google'ın Gemma 4 için önerdiği sıcaklığı denemek.
+
+| Dosya | Değişiklik | Neden |
+|---|---|---|
+| `backend/penalties.py` | Ceza tablosunda ayrı şikâyet maddesinin satırına kapsam eklendi: `TCK 139/1 (yalnızca TCK 132–138 için)`, `TCK 131/1 (yalnızca TCK 125–130 için)` | 139'un metni "bu bölümde yer alan suçlar" diyor; model hangi maddelerin o bölümde olduğunu bilmediği için şikâyet şartını şantaja (107) da uyguladı |
+| `backend/penalties.py` | Otomatik aralık kontrolü genişledi: tek sınırlı süreler ("üç yıla kadar"), rakamlı aralıklar ("1-3 yıl"), ondalıklı süreler ("1,5 yıldan 4,5 yıla"); "iki yıl veya daha az" üst sınır sayılıyor; kanuni alt sınırdan türetilen aralık ("alt sınırı dört yıldan az olamaz" + "on yıla kadar" → "4 yıldan 10 yıla") kaynaklı sayılıyor | Önceki kontrol yalnızca "X'den Y'ye kadar" kalıbını görüyordu; "Şantaj (1-3 yıl)" gibi ifadeler kontrol dışıydı, 158/1-f'den doğru türetilen aralık ise yanlış uyarı veriyordu |
+| `backend/prompts.py` | `MUTALAA_PROMPTU`: **ŞİKÂYET kuralı** — her suç için ayrı ve dayanağıyla yazılır; tabloda/kaynakta o suç için şikâyet hükmü yoksa "Verilen kaynaklarda bu suç için şikâyet şartı yer almıyor; kanunda şikâyet öngörülmeyen suçlar resen soruşturulur"; "hepsi şikâyete bağlı" gibi toplu genelleme yasak. "Şikâyete tabi / resen ayrımı (genel bilgi)" izni kaldırıldı | Model genel bilgiyle "şantaj genellikle şikâyete bağlı", "bu suçların tamamı şikâyete bağlı" yazıyordu |
+| `backend/prompts.py` | 4. adım (hukuka aykırılık) içine koşullu cümle: dayanağı varsa haksız tahrik (29), hata (30), yaş küçüklüğü (31), akıl hastalığı (32), teşebbüs (35), faillik/azmettirme/yardım (37–39); dayanağı yoksa hiç anılmaz | Şablonda kusurluluk ve iştirak yoktu. İlk denemede ayrı "5. Kusurluluk" başlığı eklendi, ama model dayanak yokken de "Bilgi bulunmamaktadır" satırları yazdı; bu yüzden ayrı başlık kaldırıldı |
+| `backend/pipeline.py` | Mütalaa sıcaklığı / top_p / top_k `.env`'den ayarlanabilir (`ANSWER_TEMPERATURE`, `ANSWER_TOP_P`, `ANSWER_TOP_K`); varsayılan **0.1** (değişmedi) | Sıcaklık A/B testi için |
+| `eval/embedding_karsilastirma.py` | Sonuç kaydına mütalaa örnekleme ayarı yazılıyor | |
+| `backend/test_main.py` | 4 yeni test (tek sınır + rakamlı aralık, ondalıklı süre, türetilmiş aralık, örnekleme ayarları); şikâyet kapsamı testi güncellendi; 35 test | |
+
+**Sıcaklık A/B (adım 4'ün ilk taslağı, 6 soru × 2, `eval/sonuclar/SICAKLIK_KARSILASTIRMA.md`):**
+
+| | Sıcaklık 0.1 | Sıcaklık 1.0, top_p 0.95, top_k 64 (Google önerisi) |
+|---|---|---|
+| Kaynak kapsaması | %100 | %100 |
+| Yanıtta atıf | 36/40 = %90 | 39/40 = **%98** |
+| Ortalama süre | 62,7 sn | 69,8 sn |
+| Hukuki hata (elle inceleme) | 1: bir denemede "116/4 şikâyete bağlı" | 3: iki denemede "mala zarar verme şikâyete tabi" (142/4'e aykırı), bir denemede olayda dayanağı olmayan "alternatif suç" olarak TCK 159 |
+
+- **Karar: 0.1 kaldı.** 1.0 daha çok maddeye atıf yaptı ama daha çok hukuki hata ve çelişki üretti; 12 denemede 3 maddelik atıf farkı gürültü sınırında. Proje geçmişinde de 0.3 denemesi sonuçları bozmuştu. İstenirse `.env`'de `ANSWER_TEMPERATURE=1.0`, `ANSWER_TOP_P=0.95`, `ANSWER_TOP_K=64` ile açılabilir.
+
+**Ölçüm (Gemma 4 12B, 6 soru × 2, son hal):**
+
+| | adim-3 | adim-4 |
+|---|---|---|
+| Kaynak kapsaması | 40/40 = %100 | 40/40 = %100 |
+| Yanıtta atıf | 37/40 = %92 | 38/40 = **%95** |
+| Otomatik kontrol uyarısı | 2 (ikisi de yanlış alarm) | **0** |
+| Şikâyet bilgisinde hata (elle inceleme) | 1 ("bu suçların tamamı TCK 139/1 uyarınca şikâyete bağlı") | **0** |
+| Dayanaksız "Bilgi bulunmamaktadır" dolgu satırı | – | 0 (ilk taslakta her yanıtta 2–3) |
+| Ortalama süre | 63,4 sn | 66,6 sn |
+
+- Şikâyet bilgisi 12 denemenin hepsinde doğru ve dayanaklı: kavgada 86/2 ve 131/1; gece hırsızlığında 142/4 gereği konut ihlali **ve** mala zarar için şikâyet aranmaz; şantaj resen, tehdidin "sair kötülük" hali ve özel hayat suçları (139/1) şikâyete bağlı; dolandırıcılık resen.
+- Haksız tahrik (TCK 29) yalnızca dayanağı olan kavga sorusunda anıldı; diğer sorularda kusurluluk/teşebbüs cümlesi yazılmadı.
+- Taslaklar ve sıcaklık denemesi: `eval/sonuclar/SICAKLIK_KARSILASTIRMA.md` (`adim4-12b` ilk taslak, `adim4-12b-t1` sıcaklık 1.0, `adim4-son-12b` seçilen hal, `adim4-alternatif-kurali-12b` geri alınan kural).
+- **Denenip geri alınan:** Dolandırıcılık sorusunun bir denemesinde model, olayda borç ilişkisi yokken TCK 159'u (alacak tahsili amacıyla dolandırıcılık) "Suç 3: Alternatif Değerlendirme" başlığıyla işledi. Bunu yasaklayan bir "yaygın yanlış" satırı eklenince kalıp 1/2'den **2/2**'ye çıktı (küçük modelde olumsuz örnek öneri gibi çalıştı); satır geri alındı.
+- **Hâlâ açık:** yukarıdaki TCK 159 "alternatif" kalıbı (1/12 deneme); birer denemede TCK 27 (meşru savunma) ve TCK 129 (kavga) anılmadı.
+
+**Geri alma:** `git revert -m 1 adim-4-mutalaa` veya `git checkout adim-3-kavram -- backend/prompts.py backend/penalties.py backend/pipeline.py`. Yeniden indeksleme gerekmez.
 
 ---
 

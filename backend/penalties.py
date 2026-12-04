@@ -161,6 +161,25 @@ def tablo_maddeleri(referanslar: list[str]) -> list[str]:
     return list(dict.fromkeys(maddeler))
 
 
+def sikayet_kapsami(sikayet_maddesi: str) -> str:
+    """"TCK 139" -> "TCK 132–138". Metindeki "bu bölümde yer alan suçlar" ifadesinin kapsamı."""
+    numaralar = [
+        int(suc.split(" ")[1])
+        for suc, madde in SIKAYET_MADDELERI.items()
+        if madde == sikayet_maddesi
+    ]
+    return f"TCK {min(numaralar)}–{max(numaralar)}"
+
+
+def tablo_satiri_yaz(kaynak: str, referans: str, satir: str) -> str:
+    """Ayri sikayet maddesinin satirina kapsam eklenir; model sikayet sartini baska suclara yaymasin."""
+    sikayet_maddesi_mi = referans in SIKAYET_MADDELERI.values()
+    if sikayet_maddesi_mi and SIKAYET_DESENI.search(satir) and ": " in satir:
+        etiket, cumle = satir.split(": ", 1)
+        return f"- {kaynak} {etiket} (yalnızca {sikayet_kapsami(referans)} için): {cumle}"
+    return f"- {kaynak} {satir}"
+
+
 def ceza_tablosu(referanslar: list[str], indeks: dict[str, list[str]]) -> str:
     """Bulunan maddeler icin kisa ceza tablosu; tablo bossa bos metin."""
     satirlar = []
@@ -172,7 +191,7 @@ def ceza_tablosu(referanslar: list[str], indeks: dict[str, list[str]]) -> str:
             madde_satirlari = [satir for satir in madde_satirlari if SIKAYET_DESENI.search(satir)]
 
         for satir in madde_satirlarini_sec(madde_satirlari):
-            tablo_satiri = f"- {kaynak} {satir}"
+            tablo_satiri = tablo_satiri_yaz(kaynak, referans, satir)
             if kullanilan_uzunluk + len(tablo_satiri) > MAKS_TABLO_UZUNLUGU:
                 continue
             satirlar.append(tablo_satiri)
@@ -191,48 +210,114 @@ SAYILAR = {
 }
 BIRIM_GUN = {"yıl": 360, "ay": 30, "gün": 1}
 
-SAYI = r"(?:\d+|" + "|".join(sorted(SAYILAR, key=len, reverse=True)) + r")"
+SAYI = r"(?:\d+(?:[,.]\d+)?|" + "|".join(sorted(SAYILAR, key=len, reverse=True)) + r")"
 SURE = rf"(?:{SAYI}\s+)+(?:yıl|ay|gün)(?:\s+(?:{SAYI}\s+)+(?:yıl|ay|gün))?"
 ARALIK_DESENI = re.compile(
-    rf"(?<![\wçğıöşü])({SURE})(?:dan|den|tan|ten)\s+({SURE})(?:a|e|ya|ye)\s+kadar",
+    rf"(?<![\wçğıöşü.,])({SURE})(?:dan|den|tan|ten)\s+({SURE})(?:a|e|ya|ye)\s+kadar",
     re.IGNORECASE,
 )
+# "1-3 yıl" gibi rakamla yazilan araliklar (kanun metninde yok, yanitta kontrol icin)
+RAKAMLI_ARALIK_DESENI = re.compile(r"(?<![\d.,/])(\d+)\s*[-–]\s*(\d+)\s+(yıl|ay)", re.IGNORECASE)
+
+# Yalniz ust siniri olan hapis sureleri: "üç yıla kadar". Gun dahil edilmez
+# ("beş bin güne kadar adli para cezası" sayi olarak cozulemiyor).
+HAPIS_SURESI = rf"(?:{SAYI}\s+)+(?:yıl|ay)(?:\s+(?:{SAYI}\s+)+(?:yıl|ay))?"
+TEK_SINIR_DESENI = re.compile(rf"(?<![\wçğıöşü.,])({HAPIS_SURESI})(?:a|e|ya|ye)\s+kadar", re.IGNORECASE)
+DAHA_AZ_DESENI = re.compile(rf"(?<![\wçğıöşü.,])({SURE})\s+(?:veya|ve)\s+daha\s+az", re.IGNORECASE)
+
+# "alt sınırı dört yıldan ... az olamaz" gibi kanuni alt sinirlar (158/1 son cumle, 87 vb.)
+ALT_SINIR_DESENI = re.compile(rf"(?<![\wçğıöşü.,])({SURE})(?:dan|den|tan|ten)(?![\wçğıöşü])", re.IGNORECASE)
+AZ_OLAMAZ_DESENI = re.compile(r"az\s+ol(?:amaz|mamak)", re.IGNORECASE)
+CUMLE_AYIRICI = re.compile(r"[.;\n]")
 
 
 def gune_cevir(sure: str) -> int:
-    """"bir yıl altı ay" -> 540 (yil 360, ay 30 gun sayilir)."""
+    """"bir yıl altı ay" -> 540, "1,5 yıl" -> 540 (yil 360, ay 30 gun sayilir)."""
     toplam_gun = 0
     sayi = 0
     for kelime in re.findall(rf"{SAYI}|yıl|ay|gün", sure.lower()):
         if kelime in BIRIM_GUN:
             toplam_gun += (sayi or 1) * BIRIM_GUN[kelime]
             sayi = 0
-        elif kelime.isdigit():
-            sayi += int(kelime)
+        elif kelime[0].isdigit():
+            sayi += float(kelime.replace(",", "."))
         else:
             sayi += SAYILAR[kelime]
-    return toplam_gun
+    return round(toplam_gun)
+
+
+def metni_duzelt(metin: str) -> str:
+    """Bolunmez boslugu duzeltir; cumle basindaki "İki yıl" da eslessin diye İ/I kucultulur."""
+    return metin.replace(" ", " ").replace("İ", "i").replace("I", "ı")
 
 
 def araliklari_bul(metin: str) -> list[tuple[str, tuple[int, int]]]:
-    """Metindeki ceza araliklari: [("üç aydan iki yıla kadar", (90, 720)), ...]"""
-    metin = metin.replace(" ", " ")
+    """Metindeki ceza araliklari: [("üç aydan iki yıla kadar", (90, 720)), ("1-3 yıl", (360, 1080))]"""
+    metin = metni_duzelt(metin)
 
     araliklar = []
     for eslesme in ARALIK_DESENI.finditer(metin):
         alt_sinir = gune_cevir(eslesme.group(1))
         ust_sinir = gune_cevir(eslesme.group(2))
         araliklar.append((eslesme.group(0), (alt_sinir, ust_sinir)))
+
+    for eslesme in RAKAMLI_ARALIK_DESENI.finditer(metin):
+        birim = BIRIM_GUN[eslesme.group(3).lower()]
+        alt_sinir = int(eslesme.group(1)) * birim
+        ust_sinir = int(eslesme.group(2)) * birim
+        araliklar.append((eslesme.group(0), (alt_sinir, ust_sinir)))
     return araliklar
 
 
+def tek_sinirlari_bul(metin: str) -> list[tuple[str, int]]:
+    """Yalniz ust siniri olan sureler: [("üç yıla kadar", 1080)]. Araligin ust ucu sayilmaz."""
+    metin = metni_duzelt(metin)
+    aralik_bolgeleri = [eslesme.span() for eslesme in ARALIK_DESENI.finditer(metin)]
+
+    sinirlar = []
+    for eslesme in TEK_SINIR_DESENI.finditer(metin):
+        araligin_parcasi = any(bas <= eslesme.start() < son for bas, son in aralik_bolgeleri)
+        if not araligin_parcasi:
+            sinirlar.append((eslesme.group(0), gune_cevir(eslesme.group(1))))
+    return sinirlar
+
+
+def ust_sinirlari_bul(metin: str) -> set[int]:
+    """Kaynaktaki tum ust sinirlar: araliklarin ust ucu, "üç yıla kadar", "iki yıl veya daha az"."""
+    metin = metni_duzelt(metin)
+    ust_sinirlar = {ust for _, (_, ust) in araliklari_bul(metin)}
+    ust_sinirlar |= {deger for _, deger in tek_sinirlari_bul(metin)}
+    ust_sinirlar |= {gune_cevir(eslesme.group(1)) for eslesme in DAHA_AZ_DESENI.finditer(metin)}
+    return ust_sinirlar
+
+
+def kanuni_alt_sinirlari_bul(metin: str) -> set[int]:
+    """"... az olamaz" iceren cumlelerdeki alt sinirlar: "alt sınırı dört yıldan ... az olamaz" -> {1440}"""
+    alt_sinirlar = set()
+    for cumle in CUMLE_AYIRICI.split(metni_duzelt(metin)):
+        if AZ_OLAMAZ_DESENI.search(cumle):
+            alt_sinirlar |= {gune_cevir(eslesme.group(1)) for eslesme in ALT_SINIR_DESENI.finditer(cumle)}
+    return alt_sinirlar
+
+
 def kaynaksiz_araliklar(yanit: str, kaynaklar: str) -> list[str]:
-    """Yanitta gecen ama kaynak metinlerde karsiligi olmayan araliklar."""
+    """Yanitta gecen ama kaynak metinlerde karsiligi olmayan araliklar ve ust sinirlar.
+
+    Kanuni alt sinirdan turetilen aralik ("dört yıldan az olamaz" + "on yıla kadar"
+    -> "4 yıldan 10 yıla kadar") kaynakli sayilir.
+    """
     kaynaktaki_araliklar = {deger for _, deger in araliklari_bul(kaynaklar)}
+    ust_sinirlar = ust_sinirlari_bul(kaynaklar)
+    alt_sinirlar = kanuni_alt_sinirlari_bul(kaynaklar)
 
     eksikler = []
-    for ifade, deger in araliklari_bul(yanit):
-        if deger not in kaynaktaki_araliklar and ifade not in eksikler:
+    for ifade, (alt, ust) in araliklari_bul(yanit):
+        turetilmis = alt in alt_sinirlar and ust in ust_sinirlar
+        if (alt, ust) not in kaynaktaki_araliklar and not turetilmis and ifade not in eksikler:
+            eksikler.append(ifade)
+
+    for ifade, ust in tek_sinirlari_bul(yanit):
+        if ust not in ust_sinirlar and ifade not in eksikler:
             eksikler.append(ifade)
     return eksikler
 

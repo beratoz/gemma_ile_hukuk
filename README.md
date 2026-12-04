@@ -213,6 +213,7 @@ Tarayıcıda aç: **http://localhost:5173**
 | 1 | `adim-1-hizli-duzeltmeler` | Çıktı sınırı 7000, ontoloji düzeltmeleri, ceza tablosunda şikâyet satırları, ölçüm düzeltmesi | %70 | %68 | %95 |
 | 2 | `adim-2-arama` | Kavram kotası, kanun metni önceliği (gerekçe/doktrin en fazla 3), ilişkili maddeler (25→27, 86→87, 141→142/143, CMK 231→TCK 50/51 …) | **%100** | **%98** | %95 (ek maddeler %100) |
 | 3 | `adim-3-kavram` | Kavram çıkarma: suçlar (5) ve genel hüküm/usul kurumları (3) ayrı; kamu görevlisi yoksa irtikap/rüşvet yok; ontolojide "şantaj → irtikap", "rüşvet → yolsuzluk" eşlemeleri kaldırıldı | %100 | %92 | %95 (LLM'li %100) |
+| 4 | `adim-4-mutalaa` | Mütalaa: şikâyet yalnızca tablodan/kaynaktan ve suç bazında, tabloda şikâyet maddesinin kapsamı ("139/1 yalnızca 132–138 için"); otomatik kontrol tek sınırlı/rakamlı/türetilmiş aralıkları da görüyor; kusurluluk, teşebbüs, iştirak; sıcaklık 1.0 denendi, 0.1 kaldı | %100 | %95 | %95 |
 
 Ölçümler: Gemma 4 12B, aynı 6 soru × 2 (`eval/sonuclar/ADIMLAR_KARSILASTIRMA.md`). İlişkili madde tablosu bu 6 sorudaki eksikler görülerek yazıldığı için adım 2 sonucu bu sorulara kısmen uyumlanmış olabilir; asıl ölçüm 30 soruluk yeni testte yapılacak.
 
@@ -221,6 +222,8 @@ Tarayıcıda aç: **http://localhost:5173**
 **Adım 2'de:** kaynaklar artık önce kanun metnini getiriyor; meşru savunmada kol kırığı için 87/3 ve sınırın aşılması (27), gece hırsızlığında 143, kavgada 29 ve 129, HAGB'de TCK 50/51 değerlendirildi.
 
 **Adım 3'te:** şantaj sorusunda kaynakların ilk sırasına giren yanlış TCK 250 (irtikap) ve "müstehcenlik" kavramı tamamen kalktı. Asıl neden ontolojideydi: "şantaj" kelimesi irtikap'ın halk dili listesindeydi, bu yüzden LLM doğru yazsa bile kavram irtikap'a çevriliyordu. Kavgada "haksız tahrik" artık kavram olarak çıkıyor. Yanıtta atıftaki 3 maddelik düşüş (129 ve 141'in anılmaması) mütalaa değişkenliği; kaynaklar aynı. Prompt örneklerinden bazıları test sorularına benzediği için bu sonuç da 30 soruluk testle doğrulanacak.
+
+**Adım 4'te:** şikâyet bilgisi 12 denemenin hepsinde doğru ve dayanaklı (adım 3'te bir yanıt "bu suçların tamamı şikâyete bağlı" demişti); otomatik kontrolün yanlış alarmları (158/1-f'den doğru türetilen aralık) kalktı. Google'ın Gemma 4 önerisi olan sıcaklık 1.0 / top_p 0.95 / top_k 64 denendi: atıf biraz arttı (%98) ama hukuki hata ve çelişki de arttı, süre uzadı; bu yüzden 0.1 kaldı (`.env`'den değiştirilebilir). Denenip geri alınan bir prompt satırı ve ayrıntılar `DEGISIKLIKLER.md`'de.
 
 ---
 
