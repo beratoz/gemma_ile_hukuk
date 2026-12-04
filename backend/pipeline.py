@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING
 
 from penalties import aralik_uyarisi, ceza_tablosu, kaynaksiz_araliklar
 from prompts import EKSIK_SUC_PROMPTU, MUTALAA_PROMPTU, TERCUMAN_PROMPTU
-from retrieval import acik_madde_referanslari, maddeleri_bul
+from retrieval import acik_madde_referanslari, maddeleri_bul, turkce_kucuk_harf
 
 if TYPE_CHECKING:
     from openai import AsyncOpenAI
@@ -34,9 +34,11 @@ MUTALAA_MAKS_TOKEN = 4000
 
 # Dusunme (reasoning_effort): "none" kapatir, "low"/"high" acar, bos = modelin varsayilani.
 # LM Studio'da Gemma 4 varsayilan olarak dusunur; dusunce metni ayri alanda gelir, ekrana basilmaz.
+# Dusunce token'lari maks_token'dan duser (12B mutalaada ~1300-1900 token dusunuyor),
+# bu yuzden dusunme acikken yanit sinirina ek pay verilir: mutalaa 4000 + 3000 = 7000.
 KAVRAM_DUSUNMESI = os.getenv("CONCEPT_REASONING_EFFORT", "none")
 MUTALAA_DUSUNMESI = os.getenv("ANSWER_REASONING_EFFORT", "")
-DUSUNME_EK_TOKENI = 2048
+DUSUNME_EK_TOKENI = 3000
 
 TOPLAM_MAKS_KAVRAM = 8
 LLM_MAKS_KAVRAM = 5
@@ -165,7 +167,7 @@ def halk_dili_sozlugu_olustur(ontoloji: dict) -> dict[str, str]:
 
         for ifade in kavram.get("halk_dili_karsiliklari") or []:
             if isinstance(ifade, str) and ifade.strip():
-                sozluk[ifade.strip().lower()] = resmi_terim
+                sozluk[turkce_kucuk_harf(ifade.strip())] = resmi_terim
     return sozluk
 
 
@@ -182,7 +184,7 @@ def halk_dili_kavramlari(soru: str, sozluk: dict[str, str]) -> list[str]:
 
     Ifade "*" ile bitiyorsa kok eslesmesidir: "çaldı*" -> çaldı, çaldılar.
     """
-    soru = soru.lower()
+    soru = turkce_kucuk_harf(soru)
 
     bulunanlar = []
     for ifade, resmi_terim in sozluk.items():
@@ -197,6 +199,15 @@ def halk_dili_kavramlari(soru: str, sozluk: dict[str, str]) -> list[str]:
         if re.search(desen, soru):
             bulunanlar.append(resmi_terim)
     return bulunanlar
+
+
+def resmi_terime_cevir(kavram: str, sozluk: dict[str, str]) -> str:
+    """LLM'in yazdigi kavrami sozlukteki resmi terime cevirir: "meşru müdafaa" -> "meşru savunma".
+
+    Resmi terim TCK madde basligiyla ayni oldugu icin baslik eslesmesi bulunur.
+    """
+    anahtar = turkce_kucuk_harf(kavram.strip())
+    return sozluk.get(anahtar) or sozluk.get(anahtar + "*") or kavram
 
 
 def acik_madde_sorusu_mu(soru: str) -> bool:
@@ -287,7 +298,9 @@ async def kavramlari_cikar(
         dusunme_seviyesi=KAVRAM_DUSUNMESI,
     )
     llm_kavramlari, ek_soru = kavram_yanitini_coz(ham_yanit, ek_soru_izni)
-    sozluk_kavramlari = halk_dili_kavramlari(soru, halk_dili_sozlugu or {})
+    sozluk = halk_dili_sozlugu or {}
+    llm_kavramlari = [resmi_terime_cevir(kavram, sozluk) for kavram in llm_kavramlari]
+    sozluk_kavramlari = halk_dili_kavramlari(soru, sozluk)
 
     kavramlar = tekrarlari_sil(llm_kavramlari + sozluk_kavramlari)
     return kavramlar[:TOPLAM_MAKS_KAVRAM], ek_soru
@@ -427,7 +440,7 @@ async def analiz_olaylari(istek, durum):
                     MUTALAA_PROMPTU,
                     mesaj,
                     sicaklik=MUTALAA_SICAKLIGI,
-                    maks_token=MUTALAA_MAKS_TOKEN,
+                    maks_token=MUTALAA_MAKS_TOKEN + dusunme_payi(MUTALAA_DUSUNMESI),
                     dusunme_seviyesi=MUTALAA_DUSUNMESI or None,
                 ):
                     parcalar.append(parca)

@@ -14,7 +14,24 @@ import re
 CEZA_KAYNAKLARI = ("TCK",)
 MAKS_CUMLE_UZUNLUGU = 170
 MADDE_BASINA_MAKS_SATIR = 5
-MAKS_TABLO_UZUNLUGU = 1800
+MAKS_TABLO_UZUNLUGU = 2400
+
+# Sikayet sarti suc maddesinde degil ayri bir maddede duzenlenen suclar.
+# Suc maddesi bulunursa o maddenin sikayet satirlari da tabloya eklenir.
+SIKAYET_MADDELERI = {
+    "TCK 125": "TCK 131",
+    "TCK 127": "TCK 131",
+    "TCK 129": "TCK 131",
+    "TCK 130": "TCK 131",
+    "TCK 132": "TCK 139",
+    "TCK 133": "TCK 139",
+    "TCK 134": "TCK 139",
+    "TCK 135": "TCK 139",
+    "TCK 136": "TCK 139",
+    "TCK 137": "TCK 139",
+    "TCK 138": "TCK 139",
+}
+SIKAYET_DESENI = re.compile(r"şik[âa]yet", re.IGNORECASE)
 
 CEZA_KELIMELERI = re.compile(
     r"hapis|adl[îi] para|artırılır|indirilir|şik[âa]yet|cezalandırılır|hükmolunur|ceza verilmez",
@@ -120,13 +137,41 @@ def ceza_indeksi_olustur(kayitlar: dict) -> dict[str, list[str]]:
     return indeks
 
 
+def madde_satirlarini_sec(satirlar: list[str]) -> list[str]:
+    """Madde basina en fazla MADDE_BASINA_MAKS_SATIR satir; sikayet satirlari her zaman kalir.
+
+    Ornek: TCK 142'de 142/4 ("sikayet aranmaz") 6. satirdir, eskiden kesiliyordu.
+    Fikra sirasi korunur.
+    """
+    sikayet_satirlari = [satir for satir in satirlar if SIKAYET_DESENI.search(satir)]
+    kalan_yer = max(0, MADDE_BASINA_MAKS_SATIR - len(sikayet_satirlari))
+    diger_satirlar = [satir for satir in satirlar if satir not in sikayet_satirlari][:kalan_yer]
+
+    secilenler = set(sikayet_satirlari + diger_satirlar)
+    return [satir for satir in satirlar if satir in secilenler]
+
+
+def tablo_maddeleri(referanslar: list[str]) -> list[str]:
+    """Bulunan maddeler + sikayeti ayri maddede duzenlenmis suclar icin o madde (125 -> 131)."""
+    maddeler = []
+    for referans in referanslar:
+        maddeler.append(referans)
+        if referans in SIKAYET_MADDELERI:
+            maddeler.append(SIKAYET_MADDELERI[referans])
+    return list(dict.fromkeys(maddeler))
+
+
 def ceza_tablosu(referanslar: list[str], indeks: dict[str, list[str]]) -> str:
     """Bulunan maddeler icin kisa ceza tablosu; tablo bossa bos metin."""
     satirlar = []
     kullanilan_uzunluk = 0
-    for referans in dict.fromkeys(referanslar):
+    for referans in tablo_maddeleri(referanslar):
         kaynak = referans.split(" ", 1)[0]
-        for satir in indeks.get(referans, [])[:MADDE_BASINA_MAKS_SATIR]:
+        madde_satirlari = indeks.get(referans, [])
+        if referans in SIKAYET_MADDELERI.values() and referans not in referanslar:
+            madde_satirlari = [satir for satir in madde_satirlari if SIKAYET_DESENI.search(satir)]
+
+        for satir in madde_satirlarini_sec(madde_satirlari):
             tablo_satiri = f"- {kaynak} {satir}"
             if kullanilan_uzunluk + len(tablo_satiri) > MAKS_TABLO_UZUNLUGU:
                 continue

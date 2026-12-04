@@ -11,19 +11,22 @@ Aynı sorular, aynı LLM; yalnızca embedding modeli ve koleksiyon değişiyor.
 
 | | e5-base | embeddinggemma-2 |
 |---|---|---|
-| Kapsama | 26/40 = 65% | 28/40 = 70% |
+| Kaynak kapsaması | 27/40 = 68% | 28/40 = 70% |
+| Yanıtta atıf | 26/40 = 65% | 27/40 = 68% |
 | Ortalama süre (sn) | 19.5 | 19.4 |
 | Hatalı deneme | 0 | 0 |
 | Otomatik kontrol uyarısı | 0 | 2 |
 | Ek soru (kapsamaya katılmadı) | 0 | 0 |
 
-## Soru bazında kapsama (deneme 1 / deneme 2 …)
+## Soru bazında kaynak kapsaması (deneme 1 / deneme 2 …)
+
+Kaynak kapsaması: beklenen madde aramanın getirdiği kaynaklarda var mı (gerekçe ve doktrin kaydı da o maddeye sayılır). Yanıtta atıf: mütalaada o maddeye atıf yapılmış mı.
 
 `*` = sistem netleştirme sorusu sordu, sabit ek bilgiyle yanıtlandı.
 
 | | e5-base | embeddinggemma-2 |
 |---|---|---|
-| kavga-kufur-tokat | 2/4 / 2/4 (eksik: TCK 129, TCK 29) | 3/4 / 3/4 (eksik: TCK 29) |
+| kavga-kufur-tokat | 2/4 / 3/4 (eksik: TCK 129, TCK 29) | 3/4 / 3/4 (eksik: TCK 29) |
 | gece-konut-hirsizlik | 4/5 / 4/5 (eksik: TCK 143) | 4/5 / 4/5 (eksik: TCK 143) |
 | fotograf-santaj | 3/3 / 3/3 | 3/3 / 3/3 |
 | internet-dolandiricilik | 2/2 / 2/2 | 2/2 / 2/2 |
