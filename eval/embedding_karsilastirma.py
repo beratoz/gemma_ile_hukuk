@@ -128,14 +128,19 @@ def kapsama_hesapla(beklenenler: list[str], kaynaklar: list[str], mutalaa: str =
     """Kaynak kapsamasi (gerekce/doktrin dahil) ve yanitta atif yapilan beklenen maddeler."""
     maddeler = kaynak_maddeleri(kaynaklar)
     atiflar = yanittaki_atiflar(mutalaa)
-    bulunanlar = [madde for madde in beklenenler if madde in maddeler]
-    eksikler = [madde for madde in beklenenler if madde not in maddeler]
+    bulunanlar = [madde for madde in beklenenler if beklenen_var_mi(madde, maddeler)]
+    eksikler = [madde for madde in beklenenler if not beklenen_var_mi(madde, maddeler)]
     return {
         "bulunan": bulunanlar,
         "eksik": eksikler,
         "oran": round(len(bulunanlar) / max(1, len(beklenenler)), 3),
-        "yanitta": [madde for madde in beklenenler if madde in atiflar],
+        "yanitta": [madde for madde in beklenenler if beklenen_var_mi(madde, atiflar)],
     }
+
+
+def beklenen_var_mi(beklenen: str, maddeler) -> bool:
+    """"TCK 204|TCK 207" gibi alternatiflerden biri yeterlidir."""
+    return any(secenek in maddeler for secenek in beklenen.split("|"))
 
 
 def sonuc_kapsamasi(sonuc: dict) -> dict:
@@ -143,8 +148,8 @@ def sonuc_kapsamasi(sonuc: dict) -> dict:
     return kapsama_hesapla(sonuc["beklenen"], sonuc["kaynaklar"], sonuc.get("mutalaa", ""))
 
 
-def calistir(etiket: str, api_adresi: str, tekrar_sayisi: int):
-    sorular = json.loads(SORU_DOSYASI.read_text(encoding="utf-8"))
+def calistir(etiket: str, api_adresi: str, tekrar_sayisi: int, soru_dosyasi: Path = SORU_DOSYASI):
+    sorular = json.loads(soru_dosyasi.read_text(encoding="utf-8"))
     env = env_oku()
     saglik = saglik_al(api_adresi)
     if saglik.get("status") != "ok":
@@ -409,6 +414,7 @@ def main():
     calistir_komutu.add_argument("--etiket", required=True, help="Sonuç dosyasının adı, ör. e5-base")
     calistir_komutu.add_argument("--api", default=VARSAYILAN_API)
     calistir_komutu.add_argument("--tekrar", type=int, default=VARSAYILAN_TEKRAR)
+    calistir_komutu.add_argument("--sorular", default=str(SORU_DOSYASI), help="Soru dosyası, ör. eval/danisma_sorulari.json")
 
     karsilastir_komutu = alt.add_parser("karsilastir", help="Kayıtlı sonuçlardan KARSILASTIRMA.md üretir")
     karsilastir_komutu.add_argument("etiketler", nargs="+")
@@ -418,7 +424,7 @@ def main():
 
     argumanlar = ayristirici.parse_args()
     if argumanlar.komut == "calistir":
-        calistir(argumanlar.etiket, argumanlar.api.rstrip("/"), argumanlar.tekrar)
+        calistir(argumanlar.etiket, argumanlar.api.rstrip("/"), argumanlar.tekrar, Path(argumanlar.sorular))
     else:
         karsilastir(argumanlar.etiketler, argumanlar.rapor, argumanlar.baslik, argumanlar.aciklama)
 

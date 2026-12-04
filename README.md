@@ -215,7 +215,7 @@ Tarayıcıda aç: **http://localhost:5173**
 | 3 | `adim-3-kavram` | Kavram çıkarma: suçlar (5) ve genel hüküm/usul kurumları (3) ayrı; kamu görevlisi yoksa irtikap/rüşvet yok; ontolojide "şantaj → irtikap", "rüşvet → yolsuzluk" eşlemeleri kaldırıldı | %100 | %92 | %95 (LLM'li %100) |
 | 4 | `adim-4-mutalaa` | Mütalaa: şikâyet yalnızca tablodan/kaynaktan ve suç bazında, tabloda şikâyet maddesinin kapsamı ("139/1 yalnızca 132–138 için"); otomatik kontrol tek sınırlı/rakamlı/türetilmiş aralıkları da görüyor; kusurluluk, teşebbüs, iştirak; sıcaklık 1.0 denendi, 0.1 kaldı | %100 | %95 | %95 |
 
-Ölçümler: Gemma 4 12B, aynı 6 soru × 2 (`eval/sonuclar/ADIMLAR_KARSILASTIRMA.md`). İlişkili madde tablosu bu 6 sorudaki eksikler görülerek yazıldığı için adım 2 sonucu bu sorulara kısmen uyumlanmış olabilir; asıl ölçüm 30 soruluk yeni testte yapılacak.
+Ölçümler: Gemma 4 12B, aynı 6 soru × 2 (`eval/sonuclar/ADIMLAR_KARSILASTIRMA.md`). İlişkili madde tablosu bu 6 sorudaki eksikler görülerek yazıldığı için adım 2 sonucu bu sorulara kısmen uyumlanmış olabilir; asıl ölçüm aşağıdaki 30 soruluk danışma testinde yapıldı.
 
 **Adım 1'de hukuki içerikte görülen düzelmeler:** hakaretin şikâyete bağlılığı artık TCK 131'den aktarılıyor (önceden tabloda yoktu); gece hırsızlığında 142/4 ("şikâyet aranmaz") iki denemede de doğru uygulandı; "Fotoğraflarımı yaymakla tehdit ediyor" gibi cümlelerden sözlük artık tehdit ve şantaj çıkarıyor.
 
@@ -224,6 +224,22 @@ Tarayıcıda aç: **http://localhost:5173**
 **Adım 3'te:** şantaj sorusunda kaynakların ilk sırasına giren yanlış TCK 250 (irtikap) ve "müstehcenlik" kavramı tamamen kalktı. Asıl neden ontolojideydi: "şantaj" kelimesi irtikap'ın halk dili listesindeydi, bu yüzden LLM doğru yazsa bile kavram irtikap'a çevriliyordu. Kavgada "haksız tahrik" artık kavram olarak çıkıyor. Yanıtta atıftaki 3 maddelik düşüş (129 ve 141'in anılmaması) mütalaa değişkenliği; kaynaklar aynı. Prompt örneklerinden bazıları test sorularına benzediği için bu sonuç da 30 soruluk testle doğrulanacak.
 
 **Adım 4'te:** şikâyet bilgisi 12 denemenin hepsinde doğru ve dayanaklı (adım 3'te bir yanıt "bu suçların tamamı şikâyete bağlı" demişti); otomatik kontrolün yanlış alarmları (158/1-f'den doğru türetilen aralık) kalktı. Google'ın Gemma 4 önerisi olan sıcaklık 1.0 / top_p 0.95 / top_k 64 denendi: atıf biraz arttı (%98) ama hukuki hata ve çelişki de arttı, süre uzadı; bu yüzden 0.1 kaldı (`.env`'den değiştirilebilir). Denenip geri alınan bir prompt satırı ve ayrıntılar `DEGISIKLIKLER.md`'de.
+
+### 🧪 Danışma Testi — 30 yeni soru (`danisma-testi-1`)
+
+Adım 4'ün kurulumu, bir kişinin hukuk bürosuna danışırken soracağı gibi yazılmış **30 yeni soruyla** denendi (`eval/danisma_sorulari.json`: 39 beklenen madde; her soruda beklenen fıkra, şikâyet durumu ve sık yapılan yanlış not edildi). Kod değişmedi; bu yalnızca ölçüm. Tam rapor: [`eval/sonuclar/DANISMA_TESTI.md`](eval/sonuclar/DANISMA_TESTI.md).
+
+| | 6 soru × 2 (adım 4) | 30 danışma sorusu |
+|---|---:|---:|
+| Kaynak kapsaması | %100 | **%82** |
+| Yanıtta atıf | %95 | **%77** |
+| Elle hukuki inceleme | – | **19 doğru · 7 kısmen · 4 yanlış** |
+| Ortalama süre | 66,6 sn | 58,0 sn |
+
+- 6 soruluk setteki %100 yeni sorularda %82'ye indi; önceki sonuç o sorulara kısmen uyumlanmıştı.
+- **4 yanlış yanıtın dördünde de doğru madde kaynaklara hiç gelmedi** (165 suç eşyasını satın alma, 245 kredi kartı, 170 havaya ateş, 154 sınır taşı); bu suçlar ontolojide yok. Doğru madde geldiğinde nitelendirme genelde doğru.
+- Bulunan sorunlar: ceza tablosu TCK 139'un şikâyet kapsamına 135/136/138'i de katıyor (kanun bunları hariç tutar); "HAGB / paraya çevirme ihtimali" cümlesi 30 yanıtın 24'ünde, kanunen mümkün olmayan yerlerde de var; otomatik aralık kontrolünün 4 uyarısı da yanlış alarm ("onbeş" gibi bitişik sayılar, artırım/indirimle türetilen aralıklar); gözaltında avukat görüşmesi için yanlış kaynak (CMK 154 yerine infaz kurumu kuralı).
+- İyi gidenler: "hepsi şikâyete bağlı" genellemesi hiç yok; eşe karşı yaralamada şikâyetten vazgeçme, 155/2 resen, 252/4, 191/2 erteleme doğru; karşılıksız çekte kaynakta olmayan ceza uydurulmadı.
 
 ---
 
