@@ -245,6 +245,22 @@ Adım 4'ün kurulumu, bir kişinin hukuk bürosuna danışırken soracağı gibi
 - İyi gidenler: "hepsi şikâyete bağlı" genellemesi hiç yok; eşe karşı yaralamada şikâyetten vazgeçme, 155/2 resen, 252/4, 191/2 erteleme doğru; karşılıksız çekte kaynakta olmayan ceza uydurulmadı.
 - Şikâyet kapsamı, HAGB kalıbı ve aralık kontrolü sorunları **adım 5'te düzeltildi** (yukarıdaki tablo); test aynı 30 soruyla tekrarlandı, sonuç raporun "Adım 5 sonrası" bölümünde.
 
+### 🧠 12B gerekli miydi? — aynı kodla E2B (`danisma-testi-2-e2b`)
+
+Adım 5 kodu değiştirilmeden 30 soru **Gemma 4 E2B** ile de çalıştırıldı. E2B 2 soruda gereksiz netleştirme sorusu sorup yanıt vermedi; sayılar iki modelin de yanıt verdiği 28 soru üzerinden. Soru soru inceleme: [`eval/sonuclar/DANISMA_TESTI.md`](eval/sonuclar/DANISMA_TESTI.md#gemma-4-e2b-ile-karşılaştırma-danisma-testi-2-e2b).
+
+| | Gemma 4 12B | Gemma 4 E2B |
+|---|---:|---:|
+| Kaynak kapsaması | **%86** | %64 |
+| Yanıtta atıf | **%78** | %61 |
+| Elle (30 soru): doğru / kısmen / yanlış / yanıtsız | **14 / 12 / 4 / 0** | 0 / 13 / 15 / 2 |
+| Ortalama süre | 61 sn | **18 sn** |
+
+- **12B'nin çözdüğü:** Olayı doğru adlandırmak (E2B taksiri "kasten yaralama", gaspı "hırsızlık", iftirayı "hırsızlık", kasadan para almayı "rüşvet/zimmet" saydı; arama da bu yüzden yanlış maddeleri getirdi). Prompt kurallarına uymak (E2B kamu görevlisi yokken zimmet yazdı, şikâyette çelişti). Nitelikli hal ve indirimleri görmek (252/4, 234/2, 191/2, 123/A).
+- **12B'nin çözmediği:** Ontolojide olmayan suçlar (165, 245, 154). Eşe karşı yaralamada 86/3-a; asıl nedeni ceza tablosunda kısaltılan bent listesi.
+- **Sonuç:** 12B gerekli; yanlış yanıt 15'ten 4'e iniyor. Bedeli soru başına ~43 sn.
+- Aynı incelemede adım 5'in 12B sonuçları da yeniden puanlandı: 19/7/4 yerine 14/12/4. Sorunlu sorular eski ve yeni kodla 2–3'er kez tekrarlandı: eşe karşı yaralama hatası ve dayanaksız ek suç başlıkları iki kodda da aynı sıklıkta. Fark adım 5'ten değil, modelin denemeden denemeye değişmesinden; ayrıntı raporda.
+
 ---
 
 ## 🧠 LLM Karşılaştırması — Gemma 4 E2B vs Gemma 4 12B — 4 Aralık 2026
@@ -271,6 +287,8 @@ Aynı 6 soru ve aynı embedding (E5) ile yalnızca LLM değiştirildi: **Gemma 4
 | İnternet dolandırıcılığı | "Şikâyete tabi" (yanlış) | 157/1 aralığı ve resen takip doğru |
 | Meşru savunma | Ev sahibine TCK 116 ve 29 uygulandı, aralık yok | TCK 25: orantılıysa ceza verilmez (doğru); TCK 27/2 eksik |
 | HAGB | Genel, belirsiz | CMK 231 (2 yıl sınırı, 5 yıl denetim) ve CGTİK 16/3 doğru; zararın giderilmesi şartı eksik |
+
+> **Güncelleme:** Adım 1–5'ten sonra aynı kodla 30 soruda yapılan karşılaştırmada fark çok daha büyük çıktı (kaynak %86'ya karşı %64; yanlış yanıt 4'e karşı 15). Bkz. yukarıdaki "12B gerekli miydi?" bölümü.
 
 **Sonuç:** 12B, E2B'nin her soruda yaptığı usul hatalarını (şikâyet, yanlış fıkra) büyük ölçüde gidermiş; kaynakta olmayan bilgiyi uydurmak yerine yazmamayı seçiyor. Bedeli ~3 kat süre ve ~2 kat VRAM. Zayıf nokta artık LLM değil, Aşama 1'in kavram çıkarması ve arama.
 
