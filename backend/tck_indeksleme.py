@@ -3,7 +3,8 @@
 Adimlar:
   1) .env'deki DATASETS_PATHS dosyalarini oku (TCK, gerekce, CMK, CGTIK, doktrin)
   2) Her kaydi ChromaDB belgesine cevir; uzun metinleri parcalara bol
-  3) E5 ile vektorlestir ve tek koleksiyona yaz (kaynak_kodu metadata ile ayrilir)
+  3) Embedding modeliyle vektorlestir ve tek koleksiyona yaz (kaynak_kodu metadata ile ayrilir)
+     Onekler .env'deki EMBEDDING_QUERY_PREFIX / EMBEDDING_DOCUMENT_PREFIX ile degisir (varsayilan E5)
   4) Birkac ornek soruyla kontrol aramasi yap
 """
 
@@ -20,6 +21,8 @@ VERI_DOSYALARI = [yol.strip() for yol in os.getenv("DATASETS_PATHS", "").split("
 CHROMA_YOLU = os.getenv("CHROMA_DB_PATH")
 KOLEKSIYON_ADI = os.getenv("COLLECTION_NAME")
 EMBEDDING_MODELI = os.getenv("EMBEDDING_MODEL_NAME", "intfloat/multilingual-e5-base")
+SORGU_ONEKI = os.getenv("EMBEDDING_QUERY_PREFIX", "query: ")
+BELGE_ONEKI = os.getenv("EMBEDDING_DOCUMENT_PREFIX", "passage: ")
 
 VEKTOR_GRUP_BOYUTU = 32
 YAZMA_GRUP_BOYUTU = 1000
@@ -165,7 +168,7 @@ def belgeleri_hazirla(kayitlar: list[dict]) -> dict[str, list]:
 
             belgeler["kimlikler"].append(kimlik)
             belgeler["metinler"].append(parca)
-            belgeler["vektor_metinleri"].append("passage: " + parca)
+            belgeler["vektor_metinleri"].append(BELGE_ONEKI + parca)
             belgeler["metadatalar"].append({**metadata, "chunk_no": sira, "chunk_toplam": len(parcalar)})
 
     print(f"Boş atlanan kayıt: {bos_kayit}")
@@ -208,7 +211,7 @@ def kontrol_aramasi_yap(model, koleksiyon):
     print("=" * 70)
 
     for soru, beklenen_kaynak, beklenen_no in KONTROL_SORULARI:
-        vektor = model.encode("query: " + soru, normalize_embeddings=True).tolist()
+        vektor = model.encode(SORGU_ONEKI + soru, normalize_embeddings=True).tolist()
         sonuc = koleksiyon.query(query_embeddings=[vektor], n_results=5, where={"mulga": False})
 
         bulunanlar = []

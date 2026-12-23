@@ -636,16 +636,17 @@
     "resmi_terim": "hakaret",
     "ingilizce_karsilik": "defamation",
     "halk_dili_karsiliklari": [
-      "küfür",
+      "küfür*",
       "sövme",
       "aşağılama",
       "ağır laf etme",
       "şerefine laf etme",
-      "iftira",
       "küfret*",
+      "küfür et*",
       "küfürler*",
-      "hakaret et*",
-      "sövdü*"
+      "sövdü*",
+      "sövüyor*",
+      "hakaret et*"
     ],
     "iliskili_1216_kavramlari": [
       "suç",
@@ -993,11 +994,7 @@
     "resmi_terim": "irtikap",
     "ingilizce_karsilik": "extortion",
     "halk_dili_karsiliklari": [
-      "zorla para alma",
-      "haraç kesme",
-      "zorla alma",
-      "baskıyla para isteme",
-      "şantaj"
+      "baskıyla para isteme"
     ],
     "iliskili_1216_kavramlari": [
       "rüşvet",
@@ -1147,12 +1144,12 @@
     ]
   },
   "mesru_mudafaa": {
-    "resmi_terim": "meşru müdafaa",
+    "resmi_terim": "meşru savunma",
     "ingilizce_karsilik": "self-defence",
     "halk_dili_karsiliklari": [
       "kendini savunma",
       "nefsi müdafaa",
-      "meşru savunma",
+      "meşru müdafaa",
       "kendini koruma",
       "savunma hakkı"
     ],
@@ -1756,8 +1753,6 @@
     "resmi_terim": "yolsuzluk",
     "ingilizce_karsilik": "corruption",
     "halk_dili_karsiliklari": [
-      "rüşvet",
-      "irtikap",
       "devletten çalma",
       "usulsüzlük",
       "yolsuzluk yapma",
@@ -1852,6 +1847,7 @@
       "canını yakarım",
       "canını yakacağım",
       "gebertirim",
+      "tehdit*",
       "yaşatmam",
       "sağ bırakmam"
     ],
@@ -1915,7 +1911,10 @@
       "ifşa edeceğ*",
       "rezil ederim",
       "para vermezsem*",
-      "para vermezsen*"
+      "para vermezsen*",
+      "yaymakla*",
+      "ifşa etmekle*",
+      "yayacağım*"
     ],
     "iliskili_1216_kavramlari": []
   },
@@ -1964,5 +1963,38 @@
       "nefsi müdafaa"
     ],
     "iliskili_1216_kavramlari": []
+  },
+  "iftira": {
+    "resmi_terim": "iftira",
+    "ingilizce_karsilik": "false accusation",
+    "halk_dili_karsiliklari": [
+      "iftira at*",
+      "iftira et*",
+      "suçsuz yere suçla*",
+      "yalan yere şikayet*",
+      "işlemediğim bir suçla*"
+    ],
+    "iliskili_1216_kavramlari": [
+      "ihbar",
+      "şikayet",
+      "suç isnadı"
+    ]
+  },
+  "haksiz_tahrik": {
+    "resmi_terim": "haksız tahrik",
+    "ingilizce_karsilik": "unjust provocation",
+    "halk_dili_karsiliklari": [
+      "haksız tahrik",
+      "tahrik et*",
+      "kışkırt*",
+      "sinirlendirdi*",
+      "çileden çıkar*"
+    ],
+    "iliskili_1216_kavramlari": [
+      "haksız fiil",
+      "hiddet",
+      "şiddetli elem",
+      "ceza indirimi"
+    ]
   }
 }

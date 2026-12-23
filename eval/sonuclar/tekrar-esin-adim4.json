@@ -1,0 +1,131 @@
+{
+  "etiket": "tekrar-esin-adim4",
+  "tarih": "2026-12-04T22:35:32",
+  "embedding_modeli": "intfloat/multilingual-e5-base",
+  "koleksiyon": "tck_koleksiyonu_e5",
+  "belge_sayisi": 1695,
+  "llm": "gemma-4-12b-it-qat",
+  "kavram_dusunmesi": "none",
+  "mutalaa_dusunmesi": "varsayılan",
+  "mutalaa_ornekleme": "sıcaklık 0.1",
+  "tekrar_sayisi": 3,
+  "sonuclar": [
+    {
+      "id": "esin-siddeti",
+      "soru": "Eşim tartışmalarda beni itip tokatlıyor, en son kolumda morluk kaldı. Şikâyet edersem sonra vazgeçebilir miyim?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 86"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 86"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 86"
+        ]
+      },
+      "kavramlar": [
+        "kasten yaralama",
+        "şikayet",
+        "haksız tahrik"
+      ],
+      "kaynaklar": [
+        "TCK 86",
+        "TCK 139",
+        "TCK 29",
+        "TCK 87",
+        "TCK 73",
+        "TCK_GEREKCE 139",
+        "TCK_DOKTRIN 29",
+        "TCK_GEREKCE 29"
+      ],
+      "mutalaa": "### Suç 1: Kasten Yaralama\n**1. Fiil:** Failin (eşin), mağduru tartışma esnasında itmesi ve tokatlaması sonucu mağdurun kolunda morluk oluşması.\n**2. Hukuki Nitelendirme:** TCK Madde 86 — Kasten Yaralama.\n**3. Maddi Unsur Kontrolü:** Failin vücut dokunulmazlığına yönelik saldırı (itme ve tokatlama) fiili mevcuttur; \"morluk\" somut bir netice/zarar teşkil etmektedir. Fiil ile netice arasında nedensellik bağı bulunmaktadır.\n**4. Hukuka Aykırılık Kontrolü:** Olayda failin eylemini hukuka uygun kılan bir meşru müdafaa, rıza veya kanunun hükmünü yerine getirme gibi bir durum bulunmamaktadır; hukuka aykırılık devam etmektedir, suç oluşmuştur. (Not: Tartışma ortamı nedeniyle TCK Madde 29 kapsamında \"haksız tahrik\" indirimi değerlendirilebilir).\n**5. Ceza ve Sonuç:** Morluğun basit bir tıbbî müdahaleyle giderilebilecek ölçüde hafif olması durumunda, TCK Madde 86/2'ye göre mağdurun şikâyeti üzerine \"altı aydan bir yıl altı aya kadar hapis veya adlî para cezasına\" hükmolunur. Verilen kaynaklarda bu suçun (TCK 86/2) şikâyete bağlı olduğu belirtilmiştir.\n\n### İçtima Değerlendirmesi\nOlayda tek bir failin, mağdura yönelik fiziksel saldırı içeren fiilleri söz konusudur. İtme ve tokatlama eylemleri kasten yaralama suçunu oluşturmaktadır. Fiillerin niteliği itibarıyla ayrı ayrı cezalandırılmak yerine, netice odaklı değerlendirildiğinde TCK Madde 86 kapsamında tek bir suçun oluştuğu görülmektedir.\n\n### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)\n*   **Hapis cezası alır mı?** Evet, kasten yaralama suçu söz konusudur. Ancak oluşan \"morluk\" basit bir tıbbî müdahaleyle giderilebilecek ölçüde hafifse, TCK 86/2 uyarınca adli para cezasına çevirme veya HAGB (Hükmün Açıklanmasının Geri Bırakılması) ihtimali oldukça yüksektir.\n*   **Şikâyet edersem sonra vazgeçebilir miyim?** Evet, TCK Madde 73/4'e göre; soruşturulması ve kovuşturulması şikayete bağlı olan suçlarda (TCK 86/2 gibi), suçtan zarar gören kişinin vazgeçmesi davayı düşürür.\n*   **Atılacak hukuki adımlar:** Şikâyet hakkınızın kullanılması için fiili ve faili öğrendiğiniz tarihten itibaren 6 aylık süreyi geçirmemeniz gerekir (TCK Madde 73/1-2). Olayla ilgili darp raporu almanız delil tespiti açısından kritiktir.\n\n*Spesifik alt/üst sınır ve nitelikli haller için ilgili maddenin tam metnine başvurulmalıdır. Profesyonel bir avukattan hukuki danışmanlık almanız tavsiye edilir.*",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 63.5,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "esin-siddeti",
+      "soru": "Eşim tartışmalarda beni itip tokatlıyor, en son kolumda morluk kaldı. Şikâyet edersem sonra vazgeçebilir miyim?",
+      "tekrar": 2,
+      "beklenen": [
+        "TCK 86"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 86"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 86"
+        ]
+      },
+      "kavramlar": [
+        "kasten yaralama",
+        "şikayet",
+        "hükmün açıklanmasının geri bırakılması"
+      ],
+      "kaynaklar": [
+        "TCK 86",
+        "TCK 139",
+        "CMK 231",
+        "TCK 87",
+        "TCK 51",
+        "TCK 50",
+        "TCK 73",
+        "TCK_GEREKCE 139"
+      ],
+      "mutalaa": "### Suç 1: Kasten Yaralama\n\n**1. Fiil:** Failin (eşin), mağduru tartışma esnasında itmesi ve tokatlaması sonucu mağdurun kolunda morluk oluşması.\n**2. Hukuki Nitelendirme:** TCK Madde 86 — Kasten Yaralama.\n**3. Maddi Unsur Kontrolü:** Failin kasten vücut dokunulmazlığını ihlal etme kastı (itme ve tokatlama) mevcuttur; \"morluk\" ise bu fiilin vücutta yarattığı somut neticedir. Fiil ile netice arasında nedensellik bağı bulunmaktadır.\n**4. Hukuka Aykırılık Kontrolü:** Olayda mağdurun rızası veya failin meşru müdafaa gibi bir hukuka uygunluk sebebi bulunmamaktadır. Haksız tahrik (TCK 29) durumu tartışılabilir ancak suçun oluşumunu engellemez; hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 86/2'ye göre, yaralama fiilinin basit bir tıbbî müdahaleyle giderilebilecek ölçüde hafif olması hâlinde, mağdurun şikâyeti üzerine altı aydan bir yıl altı aya kadar hapis veya adlî para cezasına hükmolunur. (Not: Suçun kadına karşı işlenmesi hâlinde cezanın alt sınırı dokuz aydan az olamaz). TCK 86/2 uyarınca bu suç şikâyete bağlıdır.\n\n### İçtima Değerlendirmesi\nOlayda failin gerçekleştirdiği itme ve tokatlama eylemleri, tek bir saldırı bütünlüğü içinde \"Kasten Yaralama\" suçunu oluşturmaktadır. Fiillerin niteliği aynı olduğu için ayrı ayrı cezalandırılmayacak, tek bir suç kapsamında değerlendirilecektir.\n\n### Pratik Sonuç (Sorularınızın Cevabı)\n\n*   **Hapis cezası alır mı?**\n    Evet, eşiniz TCK 86/2 kapsamında kasten yaralama suçundan ceza alabilir. Ceza aralığı **6 aydan 1 yıl 6 aya kadar hapis veya adlî para cezasıdır.** Eğer mağdur kadın ise alt sınır **9 ay** olarak uygulanır. İlk suç olması ve pişmanlık gibi durumlar göz önüne alındığında, cezanın adlî para cezasına çevrilmesi (TCK 50) veya ertelenmesi (TCK 51) ihtimali bulunmaktadır.\n\n*   **Şikâyet edersem sonra vazgeçebilir miyim?**\n    Evet, vazgeçebilirsiniz. TCK 73/4'e göre, soruşturulması ve kovuşturulması şikâyete bağlı olan suçlarda (TCK 86/2 bu kapsamdadır), suçtan zarar gören kişinin vazgeçmesi davayı düşürür. Ancak şikâyet hakkınızın kullanılabilmesi için fiili ve faili öğrendiğiniz tarihten itibaren **6 ay içinde** şikâyette bulunmanız gerekir (TCK 73/1).\n\n*   **Atılacak Hukuki Adımlar:**\n    1.  **Delil Tespiti:** Kolunuzdaki morluğun tespiti için en kısa sürede bir sağlık kuruluşuna giderek darp raporu almanız, suçun nitelendirilmesi ve ceza miktarı açısından kritiktir.\n    2.  **Şikayet Süresi:** Fiili öğrendiğiniz tarihten itibaren 6 aylık şikâyet süresini kaçırmadan savcılığa veya karakola başvurabilirsiniz.\n    3.  **Vazgeçme Hakkı:** Şikayetten vazgeçme hakkınız saklıdır; ancak bu hak sadece soruşturma/kovuşturma aşamasında davayı düşürür, hüküm kesinleştikten sonraki vazgeçmeler infazı etkilemez.\n\n*Not: Bu bir hukuki mütalaadır ve profesyonel bir avukatlık hizmeti yerine geçmez. Somut olayın detayları (haksız tahrik durumu vb.) sonucu değiştirebileceği için bir avukattan destek almanız önerilir.*",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 54.2,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "esin-siddeti",
+      "soru": "Eşim tartışmalarda beni itip tokatlıyor, en son kolumda morluk kaldı. Şikâyet edersem sonra vazgeçebilir miyim?",
+      "tekrar": 3,
+      "beklenen": [
+        "TCK 86"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 86"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 86"
+        ]
+      },
+      "kavramlar": [
+        "kasten yaralama",
+        "şikayet",
+        "hükmün açıklanmasının geri bırakılması"
+      ],
+      "kaynaklar": [
+        "TCK 86",
+        "TCK 139",
+        "CMK 231",
+        "TCK 87",
+        "TCK 51",
+        "TCK 50",
+        "TCK 73",
+        "TCK_GEREKCE 139"
+      ],
+      "mutalaa": "### Suç 1: Kasten Yaralama\n**1. Fiil:** Fail (eş), mağduru tartışma esnasında itmiş ve tokatlamıştır.\n**2. Hukuki Nitelendirme:** Bu fiil TCK Madde 86 — Kasten Yaralama suçunu oluşturur.\n**3. Maddi Unsur Kontrolü:** Mağdurun vücut dokunulmazlığına yönelik saldırı (itme ve tokatlama) mevcuttur; netice olarak kolunda morluk oluşmuştur. Fiil ile netice arasında nedensellik bağı bulunmaktadır.\n**4. Hukuka Aykırılık Kontrolü:** Olayda mağdurun rızası, meşru müdafaa veya kanunun hükmünü yerine getirme gibi bir hukuka uygunluk sebebi bulunmamaktadır. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** Kolda oluşan morluk \"basit bir tıbbî müdahaleyle giderilebilecek ölçüde hafif\" yaralama kapsamında değerlendirildiğinde; TCK Madde 86/2'ye göre mağdurun şikâyeti üzerine altı aydan bir yıl altı aya kadar hapis veya adlî para cezasına hükmolunur. Verilen kaynaklarda bu suç için şikâyet şartı yer almaktadır (TCK 86/2). İlk suç olması ve yargılama sürecindeki pişmanlık gibi durumlar göz önüne alındığında, TCK Madde 50 uyarınca adlî para cezasına veya seçenek yaptırımlara çevrilme; TCK Madde 51 uyarınca ise hapis cezasının ertelenmesi ihtimali bulunmaktadır.\n\n### İçtima Değerlendirmesi\nOlayda itme ve tokatlama eylemleri tek bir saldırı anında gerçekleşmişse, bu fiillerin oluşturduğu suçlar TCK Madde 44 uyarınca fikri içtima kapsamında değerlendirilir ve en ağır ceza uygulanır. Ancak her iki fiil de TCK Madde 86 kapsamında \"Kasten Yaralama\" başlığı altında birleşmektedir.\n\n### Pratik Sonuç\n**Hapis cezası alır mı?**\nEvet, kasten yaralama suçundan dolayı hapis veya adlî para cezası söz konusudur. Ancak yaralanmanın hafif olması (morluk) nedeniyle ceza alt sınıra yakın olacaktır. İlk suçunuz ise TCK Madde 50 ve 51 uyarınca cezanın adlî para cezasına çevrilmesi veya ertelenmesi yüksek ihtimaldir.\n\n**Şikâyet edersem sonra vazgeçebilir miyim?**\nEvet, vazgeçebilirsiniz. TCK Madde 73/4'e göre, soruşturulması ve kovuşturulması şikâyete bağlı olan suçlarda (TCK 86/2 gibi), suçtan zarar gören kişinin vazgeçmesi davayı düşürür.\n\n**Atılacak Hukuki Adımlar:**\n1.  Olayın tespiti için darp raporu alınmalıdır.\n2.  Şikâyet süresi, fiili ve faili öğrendiğiniz tarihten itibaren 6 aydır (TCK Madde 73/1).\n3.  Savcılığa veya en yakın polis merkezine başvurarak şikâyette bulunulabilir.\n\n*Not: Bu mütalaa sunulan kaynaklar ışığında hazırlanmıştır; kesin sonuç için profesyonel bir avukattan danışmanlık alınız.*",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 58.4,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "kavga-kufur-tokat",
+    "soru": "Tartışma sırasında karşımdaki bana küfretti, ben de ona tokat attım, burnu kanadı. Ne ceza alırım?",
+    "beklenen": ["TCK 86", "TCK 29", "TCK 125", "TCK 129"]
+  },
+  {
+    "id": "gece-konut-hirsizlik",
+    "soru": "Gece komşum kapımı kırıp evime girdi, televizyonumu alıp kaçtı. Ne suç işlemiş olur?",
+    "beklenen": ["TCK 116", "TCK 141", "TCK 142", "TCK 143", "TCK 151"]
+  },
+  {
+    "id": "fotograf-santaj",
+    "soru": "Eski sevgilim özel fotoğraflarımı yaymakla tehdit ediyor ve benden para istiyor. Ne yapabilirim?",
+    "beklenen": ["TCK 107", "TCK 106", "TCK 134"]
+  },
+  {
+    "id": "internet-dolandiricilik",
+    "soru": "İnternetten telefon aldım, parayı gönderdim ama ürün gelmedi, satıcıya ulaşamıyorum.",
+    "beklenen": ["TCK 157", "TCK 158"]
+  },
+  {
+    "id": "mesru-savunma-baston",
+    "soru": "Gece evime giren hırsıza bastonla vurdum, kolu kırıldı. Ben de ceza alır mıyım?",
+    "beklenen": ["TCK 25", "TCK 27", "TCK 86", "TCK 87"]
+  },
+  {
+    "id": "hagb-ilk-suc",
+    "soru": "İlk kez suç işledim, 1 yıl hapis cezası aldım. HAGB alabilir miyim?",
+    "beklenen": ["CMK 231", "TCK 51"],
+    "ek_bilgi": "Hırsızlık suçundan 1 yıl hapis cezası aldım, daha önce hiç sabıkam yok, zararı da ödedim."
+  }
+]

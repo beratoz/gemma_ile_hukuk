@@ -12,7 +12,7 @@ Halk ağzıyla yazılmış olayları analiz eder, **5 farklı hukuki kaynaktan**
 |---|---|
 | 🔒 **%100 Yerel** | Hiçbir veri internete çıkmaz |
 | 📚 **Multi-Corpus** | 5 farklı kaynak, 1695+ doküman |
-| 🧠 **Halk Dili Anlama** | 118 hukuki kavram, 585 halk dili eşlemesi (kök eşleşmesiyle: "çaldı*" → çaldılar) |
+| 🧠 **Halk Dili Anlama** | 120 hukuki kavram, 594 halk dili eşlemesi (kök eşleşmesiyle: "çaldı*" → çaldılar) |
 | ⚖️ **Ceza Tablosu ve Kontrol** | Fıkra bazında ceza/şikâyet tablosu; yanıttaki kaynaksız ceza aralıkları otomatik işaretlenir |
 | 🔍 **4 Aşamalı Pipeline** | Tercüman → Multi-Query Retrieval → Eksik Suç Kontrolü → Mütalaa |
 | 📐 **Hukuk Metodolojisi** | 5-adımlı per-suç analiz şablonu |
@@ -229,7 +229,7 @@ npm --prefix frontend test
 
 ## 🖥️ Hukukçu Paneli — 23 Aralık 2026
 
-Sohbet ekranı, hukukçunun çalışma biçimine göre bir panele dönüştü. Gerekçesi ve kaynakları: [docs/gereksinim-analizi.md](docs/gereksinim-analizi.md). Promptlar, model ayarları ve arama yöntemi değişmedi.
+Sohbet ekranı, hukukçunun çalışma biçimine göre bir panele dönüştü. Gerekçesi ve kaynakları: [docs/gereksinim-analizi.md](docs/gereksinim-analizi.md). Panel çalışması promptları, model ayarlarını ve arama yöntemini değiştirmedi.
 
 ### ➕ Neler eklendi
 
@@ -261,10 +261,10 @@ Sohbet ekranı, hukukçunun çalışma biçimine göre bir panele dönüştü. G
 
 ### ✅ Doğrulama
 
-- 62 Python testi (23 mevcut, 39 yeni) ve 8 JS testi geçti; lint ve üretim derlemesi hatasız.
-- Arama ölçümü: LLM'siz 20/21 (%95), `--llm` 21/21 (%100, `google/gemma-3-1b` ile).
-- Panel gerçek ChromaDB ve LM Studio ile tarayıcıda denendi: analiz, ek soru, durdurma, Word çıktısı, dosya, süre, madde arama, mobil görünüm.
-- Denemeler bu bilgisayarda yüklü olan **`google/gemma-3-1b`** ile yapıldı; bu model 86/2'yi "Hakaret", 125/1'i "Şantaj" diye yazdı, atıf denetimi ikisini de işaretledi. **Gemma 4 E2B yüklü olmadığı için panel onunla denenmedi.**
+- 4 Aralık iyileştirmeleriyle birleştirilmiş kodda 77 Python testi (39'u yeni) ve 8 JS testi geçti; lint ve üretim derlemesi hatasız.
+- Arama ölçümü (birleştirilmiş kod, LLM'siz): zorunlu 20/21 (%95), ek 5/5 (%100).
+- Panel, 4 Aralık iyileştirmeleriyle birleştirilmeden önce gerçek ChromaDB ve LM Studio ile tarayıcıda denendi: analiz, ek soru, durdurma, Word çıktısı, dosya, süre, madde arama, mobil görünüm.
+- Denemeler bu bilgisayarda yüklü olan **`google/gemma-3-1b`** ile yapıldı; bu model 86/2'yi "Hakaret", 125/1'i "Şantaj" diye yazdı, atıf denetimi ikisini de işaretledi. **Gemma 4 E2B ve 12B yüklü olmadığı için panel onlarla denenmedi.**
 - Docker dosyaları güncellendi ve `docker compose config` ile denetlendi; imajlar yeniden derlenmedi.
 
 ### ⚠️ Bilinen sınırlar
@@ -272,6 +272,146 @@ Sohbet ekranı, hukukçunun çalışma biçimine göre bir panele dönüştü. G
 - Mevzuat metinleri 7571 sayılı Kanun'a (24/12/2025) kadar günceldir. Panel sonradan değişen maddeleri işaretler, yeni metni göstermez.
 - İnfaz kaynağı yürürlükten kalkmış 2006 Tüzüğü'dür.
 - TCK 61 ve 328'in metni veri setinde yoktur.
+
+---
+
+## 🛠️ İyileştirme Adımları — 4 Aralık 2026
+
+12B karşılaştırmasından sonra kod, arama ve ayarlar ölçerek incelendi; bulunan sorunlar adım adım düzeltiliyor. **Her adım GitHub'da ayrı bir etiket (tag)**; ayrıntılar, değişen dosyalar ve geri alma komutları [`DEGISIKLIKLER.md`](DEGISIKLIKLER.md) dosyasında.
+
+| Adım | Etiket | Ne değişti | Kaynak kapsaması | Yanıtta atıf | Arama (LLM'siz, 18 vaka) |
+|---|---|---|---|---|---|
+| 0 | `adim-0-baslangic` | Başlangıç (12B, E5) | %65 | %70 | %90 |
+| 1 | `adim-1-hizli-duzeltmeler` | Çıktı sınırı 7000, ontoloji düzeltmeleri, ceza tablosunda şikâyet satırları, ölçüm düzeltmesi | %70 | %68 | %95 |
+| 2 | `adim-2-arama` | Kavram kotası, kanun metni önceliği (gerekçe/doktrin en fazla 3), ilişkili maddeler (25→27, 86→87, 141→142/143, CMK 231→TCK 50/51 …) | **%100** | **%98** | %95 (ek maddeler %100) |
+| 3 | `adim-3-kavram` | Kavram çıkarma: suçlar (5) ve genel hüküm/usul kurumları (3) ayrı; kamu görevlisi yoksa irtikap/rüşvet yok; ontolojide "şantaj → irtikap", "rüşvet → yolsuzluk" eşlemeleri kaldırıldı | %100 | %92 | %95 (LLM'li %100) |
+| 4 | `adim-4-mutalaa` | Mütalaa: şikâyet yalnızca tablodan/kaynaktan ve suç bazında, tabloda şikâyet maddesinin kapsamı ("139/1 yalnızca 132–138 için"); otomatik kontrol tek sınırlı/rakamlı/türetilmiş aralıkları da görüyor; kusurluluk, teşebbüs, iştirak; sıcaklık 1.0 denendi, 0.1 kaldı | %100 | %95 | %95 |
+| 5 | `adim-5-danisma-duzeltmeleri` | Danışma testinin bulduğu 3 hata: TCK 139'un şikâyet kapsamından 135/136/138 çıkarıldı (liste: "yalnızca 132, 133, 134"); HAGB/paraya çevirme yalnızca kanuni eşik uygunsa ve koşullu; aralık kontrolü bitişik sayıları ("onbeş") ve oranla hesaplanan aralıkları (yarı oranında artırım, ½ indirim) tanıyor | %100 | %92 | %95 |
+
+Ölçümler: Gemma 4 12B, aynı 6 soru × 2 (`eval/sonuclar/ADIMLAR_KARSILASTIRMA.md`). İlişkili madde tablosu bu 6 sorudaki eksikler görülerek yazıldığı için adım 2 sonucu bu sorulara kısmen uyumlanmış olabilir; asıl ölçüm aşağıdaki 30 soruluk danışma testinde yapıldı.
+
+**Adım 1'de hukuki içerikte görülen düzelmeler:** hakaretin şikâyete bağlılığı artık TCK 131'den aktarılıyor (önceden tabloda yoktu); gece hırsızlığında 142/4 ("şikâyet aranmaz") iki denemede de doğru uygulandı; "Fotoğraflarımı yaymakla tehdit ediyor" gibi cümlelerden sözlük artık tehdit ve şantaj çıkarıyor.
+
+**Adım 2'de:** kaynaklar artık önce kanun metnini getiriyor; meşru savunmada kol kırığı için 87/3 ve sınırın aşılması (27), gece hırsızlığında 143, kavgada 29 ve 129, HAGB'de TCK 50/51 değerlendirildi.
+
+**Adım 3'te:** şantaj sorusunda kaynakların ilk sırasına giren yanlış TCK 250 (irtikap) ve "müstehcenlik" kavramı tamamen kalktı. Asıl neden ontolojideydi: "şantaj" kelimesi irtikap'ın halk dili listesindeydi, bu yüzden LLM doğru yazsa bile kavram irtikap'a çevriliyordu. Kavgada "haksız tahrik" artık kavram olarak çıkıyor. Yanıtta atıftaki 3 maddelik düşüş (129 ve 141'in anılmaması) mütalaa değişkenliği; kaynaklar aynı. Prompt örneklerinden bazıları test sorularına benzediği için bu sonuç da 30 soruluk testle doğrulanacak.
+
+**Adım 4'te:** şikâyet bilgisi 12 denemenin hepsinde doğru ve dayanaklı (adım 3'te bir yanıt "bu suçların tamamı şikâyete bağlı" demişti); otomatik kontrolün yanlış alarmları (158/1-f'den doğru türetilen aralık) kalktı. Google'ın Gemma 4 önerisi olan sıcaklık 1.0 / top_p 0.95 / top_k 64 denendi: atıf biraz arttı (%98) ama hukuki hata ve çelişki de arttı, süre uzadı; bu yüzden 0.1 kaldı (`.env`'den değiştirilebilir). Denenip geri alınan bir prompt satırı ve ayrıntılar `DEGISIKLIKLER.md`'de.
+
+**Adım 5'te:** 30 danışma sorusunda kanunen mümkün olmayan HAGB/paraya çevirme iddiası **5'ten 0'a** indi (önceden 10–15 yıllık yağmada bile HAGB yazılıyordu); 136 (verileri ele geçirme) artık resen; otomatik kontrolün 4 yanlış alarmı kalktı ve gerçek bir hatayı yakaladı (86/1 "altı aydan üç yıla" — kanunda "bir yıl altı aydan"). 30 soruda kaynak %85, yanıtta atıf %77. Ontoloji eksikleri (165, 245, 154 …) bilerek eklenmedi; yeni bir soru setiyle ölçülecek. Ayrıntı ve kalan sorunlar (CMK 231 verisinin 7589 sayılı Kanundan önceki hali gibi) `DEGISIKLIKLER.md`'de.
+
+### 🧪 Danışma Testi — 30 yeni soru (`danisma-testi-1`)
+
+Adım 4'ün kurulumu, bir kişinin hukuk bürosuna danışırken soracağı gibi yazılmış **30 yeni soruyla** denendi (`eval/danisma_sorulari.json`: 39 beklenen madde; her soruda beklenen fıkra, şikâyet durumu ve sık yapılan yanlış not edildi). Kod değişmedi; bu yalnızca ölçüm. Tam rapor: [`eval/sonuclar/DANISMA_TESTI.md`](eval/sonuclar/DANISMA_TESTI.md).
+
+| | 6 soru × 2 (adım 4) | 30 danışma sorusu |
+|---|---:|---:|
+| Kaynak kapsaması | %100 | **%82** |
+| Yanıtta atıf | %95 | **%77** |
+| Elle hukuki inceleme | – | **19 doğru · 7 kısmen · 4 yanlış** |
+| Ortalama süre | 66,6 sn | 58,0 sn |
+
+- 6 soruluk setteki %100 yeni sorularda %82'ye indi; önceki sonuç o sorulara kısmen uyumlanmıştı.
+- **4 yanlış yanıtın dördünde de doğru madde kaynaklara hiç gelmedi** (165 suç eşyasını satın alma, 245 kredi kartı, 170 havaya ateş, 154 sınır taşı); bu suçlar ontolojide yok. Doğru madde geldiğinde nitelendirme genelde doğru.
+- Bulunan sorunlar: ceza tablosu TCK 139'un şikâyet kapsamına 135/136/138'i de katıyor (kanun bunları hariç tutar); "HAGB / paraya çevirme ihtimali" cümlesi 30 yanıtın 24'ünde, kanunen mümkün olmayan yerlerde de var; otomatik aralık kontrolünün 4 uyarısı da yanlış alarm ("onbeş" gibi bitişik sayılar, artırım/indirimle türetilen aralıklar); gözaltında avukat görüşmesi için yanlış kaynak (CMK 154 yerine infaz kurumu kuralı).
+- İyi gidenler: "hepsi şikâyete bağlı" genellemesi hiç yok; eşe karşı yaralamada şikâyetten vazgeçme, 155/2 resen, 252/4, 191/2 erteleme doğru; karşılıksız çekte kaynakta olmayan ceza uydurulmadı.
+- Şikâyet kapsamı, HAGB kalıbı ve aralık kontrolü sorunları **adım 5'te düzeltildi** (yukarıdaki tablo); test aynı 30 soruyla tekrarlandı, sonuç raporun "Adım 5 sonrası" bölümünde.
+
+### 🧠 12B gerekli miydi? — aynı kodla E2B (`danisma-testi-2-e2b`)
+
+Adım 5 kodu değiştirilmeden 30 soru **Gemma 4 E2B** ile de çalıştırıldı. E2B 2 soruda gereksiz netleştirme sorusu sorup yanıt vermedi; sayılar iki modelin de yanıt verdiği 28 soru üzerinden. Soru soru inceleme: [`eval/sonuclar/DANISMA_TESTI.md`](eval/sonuclar/DANISMA_TESTI.md#gemma-4-e2b-ile-karşılaştırma-danisma-testi-2-e2b).
+
+| | Gemma 4 12B | Gemma 4 E2B |
+|---|---:|---:|
+| Kaynak kapsaması | **%86** | %64 |
+| Yanıtta atıf | **%78** | %61 |
+| Elle (30 soru): doğru / kısmen / yanlış / yanıtsız | **14 / 12 / 4 / 0** | 0 / 13 / 15 / 2 |
+| Ortalama süre | 61 sn | **18 sn** |
+
+- **12B'nin çözdüğü:** Olayı doğru adlandırmak (E2B taksiri "kasten yaralama", gaspı "hırsızlık", iftirayı "hırsızlık", kasadan para almayı "rüşvet/zimmet" saydı; arama da bu yüzden yanlış maddeleri getirdi). Prompt kurallarına uymak (E2B kamu görevlisi yokken zimmet yazdı, şikâyette çelişti). Nitelikli hal ve indirimleri görmek (252/4, 234/2, 191/2, 123/A).
+- **12B'nin çözmediği:** Ontolojide olmayan suçlar (165, 245, 154). Eşe karşı yaralamada 86/3-a; asıl nedeni ceza tablosunda kısaltılan bent listesi.
+- **Sonuç:** 12B gerekli; yanlış yanıt 15'ten 4'e iniyor. Bedeli soru başına ~43 sn.
+- Aynı incelemede adım 5'in 12B sonuçları da yeniden puanlandı: 19/7/4 yerine 14/12/4. Sorunlu sorular eski ve yeni kodla 2–3'er kez tekrarlandı: eşe karşı yaralama hatası ve dayanaksız ek suç başlıkları iki kodda da aynı sıklıkta. Fark adım 5'ten değil, modelin denemeden denemeye değişmesinden; ayrıntı raporda.
+
+---
+
+## 🧠 LLM Karşılaştırması — Gemma 4 E2B vs Gemma 4 12B — 4 Aralık 2026
+
+Aynı 6 soru ve aynı embedding (E5) ile yalnızca LLM değiştirildi: **Gemma 4 E2B** (mevcut) ve **Gemma 4 12B** (`gemma-4-12b-it-qat`, Q4_0, 7,15 GB). Her soru 2'şer kez çalıştırıldı. İki modelde de **mütalaa düşünerek** üretildi (LM Studio'da Gemma 4 varsayılan olarak düşünür); kavram çıkarma her ikisinde de düşünmesiz.
+
+| | Gemma 4 E2B | Gemma 4 12B |
+|---|---|---|
+| Kaynak kapsaması (gerekçe/doktrin dahil)* | 27/40 = %68 | 26/40 = %65 |
+| Yanıtta atıf (beklenen maddeye atıf yapıldı mı)* | 26/40 = %65 | 28/40 = **%70** |
+| Ortalama süre | 19,5 sn | 56,7 sn |
+| VRAM (16384 bağlam) | ~4 GB | ~9,1 GB |
+| Kesilen / hatalı yanıt | 0 | 0 |
+
+\* *Düzeltilmiş ölçü (adım 1).* İlk raporda kapsama %65 / %55 görünüyordu, çünkü eski ölçü yalnızca kaynaklara bakıyor ve `TCK_DOKTRIN 29` gibi kayıtları TCK 29'a saymıyordu. Düzeltilmiş ölçüyle 12B, beklenen maddelere yanıtında en çok atıf yapan model. 12B'nin Aşama 1'de daha az kavram çıkarması yine de bazı maddeleri kaçırtıyor (örn. şantaj sorusunda TCK 107).
+
+**Yanıt kalitesi (ceza aralıkları `tck_rag.json` ile kontrol edildi):**
+
+| Soru | Gemma 4 E2B | Gemma 4 12B |
+|---|---|---|
+| Kavga + küfür + tokat | 86/2 doğru; "hakarette şikâyet aranmaz" (yanlış) | 86/2 ve 125/1 doğru, TCK 29 (haksız tahrik) ele alındı, şikâyet bilgisi doğru |
+| Gece kapı kırıp TV çalma | 116/4 yerine 116/1, 142 yerine 141; şikâyet bilgisi karışık | 116/4, 142/2-h (5–10 yıl), 151/1 ve 142/4 (şikâyet aranmaz) **hepsi doğru** |
+| Fotoğraf şantajı | 106, 107, 134 bulundu | 134/2, 136 ve 139 (resen takip) doğru; 107 kaynakta olmadığı için aralık uydurmadı. **Hata:** TCK 226 (müstehcenlik) yanlış uygulandı |
+| İnternet dolandırıcılığı | "Şikâyete tabi" (yanlış) | 157/1 aralığı ve resen takip doğru |
+| Meşru savunma | Ev sahibine TCK 116 ve 29 uygulandı, aralık yok | TCK 25: orantılıysa ceza verilmez (doğru); TCK 27/2 eksik |
+| HAGB | Genel, belirsiz | CMK 231 (2 yıl sınırı, 5 yıl denetim) ve CGTİK 16/3 doğru; zararın giderilmesi şartı eksik |
+
+> **Güncelleme:** Adım 1–5'ten sonra aynı kodla 30 soruda yapılan karşılaştırmada fark çok daha büyük çıktı (kaynak %86'ya karşı %64; yanlış yanıt 4'e karşı 15). Bkz. yukarıdaki "12B gerekli miydi?" bölümü.
+
+**Sonuç:** 12B, E2B'nin her soruda yaptığı usul hatalarını (şikâyet, yanlış fıkra) büyük ölçüde gidermiş; kaynakta olmayan bilgiyi uydurmak yerine yazmamayı seçiyor. Bedeli ~3 kat süre ve ~2 kat VRAM. Zayıf nokta artık LLM değil, Aşama 1'in kavram çıkarması ve arama.
+
+**Eklenenler / değişenler:**
+- `backend/pipeline.py`: düşünme seviyesi `.env`'den ayarlanabilir: `CONCEPT_REASONING_EFFORT` (kavram çıkarma ve eksik suç kontrolü, varsayılan `none`) ve `ANSWER_REASONING_EFFORT` (mütalaa, varsayılan boş = modelin varsayılanı). Düşünme açılırsa yanıt sınırına 2048 token pay eklenir. Varsayılanlarla davranış değişmedi.
+- `eval/embedding_karsilastirma.py`: kayıtlara düşünme ayarı eklendi; `karsilastir` komutuna `--rapor`, `--baslik`, `--aciklama` seçenekleri eklendi.
+- `eval/sonuclar/gemma4-12b.md` / `.json` (tüm mütalaalar) ve `LLM_KARSILASTIRMA.md`.
+
+**12B'ye geçmek için:**
+```powershell
+~/.lmstudio/bin/lms unload --all
+~/.lmstudio/bin/lms load gemma-4-12b-it-qat --context-length 16384 --parallel 1 --yes
+```
+ardından `.env`'de `LM_MODEL_NAME=gemma-4-12b-it-qat`. (`baslat.bat` şimdilik E2B yükler.)
+
+```bash
+python eval/embedding_karsilastirma.py calistir --etiket gemma4-12b
+python eval/embedding_karsilastirma.py karsilastir e5-base gemma4-12b --rapor LLM_KARSILASTIRMA.md --baslik "LLM karşılaştırması"
+```
+
+---
+
+## 🔬 Embedding Modeli Karşılaştırması — 4 Aralık 2026
+
+Şu anki `intfloat/multilingual-e5-base` ile Google'ın `google/embeddinggemma-2` modeli uçtan uca karşılaştırıldı. Aynı 6 soru (kavga, gece hırsızlık, şantaj, internet dolandırıcılığı, meşru savunma, HAGB) her modelle **2'şer kez** çalıştırıldı. LLM her iki testte de **Gemma 4 E2B** idi; değişen tek şey embedding modeli ve koleksiyondu.
+
+| | E5-base (mevcut) | EmbeddingGemma 2 |
+|---|---|---|
+| Kapsama (beklenen maddelerden bulunan) | 26/40 = **%65** | 28/40 = **%70** |
+| Ortalama süre | 19,5 sn | 19,4 sn |
+| Hatalı / kesilen yanıt | 0 | 0 |
+| İndirme boyutu | ~1,1 GB | ~1,5 GB |
+
+**Farklar kısaca:**
+- **Tek fark kavga sorusunda:** EmbeddingGemma 2 TCK 129'u (karşılıklı hakaret) iki denemede de buldu ve yanıtta kullandı; E5 bulamadı. Diğer 5 soruda iki model aynı maddeleri buldu.
+- **İkisinin de kaçırdıkları:** TCK 29 (haksız tahrik), 143 (gece vakti), meşru savunma sorusunda 27/86/87, HAGB'de TCK 51. Bunların sebebi embedding değil, Aşama 1'in kavramları eksik çıkarması.
+- **Sonuç:** Yön EmbeddingGemma 2'den yana, ama 12 denemede tek soruluk fark kesin bir üstünlük için yetersiz. Proje şimdilik **E5 ile çalışmaya devam ediyor.**
+
+**Eklenenler:**
+- `eval/karsilastirma_sorulari.json`: 6 soru ve beklenen maddeler (veriden doğrulandı).
+- `eval/embedding_karsilastirma.py`: soruları çalışan API'ye gönderir (`calistir`) ve sonuçları karşılaştırır (`karsilastir`). Sistem netleştirme sorusu sorarsa sabit bir ek bilgiyle yanıtlar.
+- `eval/sonuclar/`: her model için ayrıntılı rapor (`e5-base.md`, `embeddinggemma-2.md`; tüm mütalaalar dahil), ham `.json` ve `KARSILASTIRMA.md`.
+- Embedding önekleri artık `.env`'den ayarlanabiliyor: `EMBEDDING_QUERY_PREFIX`, `EMBEDDING_DOCUMENT_PREFIX`. Varsayılan E5 (`query: ` / `passage: `), mevcut davranış değişmedi.
+
+**EmbeddingGemma 2'ye geçmek için:** `.env`'de `EMBEDDING_MODEL_NAME=google/embeddinggemma-2`, yeni bir `COLLECTION_NAME`, `EMBEDDING_QUERY_PREFIX="task: search result | query: "` ve `EMBEDDING_DOCUMENT_PREFIX="title: none | text: "` ayarlanır, ardından `backend/tck_indeksleme.py` bir kez çalıştırılır (~5 dk). Model sadece metin için kullanılsa bile `pillow` ve `torchvision` (CPU) paketlerini istiyor. `google/embeddinggemma-300m` Hugging Face'te lisans onayı gerektirdiği için bu testte yer almadı.
+
+```bash
+# API ve LM Studio açıkken, proje kökünden
+python eval/embedding_karsilastirma.py calistir --etiket e5-base
+python eval/embedding_karsilastirma.py karsilastir e5-base embeddinggemma-2
+```
 
 ---
 

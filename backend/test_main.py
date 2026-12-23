@@ -21,16 +21,36 @@ from unittest.mock import AsyncMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from penalties import aralik_uyarisi, araliklari_bul, ceza_indeksi_olustur, ceza_tablosu, kaynaksiz_araliklar
+from penalties import (
+    aralik_uyarisi,
+    araliklari_bul,
+    ceza_indeksi_olustur,
+    ceza_tablosu,
+    kaynaksiz_araliklar,
+    madde_satirlarini_sec,
+)
 from pipeline import (
     DilModeli,
     analiz_olaylari,
     halk_dili_kavramlari,
     kavram_yanitini_coz,
     kavramlari_cikar,
+    ornekleme_ayarlari,
+    resmi_terime_cevir,
     sse_akisi,
 )
-from retrieval import BM25Indeksi, acik_madde_referanslari, kelimelere_ayir, maddeleri_bul
+from retrieval import (
+    SORGU_ONEKI,
+    MAKS_YORUM_KAYNAGI,
+    BM25Indeksi,
+    RRFBirlestirici,
+    acik_madde_referanslari,
+    iliskili_maddeler,
+    kaynaklari_sec,
+    kelimelere_ayir,
+    maddeleri_bul,
+    turkce_kucuk_harf,
+)
 
 KUTUPHANELER = ("fastapi", "chromadb", "openai", "sentence_transformers", "dotenv")
 KUTUPHANELER_KURULU = all(importlib.util.find_spec(ad) is not None for ad in KUTUPHANELER)
@@ -64,7 +84,7 @@ class SahteKoleksiyon:
 
 class SahteEmbedding:
     def encode(self, metin, **ayarlar):
-        assert metin.startswith("query: ")
+        assert metin.startswith(SORGU_ONEKI)
         return SimpleNamespace(tolist=lambda: [0.1, 0.2])
 
 
@@ -105,6 +125,48 @@ class AramaTestleri(unittest.TestCase):
         sonuclar = BM25Indeksi(ornek_kayitlar()).ara("hakaret", 6)
         self.assertEqual([parca["anahtar"] for parca in sonuclar], ["TCK 125"])
         self.assertEqual(BM25Indeksi(ornek_kayitlar()).ara("hakaret", 0), [])
+
+    def test_iliskili_maddeler_ve_birlikte_kurali(self):
+        sonuc = iliskili_maddeler(["TCK 86", "TCK 125"])
+        self.assertEqual(sonuc, ["TCK 87", "TCK 129", "TCK 29"])
+        self.assertEqual(iliskili_maddeler(["TCK 141", "TCK 142"]), ["TCK 143"])
+
+    def test_yorum_secilirse_kanun_metni_once_gelir_ve_yorum_sinirli(self):
+        kimlikler, belgeler, metalar = [], [], []
+        for kaynak in ("TCK", "TCK_GEREKCE", "TCK_DOKTRIN"):
+            for numara in ("25", "26", "27"):
+                kimlikler.append(f"{kaynak}-{numara}")
+                belgeler.append(f"{kaynak} {numara} metni")
+                metalar.append({"kaynak_kodu": kaynak, "birim_no": numara, "baslik": "Başlık", "mulga": False})
+        indeks = BM25Indeksi({"ids": kimlikler, "documents": belgeler, "metadatas": metalar})
+
+        birlestirici = RRFBirlestirici()
+        yorumlar = [indeks.madde_parcasi(f"{kaynak} {numara}")
+                    for kaynak in ("TCK_DOKTRIN", "TCK_GEREKCE") for numara in ("25", "26", "27")]
+        birlestirici.ekle(yorumlar)
+        secilenler = [parca["anahtar"] for parca in kaynaklari_sec(birlestirici, indeks, set(), [], 8)]
+
+        self.assertEqual(secilenler[:2], ["TCK 25", "TCK_DOKTRIN 25"])
+        yorum_sayisi = sum(1 for anahtar in secilenler if "_" in anahtar.split(" ")[0])
+        self.assertEqual(yorum_sayisi, MAKS_YORUM_KAYNAGI)
+
+    def test_kavram_garantisi_tek_kavramli_maddeyi_korur(self):
+        referanslar, _, _ = maddeleri_bul(
+            "olay", SahteEmbedding(), SahteKoleksiyon(), 1, ["hırsızlık"], BM25Indeksi(ornek_kayitlar()),
+        )
+        self.assertEqual(referanslar, ["TCK 141"])
+
+    def test_suclar_ve_kurumlar_ayri_sinirla_cozulur(self):
+        ham = json.dumps({
+            "suclar": ["s1", "s2", "s3", "s4", "s5", "s6"],
+            "kurumlar": ["meşru savunma", "k2", "k3", "k4"],
+            "ek_soru": None,
+        })
+        kavramlar, ek_soru = kavram_yanitini_coz(ham, True)
+        self.assertEqual(kavramlar, ["s1", "s2", "s3", "s4", "s5", "meşru savunma", "k2", "k3"])
+        self.assertIsNone(ek_soru)
+        self.assertEqual(kavram_yanitini_coz('{"suclar": "hatalı", "kurumlar": ["haksız tahrik"]}', True),
+                         (["haksız tahrik"], None))
 
     def test_ek_soru_bicimi_siniri_ve_tek_soru(self):
         ham = json.dumps({"kavramlar": ["hakaret"], "ek_soru": "Ne söyledi? Nerede söyledi?"})
@@ -200,7 +262,7 @@ class AnalizAkisiTestleri(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(akis.kapandi)
         self.assertFalse(durum.analiz_kilidi.locked())
         self.assertTrue(istek_at.call_args.kwargs["stream"])
-        self.assertEqual(istek_at.call_args.kwargs["max_tokens"], 4000)
+        self.assertEqual(istek_at.call_args.kwargs["max_tokens"], 7000)  # 4000 yanit + 3000 dusunme payi
 
     async def test_ek_soru_gelirse_analiz_durur(self):
         durum, istek_at = sahte_durum(ek_soru="Size ne yaptı?")
@@ -272,6 +334,22 @@ class EslestirmeTestleri(unittest.TestCase):
         self.assertEqual(halk_dili_kavramlari("Cüzdanımı çaldılar ve küfür etti", sozluk), ["hırsızlık", "hakaret"])
         self.assertEqual(halk_dili_kavramlari("Bugün çalıştım, küfürbaz değilim", sozluk), [])
 
+    def test_turkce_buyuk_harf_ve_resmi_terim(self):
+        self.assertEqual(turkce_kucuk_harf("İNTERNET IRZ"), "internet ırz")
+        sozluk = {"internet*": "bilişim", "meşru müdafaa": "meşru savunma"}
+        self.assertEqual(halk_dili_kavramlari("İnternetten aldım", sozluk), ["bilişim"])
+        self.assertEqual(resmi_terime_cevir("Meşru Müdafaa", sozluk), "meşru savunma")
+        self.assertEqual(resmi_terime_cevir("hırsızlık", sozluk), "hırsızlık")
+
+    def test_resmi_terim_baska_kavrama_cevrilmez(self):
+        sozluk = {"rüşvet": "yolsuzluk", "çorba parası": "rüşvet"}
+        self.assertEqual(resmi_terime_cevir("Rüşvet", sozluk), "Rüşvet")
+        self.assertEqual(resmi_terime_cevir("çorba parası", sozluk), "rüşvet")
+
+    def test_ornekleme_ayarlari_bos_degerleri_gondermez(self):
+        self.assertEqual(ornekleme_ayarlari("", ""), {})
+        self.assertEqual(ornekleme_ayarlari("0.95", "64"), {"top_p": 0.95, "top_k": 64})
+
 
 class CezaTablosuTestleri(unittest.TestCase):
     KAYITLAR = {
@@ -310,6 +388,64 @@ class CezaTablosuTestleri(unittest.TestCase):
         self.assertEqual(eksikler, ["6 aydan 2 yıla kadar"])
         self.assertIn("Otomatik kontrol", aralik_uyarisi(eksikler))
         self.assertEqual(aralik_uyarisi([]), "")
+
+    def test_tek_sinir_ve_rakamli_aralik_kontrol_edilir(self):
+        kaynak = "(1) ... bir yıldan üç yıla kadar hapis cezası verilir. İki yıl veya daha az süreyle hapis."
+        yanit = "Şantaj (1-3 yıl), üç yıla kadar, 2 yıla kadar; ayrıca 2-5 yıl ve beş yıla kadar."
+        self.assertEqual(kaynaksiz_araliklar(yanit, kaynak), ["2-5 yıl", "beş yıla kadar"])
+
+    def test_ondalikli_sure_tek_parca_okunur(self):
+        self.assertEqual(araliklari_bul("1,5 yıldan 4,5 yıla kadar"), [("1,5 yıldan 4,5 yıla kadar", (540, 1620))])
+        self.assertEqual(kaynaksiz_araliklar("4,5 yıla kadar", "bir yıldan beş yıla kadar"), ["4,5 yıla kadar"])
+
+    def test_kanuni_alt_sinirdan_turetilen_aralik_kabul_edilir(self):
+        kaynak = (
+            "(1) ... üç yıldan on yıla kadar hapis cezası verilir. Ancak, (f) bendinde hapis cezasının "
+            "alt sınırı dört yıldan, adli para cezasının miktarı menfaatin iki katından az olamaz."
+        )
+        yanit = "158/1-f: 4 yıldan 10 yıla kadar; yanlış örnek: 4 yıldan 12 yıla kadar"
+        self.assertEqual(kaynaksiz_araliklar(yanit, kaynak), ["4 yıldan 12 yıla kadar"])
+
+    def test_bitisik_yazilan_sayilar_okunur(self):
+        kaynak = "müebbet hapis cezası yerine on yıldan onsekiz yıla kadar; on yıldan onbeş yıla kadar hapis"
+        self.assertEqual(araliklari_bul("on yıldan onbeş yıla kadar")[0][1], (3600, 5400))
+        self.assertEqual(kaynaksiz_araliklar("10 yıldan 18 yıla kadar ve 10 yıldan 15 yıla kadar", kaynak), [])
+
+    def test_oranla_turetilen_aralik_kabul_edilir(self):
+        artirim = "(1) ... dört aydan iki yıla kadar hapis cezası. (2) ... birinci fıkraya göre belirlenen ceza, yarı oranında artırılır."
+        yanit = "89/2-b ile 6 aydan 3 yıla kadar; yanlış örnek: 6 aydan 4 yıla kadar, ayrıca 3 yıla kadar"
+        self.assertEqual(kaynaksiz_araliklar(yanit, artirim), ["6 aydan 4 yıla kadar"])
+
+        indirim = "(1) ... dört yıldan oniki yıla kadar hapis. (4) ... verilecek ceza yarı oranında indirilir."
+        self.assertEqual(kaynaksiz_araliklar("iki yıldan altı yıla kadar", indirim), [])
+
+        oransiz = "(1) ... dört yıldan oniki yıla kadar hapis cezası ile cezalandırılır."
+        self.assertEqual(kaynaksiz_araliklar("iki yıldan altı yıla kadar", oransiz), ["iki yıldan altı yıla kadar"])
+
+    def test_sikayet_satiri_madde_siniri_asilsa_da_kalir(self):
+        satirlar = [f"142/{no}: ceza cümlesi" for no in range(1, 6)] + ["142/6: şikâyet aranmaz."]
+        secilenler = madde_satirlarini_sec(satirlar)
+        self.assertEqual(len(secilenler), 5)
+        self.assertEqual(secilenler[-1], "142/6: şikâyet aranmaz.")
+
+    def test_hakaret_icin_sikayet_maddesi_tabloya_eklenir(self):
+        indeks = {
+            "TCK 125": ["125/1: üç aydan iki yıla kadar hapis cezası ile cezalandırılır."],
+            "TCK 131": ["131/1: hakaret suçunun soruşturulması mağdurun şikayetine bağlıdır.", "131/2: ceza diğer cümle"],
+        }
+        tablo = ceza_tablosu(["TCK 125"], indeks)
+        self.assertIn("TCK 131/1 (yalnızca TCK 125, 127, 129, 130 için):", tablo)
+        self.assertNotIn("131/2", tablo)
+
+    def test_kisisel_veri_suclarina_sikayet_kapsami_yayilmaz(self):
+        indeks = {
+            "TCK 134": ["134/1: bir yıldan üç yıla kadar hapis cezası ile cezalandırılır."],
+            "TCK 136": ["136/1: iki yıldan dört yıla kadar hapis cezası ile cezalandırılır."],
+            "TCK 139": ["139/1: Kişisel verilerin kaydedilmesi ... hariç, bu bölümde yer alan suçların soruşturulması şikayete bağlıdır."],
+        }
+        self.assertNotIn("TCK 139", ceza_tablosu(["TCK 136"], indeks))
+        self.assertIn("TCK 139/1 (yalnızca TCK 132, 133, 134 için):", ceza_tablosu(["TCK 134"], indeks))
+        self.assertIn("TCK 139/1 (yalnızca TCK 132, 133, 134 için):", ceza_tablosu(["TCK 136", "TCK 139"], indeks))
 
 
 @unittest.skipUnless(KUTUPHANELER_KURULU, "FastAPI uc testleri icin proje kutuphaneleri gerekli")

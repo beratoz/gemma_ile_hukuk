@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING
 from atiflar import atiflari_denetle
 from penalties import aralik_uyarisi, ceza_tablosu, kaynaksiz_araliklar
 from prompts import EKSIK_SUC_PROMPTU, MUTALAA_PROMPTU, TERCUMAN_PROMPTU
-from retrieval import acik_madde_referanslari, maddeleri_bul
+from retrieval import acik_madde_referanslari, maddeleri_bul, turkce_kucuk_harf
 
 if TYPE_CHECKING:
     from openai import AsyncOpenAI
@@ -30,11 +30,26 @@ KAVRAM_SICAKLIGI = 0.3
 KAVRAM_MAKS_TOKEN = 512
 EKSIK_SUC_SICAKLIGI = 0.3
 EKSIK_SUC_MAKS_TOKEN = 300
-MUTALAA_SICAKLIGI = 0.1
 MUTALAA_MAKS_TOKEN = 4000
 
+# Mutalaa ornekleme ayarlari. Google'in Gemma 4 onerisi: sicaklik 1.0, top_p 0.95, top_k 64.
+# top_p / top_k bos birakilirsa istege eklenmez (sunucunun varsayilani kullanilir).
+MUTALAA_SICAKLIGI = float(os.getenv("ANSWER_TEMPERATURE", "0.1"))
+MUTALAA_TOP_P = os.getenv("ANSWER_TOP_P", "")
+MUTALAA_TOP_K = os.getenv("ANSWER_TOP_K", "")
+
+# Dusunme (reasoning_effort): "none" kapatir, "low"/"high" acar, bos = modelin varsayilani.
+# LM Studio'da Gemma 4 varsayilan olarak dusunur; dusunce metni ayri alanda gelir, ekrana basilmaz.
+# Dusunce token'lari maks_token'dan duser (12B mutalaada ~1300-1900 token dusunuyor),
+# bu yuzden dusunme acikken yanit sinirina ek pay verilir: mutalaa 4000 + 3000 = 7000.
+KAVRAM_DUSUNMESI = os.getenv("CONCEPT_REASONING_EFFORT", "none")
+MUTALAA_DUSUNMESI = os.getenv("ANSWER_REASONING_EFFORT", "")
+DUSUNME_EK_TOKENI = 3000
+
 TOPLAM_MAKS_KAVRAM = 8
-LLM_MAKS_KAVRAM = 5
+LLM_MAKS_KAVRAM = 5        # suclar
+LLM_MAKS_KURUM = 3         # genel hukum / usul kurumlari (mesru savunma, HAGB ...)
+EKSIK_SUC_MAKS_KAVRAM = 3
 MAKS_KAVRAM_UZUNLUGU = 100
 MAKS_EK_SORU_UZUNLUGU = 240
 KISA_MADDE_SORUSU_UZUNLUGU = 160
@@ -63,6 +78,23 @@ HATA_MESAJI = (
 
 class CiktiSiniriAsildi(Exception):
     """Model yaniti maks_token sinirinda kesildi."""
+
+
+def dusunme_payi(dusunme_seviyesi: str) -> int:
+    """Dusunme aciksa dusunce token'lari yanit sinirini yemesin diye ek pay verir."""
+    if dusunme_seviyesi == "none":
+        return 0
+    return DUSUNME_EK_TOKENI
+
+
+def ornekleme_ayarlari(top_p: str, top_k: str) -> dict:
+    """.env'deki top_p / top_k degerlerini istek govdesine eklenecek sozluge cevirir."""
+    ayarlar = {}
+    if top_p:
+        ayarlar["top_p"] = float(top_p)
+    if top_k:
+        ayarlar["top_k"] = int(top_k)
+    return ayarlar
 
 
 class DilModeli:
@@ -100,8 +132,20 @@ class DilModeli:
             return cevap.choices[0].message.content.strip()
         return ""
 
-    async def yanit_akisi(self, sistem_promptu: str, mesaj: str, sicaklik: float, maks_token: int):
-        """Yaniti parca parca (token token) dondurur."""
+    async def yanit_akisi(
+        self,
+        sistem_promptu: str,
+        mesaj: str,
+        sicaklik: float,
+        maks_token: int,
+        dusunme_seviyesi: str | None = None,
+        ornekleme: dict | None = None,
+    ):
+        """Yaniti parca parca (token token) dondurur. ornekleme: {"top_p": .., "top_k": ..}"""
+        ek_ayarlar = dict(ornekleme or {})
+        if dusunme_seviyesi:
+            ek_ayarlar["reasoning_effort"] = dusunme_seviyesi
+
         akis = await self.istemci.chat.completions.create(
             model=self.model_adi,
             messages=[
@@ -111,6 +155,7 @@ class DilModeli:
             temperature=sicaklik,
             max_tokens=maks_token,
             stream=True,
+            extra_body=ek_ayarlar,
         )
 
         sinira_ulasti = False
@@ -141,7 +186,7 @@ def halk_dili_sozlugu_olustur(ontoloji: dict) -> dict[str, str]:
 
         for ifade in kavram.get("halk_dili_karsiliklari") or []:
             if isinstance(ifade, str) and ifade.strip():
-                sozluk[ifade.strip().lower()] = resmi_terim
+                sozluk[turkce_kucuk_harf(ifade.strip())] = resmi_terim
     return sozluk
 
 
@@ -158,7 +203,7 @@ def halk_dili_kavramlari(soru: str, sozluk: dict[str, str]) -> list[str]:
 
     Ifade "*" ile bitiyorsa kok eslesmesidir: "çaldı*" -> çaldı, çaldılar.
     """
-    soru = soru.lower()
+    soru = turkce_kucuk_harf(soru)
 
     bulunanlar = []
     for ifade, resmi_terim in sozluk.items():
@@ -173,6 +218,19 @@ def halk_dili_kavramlari(soru: str, sozluk: dict[str, str]) -> list[str]:
         if re.search(desen, soru):
             bulunanlar.append(resmi_terim)
     return bulunanlar
+
+
+def resmi_terime_cevir(kavram: str, sozluk: dict[str, str]) -> str:
+    """LLM'in yazdigi kavrami sozlukteki resmi terime cevirir: "meşru müdafaa" -> "meşru savunma".
+
+    Resmi terim TCK madde basligiyla ayni oldugu icin baslik eslesmesi bulunur.
+    Kavram zaten bir resmi terimse degistirilmez ("rüşvet" -> "yolsuzluk" olmaz).
+    """
+    anahtar = turkce_kucuk_harf(kavram.strip())
+    resmi_terimler = {turkce_kucuk_harf(terim) for terim in sozluk.values()}
+    if anahtar in resmi_terimler:
+        return kavram
+    return sozluk.get(anahtar) or sozluk.get(anahtar + "*") or kavram
 
 
 def acik_madde_sorusu_mu(soru: str) -> bool:
@@ -198,15 +256,15 @@ def ek_soruyu_duzenle(ek_soru, ek_soru_izni: bool) -> str | None:
 
 
 def kavram_yanitini_coz(ham_yanit: str, ek_soru_izni: bool) -> tuple[list[str], str | None]:
-    """Modelin {"kavramlar": [...], "ek_soru": ...} yanitini cozer.
+    """Modelin {"suclar": [...], "kurumlar": [...], "ek_soru": ...} yanitini cozer.
 
-    JSON yoksa virgulle ayrilmis eski bicimi de kabul eder.
+    Eski {"kavramlar": [...]} bicimini ve JSON'suz virgullu listeyi de kabul eder.
+    Suclar once gelir (en fazla 5), sonra kurumlar (en fazla 3).
     """
     try:
         baslangic = ham_yanit.index("{")
         bitis = ham_yanit.rindex("}") + 1
         veri = json.loads(ham_yanit[baslangic:bitis])
-        kavramlar = veri.get("kavramlar", [])
         ek_soru = veri.get("ek_soru")
     except (ValueError, TypeError, AttributeError):
         if any(isaret in ham_yanit for isaret in "{}[]"):
@@ -214,15 +272,26 @@ def kavram_yanitini_coz(ham_yanit: str, ek_soru_izni: bool) -> tuple[list[str], 
         kavramlar = [kavram.strip()[:MAKS_KAVRAM_UZUNLUGU] for kavram in ham_yanit.split(",") if kavram.strip()]
         return kavramlar[:LLM_MAKS_KAVRAM], None
 
-    if not isinstance(kavramlar, list):
-        kavramlar = []
+    if "suclar" in veri or "kurumlar" in veri:
+        suclar = kavram_listesini_temizle(veri.get("suclar"))[:LLM_MAKS_KAVRAM]
+        kurumlar = kavram_listesini_temizle(veri.get("kurumlar"))[:LLM_MAKS_KURUM]
+        kavramlar = suclar + kurumlar
+    else:
+        kavramlar = kavram_listesini_temizle(veri.get("kavramlar"))[:LLM_MAKS_KAVRAM]
+
+    return kavramlar, ek_soruyu_duzenle(ek_soru, ek_soru_izni)
+
+
+def kavram_listesini_temizle(deger) -> list[str]:
+    """Liste olmayan veya bos ogeleri atar, uzunlugu sinirlar."""
+    if not isinstance(deger, list):
+        return []
 
     temiz_kavramlar = []
-    for kavram in kavramlar:
+    for kavram in deger:
         if isinstance(kavram, str) and kavram.strip():
             temiz_kavramlar.append(kavram.strip()[:MAKS_KAVRAM_UZUNLUGU])
-
-    return temiz_kavramlar[:LLM_MAKS_KAVRAM], ek_soruyu_duzenle(ek_soru, ek_soru_izni)
+    return temiz_kavramlar
 
 
 def tekrarlari_sil(kavramlar: list[str]) -> list[str]:
@@ -259,11 +328,13 @@ async def kavramlari_cikar(
         prompt,
         soru,
         sicaklik=KAVRAM_SICAKLIGI,
-        maks_token=KAVRAM_MAKS_TOKEN,
-        dusunme_seviyesi="none",
+        maks_token=KAVRAM_MAKS_TOKEN + dusunme_payi(KAVRAM_DUSUNMESI),
+        dusunme_seviyesi=KAVRAM_DUSUNMESI,
     )
     llm_kavramlari, ek_soru = kavram_yanitini_coz(ham_yanit, ek_soru_izni)
-    sozluk_kavramlari = halk_dili_kavramlari(soru, halk_dili_sozlugu or {})
+    sozluk = halk_dili_sozlugu or {}
+    llm_kavramlari = [resmi_terime_cevir(kavram, sozluk) for kavram in llm_kavramlari]
+    sozluk_kavramlari = halk_dili_kavramlari(soru, sozluk)
 
     kavramlar = tekrarlari_sil(llm_kavramlari + sozluk_kavramlari)
     return kavramlar[:TOPLAM_MAKS_KAVRAM], ek_soru
@@ -292,8 +363,8 @@ async def eksik_suclari_bul(
         EKSIK_SUC_PROMPTU,
         mesaj,
         sicaklik=EKSIK_SUC_SICAKLIGI,
-        maks_token=EKSIK_SUC_MAKS_TOKEN,
-        dusunme_seviyesi="none",
+        maks_token=EKSIK_SUC_MAKS_TOKEN + dusunme_payi(KAVRAM_DUSUNMESI),
+        dusunme_seviyesi=KAVRAM_DUSUNMESI,
     )
 
     if not ham_yanit or ham_yanit.upper().startswith("YOK"):
@@ -303,8 +374,8 @@ async def eksik_suclari_bul(
     for kavram in ham_yanit.split(","):
         kavram = kavram.strip()
         if kavram and kavram.upper() != "YOK":
-            eksikler.append(kavram)
-    return eksikler[:LLM_MAKS_KAVRAM]
+            eksikler.append(kavram[:MAKS_KAVRAM_UZUNLUGU])
+    return eksikler[:EKSIK_SUC_MAKS_KAVRAM]
 
 
 async def eksik_suclari_guvenli_bul(soru, referanslar, metadatalar, dil_modeli) -> list[str]:
@@ -394,8 +465,11 @@ async def analiz_olaylari(istek, durum):
             asama = "Eksik suç kontrolü"
             yield ilerleme("kapsam", "Kaynakların kapsamı kontrol ediliyor…")
             eksikler = await eksik_suclari_guvenli_bul(soru, referanslar, metadatalar, durum.dil_modeli)
-            if eksikler:
-                kavramlar = list(dict.fromkeys(kavramlar + eksikler))[:TOPLAM_MAKS_KAVRAM]
+            eksikler = [resmi_terime_cevir(kavram, durum.halk_dili_sozlugu or {}) for kavram in eksikler]
+            yeni_kavramlar = tekrarlari_sil(kavramlar + eksikler)
+            if len(yeni_kavramlar) > len(kavramlar):
+                # Eksik suc onerileri kendi payiyla eklenir; eskiden liste doluysa sessizce atiliyordu
+                kavramlar = yeni_kavramlar[:TOPLAM_MAKS_KAVRAM + EKSIK_SUC_MAKS_KAVRAM]
                 referanslar, kaynak_metni, metadatalar = await kaynaklari_ara(soru, kavramlar, durum)
 
             tablo = ceza_tablosu(referanslar, durum.ceza_indeksi)
@@ -414,7 +488,9 @@ async def analiz_olaylari(istek, durum):
                     MUTALAA_PROMPTU,
                     mesaj,
                     sicaklik=MUTALAA_SICAKLIGI,
-                    maks_token=MUTALAA_MAKS_TOKEN,
+                    maks_token=MUTALAA_MAKS_TOKEN + dusunme_payi(MUTALAA_DUSUNMESI),
+                    dusunme_seviyesi=MUTALAA_DUSUNMESI or None,
+                    ornekleme=ornekleme_ayarlari(MUTALAA_TOP_P, MUTALAA_TOP_K),
                 ):
                     parcalar.append(parca)
                     yield {"type": "token", "content": parca}

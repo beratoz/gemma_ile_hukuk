@@ -1,0 +1,1175 @@
+{
+  "etiket": "danisma30-adim5-e2b",
+  "tarih": "2026-12-04T22:19:34",
+  "embedding_modeli": "intfloat/multilingual-e5-base",
+  "koleksiyon": "tck_koleksiyonu_e5",
+  "belge_sayisi": 1695,
+  "llm": "google/gemma-4-e2b",
+  "kavram_dusunmesi": "none",
+  "mutalaa_dusunmesi": "varsayılan",
+  "mutalaa_ornekleme": "sıcaklık 0.1",
+  "tekrar_sayisi": 1,
+  "sonuclar": [
+    {
+      "id": "taksirle-yaralama-otopark",
+      "soru": "Geçen hafta otoparkta geri manevra yaparken arkamdaki yayaya çarptım, bacağı kırıldı. Hapis cezası alır mıyım? Karşı taraf şikâyetçi olmazsa dosya kapanır mı?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 89"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 89"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [
+        "kasten yaralama",
+        "meşru savunma",
+        "haksız tahrik",
+        "şikâyet",
+        "hürriyeti bağlayıcı ceza",
+        "Taksirle Yaralama"
+      ],
+      "kaynaklar": [
+        "TCK 86",
+        "TCK 25",
+        "TCK 29",
+        "TCK 139",
+        "TCK 14",
+        "TCK 87",
+        "TCK 27",
+        "TCK_DOKTRIN 29"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve kaynaklar ışığında, gerçekleşen eylemin hukuki nitelendirilmesi, olası cezai sonuçları ve şikâyet durumu aşağıda detaylıca analiz edilmiştir.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (soruyu soran kişi) ve tek bir fiil (yayaya çarpma sonucu bacağın kırılması) bulunmaktadır.\n\n#### ADIM 2 (Suç Analizi: Kasten Yaralama)\n\n**### Suç 1: Kasten Yaralama**\n\n**1. Fiil:** Fail, otoparkta geri manevra yaparken arkasındaki yayaya çarpmıştır ve bu eylem sonucunda mağdurun bacağı kırılmıştır.\n\n**2. Hukuki Nitelendirme:** Bu fiil, TCK Madde 86 kapsamında Kasten Yaralama suçunu oluşturur.\n\n**3. Maddi Unsur Kontrolü:** Fiil (çarpmak), netice (bacağın kırılması) ve nedensellik bağı mevcuttur.\n\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda, yayaya çarpma eylemi sırasında mağdurun rızası veya hukuka uygun bir savunma durumu bulunmamaktadır. Bu nedenle hukuka aykırılık devam etmektedir ve suç oluşmuştur.\n\n**5. Ceza ve Sonuç:**\n*   **Temel Hüküm (TCK Madde 86/1):** Kasten yaralama fiili, bir yıl altı aydan üç yıla kadar hapis cezası ile cezalandırılır.\n*   **Hafifletici Durum (TCK Madde 86/2):** Fiilin basit tıbbi müdahaleyle giderilebilecek ölçüde hafif olması hâlinde, mağdurun şikâyeti üzerine, altı aydan bir yıl altı aya kadar hapis veya adli para cezasına hükmolunur.\n*   **Nitelikli Haller:** Olayın niteliği (kaza/manevra) ve yaralanmanın derecesi TCK 86'nın ilgili fıkraları çerçevesinde değerlendirilecektir. Eğer yaralanma kemik kırılmasına neden olduysa, TCK Madde 87 hükümleri de dikkate alınmalıdır.\n\n#### ADIM 3 (İçtima ve Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nBu olayda tek bir fiil işlenmiş olduğundan, ceza hukuku açısından fikri içtima söz konusu değildir; sadece Kasten Yaralama suçunun unsurları incelenir.\n\n**### Pratik Sonuç (Sizin Sorularınıza Cevap)**\n\n**1. Hapis Cezası Alır mıyım?**\nKasten yaralama fiili nedeniyle, TCK Madde 86/1 uyarınca temel ceza aralığı bir yıldan üç yıla kadar hapis cezasıdır. Ancak, bu cezanın belirlenmesinde aşağıdaki hususlar dikkate alınmalıdır:\n\n*   **Hafifletici Nedenler:** Olayın bir kaza veya manevra sırasında meydana gelmiş olması ve karşı tarafın şikâyet etmemesi durumunda TCK 86/2 hükümleri devreye girebilir.\n*   **Haksız Tahrik (TCK Madde 29):** Eğer eylem, hiddet veya şiddetli elemin etkisi altında gerçekleştiyse, cezada indirim uygulanabilir.\n*   **Meşru Savunma (TCK Madde 25):** Olayın koşullarına bağlı olarak meşru savunma durumu olup olmadığı CMK ve TCK hükümleri çerçevesinde ayrıca değerlendirilmelidir.\n\n**2. Karşı Taraf Şikâyetçi Olmazsa Dosya Kapanır mı?**\nKasten yaralama suçunun TCK 86/2 fıkrasında belirtildiği üzere, fiilin hafif olması hâlinde ceza, **mağdurun şikâyeti üzerine** belirlenir.\n\n*   Eğer karşı taraf (mağdur) şikâyetçi olmazsa, TCK 86/2 uyarınca uygulanacak ceza, mağdurun şikâyetine bağlılık şartını ortadan kaldırır ve suçun niteliği hafifletilmiş hali dikkate alınarak hüküm verilir.\n*   Ancak, bu durum sadece Kasten Yaralama suçu için geçerlidir. Diğer olası suçlar (örneğin mala zarar verme) şikâyete tabi olabilir.\n\n**3. Atılacak Hukuki Adımlar:**\nOlayın niteliği ve yaralanmanın derecesi göz önüne alındığında, dosyanın kesinleşmesi için gerekli olan tüm delillerin toplanması ve olayın gerçekleşme şeklinin (manevra) detaylıca araştırılması gerekmektedir.\n\n**Özetle:** Olay Kasten Yaralama suçunu oluşturmaktadır. Ceza miktarı, yaralanmanın derecesine, olay anındaki koşullara (haksız tahrik/meşru savunma) ve mağdurun şikâyet durumuna bağlı olarak belirlenecektir. Şikâyetin olmaması, cezanın hafifletilmesi yönünde önemli bir hukuki dayanak oluşturur.\n\n***\n\n**Profesyonel Danışmanlık Notu:** Bu mütalaa, sunulan sınırlı kaynaklar ve olay anlatımına dayanarak hazırlanmıştır. Kesin ceza miktarı ve hukuki stratejinin belirlenmesi için tüm delillerin incelenmesi ve detaylı bir adli soruşturma sürecinin tamamlanması gerekmektedir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 18.5,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "kuzen-arabayi-kullandi",
+      "soru": "Kuzenim evimizdeyken anahtarı alıp arabamı izinsiz götürmüş, iki gün kullanıp geri getirmiş. Akraba olduğu için ceza almaz diyorlar, doğru mu?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 141",
+        "TCK 146",
+        "TCK 167"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 141",
+          "TCK 146"
+        ],
+        "eksik": [
+          "TCK 167"
+        ],
+        "oran": 0.667,
+        "yanitta": [
+          "TCK 141",
+          "TCK 146"
+        ]
+      },
+      "kavramlar": [
+        "hırsızlık",
+        "Kullanma Hırsızlığı",
+        "Dolandırıcılık"
+      ],
+      "kaynaklar": [
+        "TCK 141",
+        "TCK 146",
+        "TCK 157",
+        "TCK 142",
+        "TCK 143",
+        "TCK 158",
+        "TCK_GEREKCE 146",
+        "TCK_GEREKCE 158"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan kaynaklar ve olay örgüsü dikkate alınarak, kuzeninizin eyleminin hukuki nitelendirilmesi ve olası cezai sonuçları aşağıda detaylandırılmıştır.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (kuzen) ve tek bir temel fiil (anahtarı alıp aracı kullanma) bulunmaktadır.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Hırsızlık (TCK Madde 141)**\n**1. Fiil:** Fail, zilyedinin rızası olmadan başkasına ait taşınır bir malı (aracı) kendisine veya başkasına yarar sağlamak maksadıyla bulunduğu yerden almıştır.\n**2. Hukuki Nitelendirme:** TCK Madde 141 — Hırsızlık.\n**3. Maddi Unsur Kontrolü:** Fiil mevcuttur; araç malvarlığına karşı bir eylemdir ve yarar sağlama amacı vardır. Nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa, rıza veya hukuka uygunluk sebebi bulunmamaktadır. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 141/1 uyarınca, hırsızlık suçundan bir yıldan üç yıla kadar hapis cezası verilebilir.\n\n**### Suç 2: Kullanma Hırsızlığı (TCK Madde 146)**\n**1. Fiil:** Fail, hırsızlık suçunun unsurlarını taşıyan malı (aracı) geçici bir süre kullanmış ve zilyedine iade etmek üzere hareket etmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 146 — Kullanma Hırsızlığı.\n**3. Maddi Unsur Kontrolü:** Malın geçici kullanım ve iade amacı mevcuttur. Ancak, kaynaklarda belirtildiği üzere, malın suç işlemek için kullanılmış olması halinde bu hüküm uygulanmaz. Olayda araç kullanılarak hırsızlık eyleminin tamamlanması söz konusu olduğundan, bu hükmün uygulanıp uygulanamayacağı incelemeye tabidir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Kullanma hırsızlığının indirim hükmünün uygulanıp uygulanmayacağı, malın suç işlemek için kullanılıp kullanılmadığına bağlıdır. Eğer araç, hırsızlık amacıyla kullanılmışsa, bu hüküm uygulanmaz.\n**5. Ceza ve Sonuç:** Kaynaklarda belirtilen şikayet üzerine yarı oranında indirim hükmü, malın suç işlemek için kullanılmış olması halinde uygulanmaz.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nOlayda gerçekleşen fiiller (hırsızlık ve kullanım) tek bir fail tarafından gerçekleştirilmiştir. Bu nedenle, TCK 141 ve TCK 146 hükümleri birlikte değerlendirilmelidir. Kullanma hırsızlığı, hırsızlık suçunun özel bir şekli olarak ele alınır.\n\n**### Pratik Sonuç (Kuzeninizin Durumu)**\nKuzeninizin akraba olması, hukuki sorumluluğunu ortadan kaldırmaz. Ceza hukuku, kişisel ilişkilerden bağımsız olarak fiillerin hukuka uygunluğunu değerlendirir.\n\n*   **Hırsızlık:** Kuzeniniz, başkasına ait bir malı (aracı) rızası olmadan alarak yarar sağlamış olup, TCK Madde 141 kapsamında hırsızlık suçunu işlemiştir.\n*   **Kullanma Hırsızlığı:** Araç, hırsızlık amacıyla kullanılmış olsa dahi, geçici kullanım ve iade amacı mevcuttur. Ancak, kaynaklar uyarınca, malın suç işlemek için kullanılmış olması halinde bu hüküm uygulanmaz.\n\n**### Sonuç ve Hukuki Değerlendirme**\nKuzeninizin eylemi, TCK Madde 141 kapsamında hırsızlık suçunu oluşturmaktadır. Akraba olması, bu fiilin hukuka uygunluğunu etkilemez.\n\n*   **Ceza:** Hırsızlık suçundan dolayı ceza sorumluluğu doğar. Ceza, TCK Madde 141/1 uyarınca bir yıldan üç yıla kadar hapis cezası aralığında değerlendirilir.\n*   **Şikayet Durumu:** Hırsızlık suçunun şikayete bağlı olup olmadığına dair kaynaklarda özel bir hüküm bulunmamaktadır; bu nedenle kanunda şikâyet öngörülmeyen suçlar resen soruşturulur. Ancak, TCK 146 kapsamında kullanma hırsızlığında şikayet şartı bulunmaktadır.\n*   **HAGB/Paraya Çevirme:** Ceza aralığı alt sınır iki yılı aşmadığından (bir yıldan üç yıla kadar), HAGB hükümleri uygulanabilir.\n\n**Pratik Özet:** Kuzeninizin eylemi, hukuken suç teşkil etmektedir ve akrabalık ilişkisi cezai sorumluluğu ortadan kaldırmaz. İlgili makamlara suç duyurusunda bulunulması ve delillerin toplanması gerekmektedir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 18.0,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "emanet-para",
+      "soru": "Arkadaşıma ev peşinatı için 200 bin lira emanet bıraktım. Kendi borçlarına harcamış, şimdi 'param yok' diyor. Bu dolandırıcılık mı, ne yapabilirim?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 155"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 155"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 155"
+        ]
+      },
+      "kavramlar": [
+        "dolandırıcılık",
+        "mali suçlar",
+        "emanet",
+        "güveni kötüye kullanma"
+      ],
+      "kaynaklar": [
+        "TCK 157",
+        "TCK 145",
+        "CGTIK 72",
+        "TCK 155",
+        "TCK 158",
+        "TCK_GEREKCE 157",
+        "TCK_GEREKCE 158",
+        "TCK_GEREKCE 155"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan kaynaklar ve olay örgüsü dikkate alınarak, arkadaşınızın eylemleri hukuki açıdan değerlendirilmiştir.\n\n#### ADIM 1: Olay Haritalama\nOlayda tek bir fail (arkadaşınız) ve tek bir temel fiil (emanet edilen parayı kendi harcaması) bulunmaktadır.\n\n#### ADIM 2: Her Suç İçin 5-Adımlı Analiz\n\n**### Suç 1: Dolandırıcılık**\n**1. Fiil:** Arkadaşınız, ev peşinatı amacıyla verilen 200.000 TL'yi kendi borçlarına harcayarak size (mağdura) zarar vermiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 157 — Dolandırıcılık.\n**3. Maddi Unsur Kontrolü:** Hileli davranışlarla sizi aldatıp, sizin veya başkasının zararına olarak kendisine veya başkasına yarar sağlamıştır (parayı kendi harcaması). Fiil-netice arasında nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa, rıza veya hukuka uygunluk sebebi bulunmamaktadır. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 157/1 uyarınca, dolandırıcılık suçundan bir yıldan beş yıla kadar hapis ve beşbin güne kadar adlî para cezası verilebilir. Şikayet durumu, bu suç için kanunda öngörülmemektedir; bu nedenle suç resen soruşturulur.\n\n**### Suç 2: Güveni Kötüye Kullanma (İkincil Değerlendirme)**\n**1. Fiil:** Arkadaşınız, size emanet edilen parayı kendi yararına kullanmıştır.\n**2. Hukuki Nitelendirme:** TCK Madde 155 — Güveni Kötüye Kullanma.\n**3. Maddi Unsur Kontrolü:** Sözleşme ilişkisi (emanet) mevcuttur ve bu ilişkinin gereği olarak tesis edilen güven ihlal edilmiştir. Fail, malın maliki değildir; zilyetlik tesis edilmiştir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Sözleşme ilişkisi mevcut olmasına rağmen, fail lehine zilyetlik tesis edilmiş olan paranın devri amacı dışında tasarrufta bulunulmuştur. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 155/1 uyarınca, güveni kötüye kullanma suçundan altı aydan iki yıla kadar hapis ve adlî para cezası ile cezalandırılır.\n\n#### ADIM 3: İçtima Değerlendirmesi\nBu olayda hem Dolandırıcılık (TCK 157) hem de Güveni Kötüye Kullanma (TCK 155) suçları aynı fiil zinciri içinde gerçekleşmiştir. Bu iki suç, eylemin farklı yönlerini (hile ile aldatma ve güveni kötüye kullanma) temsil ettiğinden, cezalar ayrı ayrı değerlendirilecektir.\n\n#### ADIM 4: Pratik Sonuç ve Hukuki Tavsiye\n\n**Hukuki Değerlendirme:** Arkadaşınızın eylemleri, sizin malvarlığınızın hileli davranışlarla aldatılması ve bu güvenin kötüye kullanılması suretiyle gerçekleşmiştir. Bu durum, Türk Ceza Kanunu kapsamında hem Dolandırıcılık hem de Güveni Kötüye Kullanma suçlarını oluşturmaktadır.\n\n**Ceza ve Şikayet Durumu:**\n1. **Şikayet:** TCK 157 (Dolandırıcılık) için kanunda şikayet şartı bulunmamaktadır; bu nedenle soruşturma savcılık tarafından resen yürütülecektir. TCK 155 (Güveni Kötüye Kullanma) suçunun şikayete bağlı olup olmadığı, olayın özel koşullarına göre değerlendirilecektir.\n2. **Ceza:** İlgili maddelerdeki ceza aralıkları şöyledir:\n    *   **Dolandırıcılık (TCK 157/1):** Bir yıldan beş yıla kadar hapis ve beşbin güne kadar adlî para cezası.\n    *   **Güveni Kötüye Kullanma (TCK 155/1):** Altı aydan iki yıla kadar hapis ve adlî para cezası.\n\n**Atılacak Hukuki Adımlar:**\n1. **Delil Toplama:** Emanet ettiğiniz paranın hareketlerini, arkadaşınızla yaptığınız tüm yazışmaları (eğer varsa) ve parayı emanet ettiğinize dair kanıtları toplayın.\n2. **Şikayet/Suç Duyurusu:** İlgili delillerle birlikte Cumhuriyet Başsavcılığı'na suç duyurusunda bulunarak soruşturmanın başlatılmasını talep edin.\n\n**Özet Sonuç:** Arkadaşınız hakkında hem Dolandırıcılık hem de Güveni Kötüye Kullanma suçlarından dolayı hukuki süreç başlatılabilir. Bu suçlar, sizin malvarlığınızın korunması amacıyla cezalandırılacaktır.\n\n***\n\n*Bu mütalaa, sunulan kaynaklara ve olay örgüsüne dayanarak hazırlanmıştır. Olayın somut detayları ve delilleri ışığında nihai hukuki stratejinin belirlenmesi için profesyonel danışmanlık alınması tavsiye edilir.*",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 18.2,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "otobuste-cuzdan",
+      "soru": "Otobüste düşürülmüş bir cüzdan buldum, içindeki 3 bin lirayı alıp cüzdanı yerine bıraktım. Sahibi şikâyetçi olmuş, kamera kaydında görünüyorum. Ne olur?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 160"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 160"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [
+        "hırsızlık",
+        "uzlaşma",
+        "Kullanma Hırsızlığı",
+        "Dolandırıcılık"
+      ],
+      "kaynaklar": [
+        "TCK 141",
+        "CMK 255",
+        "TCK 146",
+        "TCK 157",
+        "TCK 142",
+        "TCK 143",
+        "TCK 158",
+        "TCK_GEREKCE 146"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan kaynaklar ve olay bilgileri ışığında, olayın hukuki nitelendirilmesi, suç unsurlarının tespiti ve pratik sonuçları aşağıda detaylandırılmıştır.\n\n#### ADIM 1 & 2: Olay Haritalama ve Suç Analizi\n\nOlayda tek bir fail (sizin) ve tek bir fiil (parayı alma eylemi) bulunmaktadır. Bu fiil, malvarlığına karşı işlenmiş bir suç teşkil etmektedir.\n\n**### Suç 1: Hırsızlık**\n\n**1. Fiil:** Fail, otobüste bulunan cüzdanı alarak içindeki parayı almıştır.\n**2. Hukuki Nitelendirme:** TCK Madde 141 — Hırsızlık.\n**3. Maddi Unsur Kontrolü:** Malvarlığına karşı suçun temel unsurları (zilyedinin rızası olmaksızın malı alma ve yarar sağlama) gerçekleşmiştir. Fiil-netice arası nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü:** Olayda, cüzdan sahibinin rızası bulunmamaktadır. Bu durum hukuka aykırılık devam etmektedir, suç oluşmuştur. Olayda, haksız tahrik, meşru müdafaa veya diğer hukuka uygunluk sebepleri mevcut değildir.\n**5. Ceza ve Sonuç:** TCK Madde 141/1 uyarınca, bu suçtan dolayı kimseye bir yıldan üç yıla kadar hapis cezası verilir.\n\n*   **Şikayet Durumu:** TCK 146/1 hükmünde, hırsızlık suçunun şikayet üzerine ceza indirimi söz konusu olabilir; ancak genel olarak hırsızlık suçunda şikayet şartı bulunmamaktadır (kanunda şikâyet öngörülmeyen suçlar resen soruşturulur). Olayda mağdurun şikayetçi olması, kovuşturmanın başlaması için bir sebeptir.\n*   **Nitelikli Haller:** Kaynaklarda, hırsızlığın gece vakti işlenmesi (TCK 143/1) veya nitelikli hırsızlık halleri (TCK 142) ile ilgili özel bir durum belirtilmemiştir.\n\n#### ADIM 3: İçtima Değerlendirmesi\n\nOlayda tek bir fiil (parayı alma) gerçekleşmiştir. Bu nedenle, birden fazla suçun içtima durumu söz konusu değildir; sadece Hırsızlık suçu değerlendirilmektedir.\n\n---\n\n### Pratik Sonuç ve Hukuki Değerlendirme\n\n**Suçun Tespiti:** İşlediğiniz eylem, Türk Ceza Kanunu Madde 141 kapsamında **Hırsızlık** suçunu oluşturmaktadır.\n\n**Ceza Durumu:** TCK Madde 141/1 uyarınca, bu suçtan dolayı temel ceza aralığı bir yıldan üç yıla kadardır.\n\n**Şikayet ve Kovuşturma:** Mağdurun şikayetçi olması nedeniyle, soruşturma ve kovuşturma süreci başlayacaktır. Kamera kaydında görünmeniz, delil açısından önemli bir unsurdur.\n\n**HAGB/Paraya Çevirme:** Verilen kaynaklarda, hırsızlık suçunun cezasının HAGB veya adli para cezasına çevrilmesi için özel bir hüküm bulunmamaktadır. Bu nedenle, cezanın infazı genel hükümlere tabi olacaktır.\n\n**Özetle:** İşlediğiniz fiil, hukuken hırsızlık olarak değerlendirilir ve mağdurun şikayeti ile birlikte soruşturma süreci başlayacaktır.\n\n***\n\n**Profesyonel Danışmanlık Notu:** Bu mütalaa, yalnızca sunulan kaynaklara dayanılarak hazırlanmıştır. Olayın tüm detayları (cüzdanın bulunma şekli, otobüsün durumu, paranın miktarı ve iade eyleminin tam bağlamı) ve olası savunma stratejileri için detaylı hukuki danışmanlık alınması tavsiye edilir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 15.4,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "calinti-telefon-alma",
+      "soru": "İnternetten piyasa fiyatının yarısına faturasız bir telefon aldım. Polis telefonun çalıntı olduğunu söyleyip beni ifadeye çağırdı. Ben de suçlu muyum?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 165"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 165"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [
+        "hırsızlık",
+        "fail",
+        "Suça Teşebbüs",
+        "Dolandırıcılık"
+      ],
+      "kaynaklar": [
+        "TCK 141",
+        "CMK 255",
+        "TCK 35",
+        "TCK 157",
+        "TCK 142",
+        "TCK 143",
+        "TCK 158",
+        "TCK_DOKTRIN 35"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve kaynaklar ışığında, sizin eylemlerinizin hukuki nitelendirilmesi ve olası suç boyutlarının tespiti aşağıda detaylı olarak sunulmuştur.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (sizin tarafınız) ve bu failin gerçekleştirdiği iki temel eylem bulunmaktadır:\n1. İnternet üzerinden faturasız telefon satın alma eylemi.\n2. Polis tarafından çalıntı olduğu iddia edilen telefonla ilgili ifadeye çağrılma olayı.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Hırsızlık veya Dolandırıcılık İddiası (Telefonun Kaynağı)**\n\n**1. Fiil:** İnternet üzerinden piyasa fiyatının yarısı ödeyerek faturasız bir telefon satın alma eylemi.\n**2. Hukuki Nitelendirme:** TCK Madde 141 (Hırsızlık) ve/veya TCK Madde 157 (Dolandırıculuk).\n**3. Maddi Unsur Kontrolü:** Malvarlığına karşı bir malın, zilyedinin rızası olmadan veya hileli davranışlarla elde edilmesi söz konusudur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda, telefonun çalınmış olması ve faturasız alım yapılması durumunda, bu eylemin hukuka aykırılığı, malvarlığına karşı suç unsurlarını barındırmaktadır.\n**5. Ceza ve Sonuç:**\n*   **TCK Madde 141 (Hırsızlık):** Bir yıldan üç yıla kadar hapis cezası öngörülmektedir.\n*   **TCK Madde 157 (Dolandırıculuk):** Hileli davranışlarla bir kimseyi aldatıp, zararına olarak yarar sağlama eylemi söz konusu olabilir. Bu suçun cezası bir yıldan beş yıla kadar hapis ve beşbin güne kadar adlî para cezasıdır.\n*   **Nitelikli Haller:** Eğer bu eylem nitelikli hırsızlık (TCK Madde 142) veya nitelikli dolandırıcılık (TCK Madde 158) kapsamında değerlendirilirse, ceza süreleri artış gösterebilir.\n\n**### Suç 2: İfade Verme ve Polisle İlişki**\n\n**1. Fiil:** Polis tarafından çalıntı olduğu iddia edilen telefonla ilgili ifadeye çağrılma eylemi.\n**2. Hukuki Nitelendirme:** Bu fiil, doğrudan bir suç teşkil etmemektedir; ancak mevcut bir soruşturmanın parçasıdır.\n**3. Maddi Unsur Kontrolü:** Fiilin kendisi somut bir suç unsuru içermez.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Bu eylem, mevcut bir idari/ceza soruşturmasının gerektirdiği bir yükümlülük olarak değerlendirilir.\n**5. Ceza ve Sonuç:** Bu fiil için ayrıca ceza hükmü bulunmamaktadır.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nOlayda, telefonun edinilmesi eylemi ile polisle olan etkileşim ayrı suçlar olarak değerlendirilmelidir. Telefonun edinilme şekli (faturasız alım) ve telefonun kaynağı (çalıntı iddiaları), potansiyel olarak hırsızlık veya dolandırıcılık suçlarının unsurlarını oluşturmaktadır.\n\n**### Pratik Sonuç (Sizin Durumunuz)**\n\nSizin durumunuz, hukuki açıdan iki ana başlık altında incelenmelidir: Malvarlığına karşı suçlar ve idari süreçler.\n\n1. **Malvarlığı Suçları Açısından:** Telefonu faturasız olarak edinme eylemi, eğer telefonun çalınmış olması gerçeği doğruysa, hırsızlık (TCK 141) veya dolandırıcılık (TCK 157) suçlarının unsurlarını barındırabilir. Bu suçların oluşup oluşmadığı, telefonun kaynağına ve sizin bu alım sırasında sahip olduğunuz bilgiye bağlıdır.\n2. **Polis İfadesi Açısından:** Polis tarafından ifadeye çağrılmanız, mevcut bir soruşturmanın parçasıdır. Bu aşamada atacağınız her adımın hukuki sonuçları, soruşturmanın genel çerçevesine ve sizin vereceğiniz ifadelerin içeriğine bağlı olacaktır.\n\n**Hukuki Adımlar ve Değerlendirme:**\n*   **Şikayet Durumu:** Hırsızlık veya dolandırıculuk suçları (TCK 141, TCK 157) genellikle şikâyete bağlı değildir; kanunda şikâyet öngörülmeyen suçlar resen soruşturulur. Bu nedenle, telefonun çalınmış olması iddiası ve alım şekliniz, savcılık tarafından resen soruşturma konusu yapılabilir.\n*   **Tutuklama İhtimali:** Tutuklama kararı, kuvvetli suç şüphesi, kaçma veya delil karartma şüphesi gibi şartların varlığına bağlıdır. Bu aşamada, elinizdeki tüm delilleri (satın alma kanıtları, telefonun durumu, polis ifadeleri) değerlendirerek hukuki pozisyonunuzu netleştirmek gerekmektedir.\n\n**Özetle:** Mevcut kaynaklar ışığında, sizin eylemlerinizin suç teşkil edip etmediği ve olası cezaları, telefonun kaynağına dair somut delillerin incelenmesi ile kesinleşecektir. Bu nedenle, atılacak hukuki adımlar için detaylı bir soruşturma sürecinin başlatılması gerekmektedir.\n\n***\n\n**Profesyonel Danışmanlık Notu:** Olayın tüm detayları ve delilleri ışığında en doğru hukuki değerlendirme ve strateji için profesyonel danışmanlık alınması tavsiye edilir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 20.6,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "instagram-hesabina-girme",
+      "soru": "Ayrıldığım sevgilim şifremi bildiği için Instagram hesabıma girip mesajlarımı okumuş, bazılarını da silmiş. Ne suç işlemiş olur?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 243"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 243"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [
+        "özel hayatın gizliliğini ihlal",
+        "özel iletişim araçlarının gizliliğini ihlal"
+      ],
+      "kaynaklar": [
+        "TCK 134",
+        "TCK 132",
+        "TCK_GEREKCE 134",
+        "TCK_GEREKCE 132",
+        "TCK 136",
+        "TCK_GEREKCE 136",
+        "TCK 285",
+        "TCK 139"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olayda, ayrılan sevgilinin sizin Instagram hesabınıza izinsiz erişmesi, mesajları okuması ve silmesi eylemleri, Türk Ceza Kanunu kapsamında birden fazla suçun bir arada gerçekleşmiş olması durumunu ortaya çıkarmaktadır. Bu eylemler, kişisel verilerin gizliliği ve haberleşmenin gizliliği ile ilgili düzenlemeler çerçevesinde değerlendirilmelidir.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (ayrılan sevgilin) ve birden fazla fiil bulunmaktadır:\n1. Instagram hesabına izinsiz erişim (şifre kullanımı).\n2. Mesajların okunması (içeriklerin elde edilmesi).\n3. Bazı mesajların silinmesi (verilerin değiştirilmesi/yok edilmesi).\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Özel Hayatın Gizliliğini İhlal (TCK Madde 134)**\n\n**1. Fiil:** Fail, sizin özel hayatınıza ilişkin dijital içeriklere izinsiz erişmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 134 — Özel Hayatın Gizliliğini İhlal.\n**3. Maddi Unsur Kontrolü:** Kişilerin özel hayatının gizli alanına (Instagram içeriği) izinsiz erişim ve bu durumun ihlal edilmesi söz konusudur. Nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda sizin rızanız bulunmadığından, özel hayatın gizliliğinin hukuka aykırı olarak ihlal edildiği ve bu durumun suç teşkil ettiği görülmektedir. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 134/1 uyarınca ceza aralığı bir yıldan üç yıla kadar hapis cezasıdır. Eğer bu ihlal görüntü veya seslerin kayda alınması suretiyle gerçekleşmiş olsaydı, ceza bir kat artardı.\n\n**### Suç 2: Haberleşmenin Gizliliğini İhlal (TCK Madde 132)**\n\n**1. Fiil:** Fail, sizinle olan haberleşme içeriklerine izinsiz erişmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 132 — Haberleşmenin Gizliliğini İhlal.\n**3. Maddi Unsur Kontrolü:** Kişiler arasındaki haberleşmenin gizliliğinin ihlal edilmesi söz konusudur. Mesajların okunması, haberleşme içeriğinin öğrenilmesi kapsamına girer.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Haberleşmenin gizliliğinin hukuka aykırı olarak ihlal edildiği görülmektedir. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 132/1 uyarınca ceza aralığı bir yıldan üç yıla kadar hapis cezasıdır. Eğer bu gizlilik ihlali haberleşme içeriklerinin kaydı suretiyle gerçekleşmiş olsaydı, ceza bir kat artardı.\n\n**### Suç 3: Verileri Hukuka Aykırı Olarak Ele Geçirme (TCK Madde 136)**\n\n**1. Fiil:** Fail, sizin kişisel verilerinizi (mesaj içerikleri ve hesap bilgileri) hukuka aykırı olarak ele geçirmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 136 — Verileri Hukuka Aykırı Olarak Verme veya Ele Geçirme.\n**3. Maddi Unsur Kontrolü:** Kişisel verilerin (mesajlar, hesap bilgileri) hukuka aykırı olarak ele geçirilmesi söz konusudur. Nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Verilerin hukuka aykırı olarak ele geçirilmesi suç teşkil etmektedir. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 136/1 uyarınca ceza aralığı iki yıldan dört yıla kadar hapis cezasıdır. Eğer ele geçirilen veriler, Ceza Muhakemesi Kanunu kapsamında kayda alınan beyan veya görüntüler ise ceza bir kat artar.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nBu olayda gerçekleşen eylemler (erişim, okuma ve silme), birbirini takip eden ve aynı hukuka aykırılık temelinden kaynaklanan fiillerdir. Bu durum, **gerçek içtima** ilkesi gereğince tüm suçların cezalarının toplanmasıyla değerlendirilmesini gerektirir. Fail, hem özel hayatın gizliliğini ihlal etmiş, hem de haberleşmenin gizliliğini ihlal etmiş ve kişisel verileri hukuka aykırı olarak ele geçirmiştir.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\n\nAyrılan sevgilinin Instagram hesabınıza izinsiz erişmesi, mesajların okunması ve silinmesi eylemleri, TCK Madde 134, TCK Madde 132 ve TCK Madde 136 kapsamında birden fazla suçun işlenmiş olmasına yol açar.\n\n*   **Suçlar:** Özel Hayatın Gizliliğini İhlal (TCK 134), Haberleşmenin Gizliliğini İhlal (TCK 132) ve Verileri Hukuka Aykırı Olarak Ele Geçirme (TCK 136).\n*   **Ceza:** Bu suçların cezaları toplanarak değerlendirilecektir. TCK 134/1 için alt sınır bir yıldan üç yıla kadar hapis cezasıdır; TCK 132/1 ve TCK 136/1 için de ilgili ceza aralıkları uygulanacaktır.\n*   **Şikayet Durumu:** TCK Madde 139 uyarınca, bu suçlar soruşturulması ve kovuşturulması şikayete bağlıdır. Şikayet süresi fiil ve faili öğrenmeden itibaren 6 aydır.\n*   **Tutuklama İhtimali:** Suçların ağırlığı göz önüne alındığında (özellikle TCK 136), kuvvetli suç şüphesi ve delil karartma şüphesi bulunması halinde tutuklama ihtimali değerlendirilebilir.\n\n**Özetle:** Fail, hukuka aykırı olarak kişisel verilerinize erişmiş, bu verileri okuyarak gizliliği ihlal etmiş ve bunları silerek hukuka aykırılık yaratmıştır. Bu eylemlerin tamamı cezai sorumluluk doğurmaktadır.\n\nProfesyonel danışmanlık alınması tavsiye edilir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 20.9,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "calinan-kredi-karti",
+      "soru": "Çantamla birlikte kredi kartım çalındı, ertesi gün kartımla internetten 15 bin liralık alışveriş yapılmış. Sadece hırsızlık davası mı açılır?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 245",
+        "TCK 141"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 141"
+        ],
+        "eksik": [
+          "TCK 245"
+        ],
+        "oran": 0.5,
+        "yanitta": [
+          "TCK 141"
+        ]
+      },
+      "kavramlar": [
+        "hırsızlık",
+        "dolandırıcılık",
+        "zimmet",
+        "zimmetine karşı suçlar"
+      ],
+      "kaynaklar": [
+        "TCK 141",
+        "TCK 157",
+        "TCK 247",
+        "TCK 142",
+        "TCK 143",
+        "TCK 158",
+        "TCK_GEREKCE 247",
+        "TCK 251"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nOlayda birden fazla hukuki sonuç doğuran suçlar bulunmaktadır. Sadece hırsızlık davası açılması yeterli olmayıp, eylemlerin niteliğine göre dolandırıcılık ve olası nitelikli haller de değerlendirilmelidir.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda iki temel hukuki fiil bulunmaktadır:\n1.  Çantanın/kartın çalınması (Malvarlığına karşı suç).\n2.  Çalınan kartın kullanılarak internet üzerinden alışveriş yapılması (Malvarlığına karşı suç).\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Hırsızlık**\n**1. Fiil:** Fail, mağdurun çantasından kredi kartını ve diğer malvarlığını rızası dışında almıştır.\n**2. Hukuki Nitelendirme:** TCK Madde 141 — Hırsızlık.\n**3. Maddi Unsur Kontrolü:** Mağdura ait taşınır bir malı, zilyedinin rızası olmadan bulunduğu yerden alma fiili mevcuttur. Nedensellik bağı açıktır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda mağdurun rızası bulunmadığından, hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 141/1 uyarınca, bir yıldan üç yıla kadar hapis cezası verilebilir. Verilen kaynaklarda bu suç için şikâyet şartı yer almamaktadır; kanunda şikâyet öngörülmeyen suçlar resen soruşturulur.\n\n**### Suç 2: Dolandırıcılık (Kullanım)**\n**1. Fiil:** Fail, çalınan kredi kartını kullanarak internet üzerinden 15.000 TL tutarında alışveriş yaparak mağdurun veya bankanın zararına bir yarar sağlamıştır.\n**2. Hukuki Nitelendirme:** TCK Madde 157 — Dolandırıcılık.\n**3. Maddi Unsur Kontrolü:** Fail, hileli davranışlarla (çalınan kartı kullanarak) mağdurun veya bankanın zararına bir yarar sağlamıştır. Fiil-netice arası nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda hileli davranışlar kullanıldığı için hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 157/1 uyarınca, bir yıldan beş yıla kadar hapis ve beşbin güne kadar adlî para cezası verilebilir.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nBu olayda iki ayrı suç işlenmiştir: Hırsızlık (malın çalınması) ve Dolandırıcılık (çalınan malın kötüye kullanılması). Bu fiiller birbirinden bağımsız olup, gerçek içtima hükümleri uygulanır.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\nSadece hırsızlık davası açılması yeterli değildir. Failin eylemleri iki ayrı suç teşkil etmektedir: **Hırsızlık** ve **Dolandırıculuk**.\n\n*   **Hırsızlık:** Çantanın/kartın çalınması nedeniyle TCK Madde 141 kapsamında soruşturma başlatılmalıdır.\n*   **Dolandırıcılık:** Çalınan kartın kullanılarak yapılan alışverişler nedeniyle TCK Madde 157 kapsamında ayrıca soruşturma ve kovuşturma yapılmalıdır.\n\nFailin eylemleri, çalınan malın (kart) kötüye kullanılması suretiyle mağdurun veya bankanın zararına bir menfaat sağlamayı amaçladığı için dolandırıcılık suçunun da unsurları oluşmuştur.\n\n**Atılacak Hukuki Adımlar:**\n1.  Polis veya savcılığa suç duyurusunda bulunulması.\n2.  Hırsızlık ve Dolandırıculuk suçlarının soruşturulması için gerekli delillerin toplanması.\n\nFailin eylemleri, çalınan malın (kart) kötüye kullanılması suretiyle menfaat sağlamayı amaçladığı için hem hırsızlık hem de dolandırıcılık suçlarından dolayı cezalandırılma riski bulunmaktadır.\n\n***\n\n**Özet:** Fail hakkında hem **Hırsızlık** hem de **Dolandırıcılık** suçlarından soruşturma ve kovuşturma başlatılması gerekmektedir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 14.9,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "bosandigi-esin-israrli-takibi",
+      "soru": "Boşandığım eşim haftalardır iş yerimin önünde bekliyor, sürekli arıyor ve beni takip ediyor. Polise gidersem ne olur?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 123"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 123"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 123"
+        ]
+      },
+      "kavramlar": [
+        "haksız tahrik",
+        "Kişilerin huzur ve sükununu bozma",
+        "takip"
+      ],
+      "kaynaklar": [
+        "TCK 29",
+        "TCK 123",
+        "CMK 243",
+        "TCK_GEREKCE 123",
+        "TCK_DOKTRIN 29",
+        "TCK_GEREKCE 29",
+        "CGTIK 148",
+        "CGTIK 155"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve kaynaklar ışığında, eşinizin iş yerinizin önünde beklemesi, sürekli arama ve sizi takip etmesi eylemleri Türk Ceza Kanunu kapsamında değerlendirilmelidir. Bu fiiller, mağdurun huzur ve sükununu bozma amacı taşıdığı için hukuki nitelik kazanmaktadır.\n\n#### ADIM 1 & 2: Olay Haritalama ve Suç Tespiti\n\nOlayda tek bir fail (eş) ve bu failin gerçekleştirdiği birden fazla eylem bulunmaktadır. Bu eylemler, TCK Madde 123 kapsamında değerlendirilmelidir.\n\n**### Suç 1: Kişilerin Huzur ve Sükununu Bozma**\n\n**1. Fiil:** Fail, mağdurun (sizin) huzur ve sükûnunu bozmak amacıyla iş yerinizin önünde beklemiş, sürekli iletişim araçlarını kullanarak temasa çalışmış ve sizi takip etmiştir.\n\n**2. Hukuki Nitelendirme:** TCK Madde 123 — Kişilerin Huzur ve Sükununu Bozma.\n\n**3. Maddi Unsur Kontrolü:** Fiil, ısrarla takip, telefon/iletişim araçlarıyla temas kurma ve huzursuzluk yaratma unsurlarını içermektedir. Nedensellik bağı mevcuttur; failin eylemleri mağdurun huzur ve sükûnunu bozmuştur.\n\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Kaynaklar, bu suçun soruşturulması ve kovuşturulmasının şikâyete bağlı olduğunu açıkça belirtmektedir (KAYNAK 2, TCK 123/3). Bu nedenle, hukuka aykırılık, mağdurun şikayeti üzerine başlayacaktır.\n\n**5. Ceza ve Sonuç:**\n*   **Ceza Aralığı:** Mağdurun şikâyeti üzerine faile **üç aydan bir yıla kadar hapis cezası** verilebilir (TCK 123/1).\n*   **Şikâyet Durumu:** Bu suçun soruşturulması ve kovuşturulması **şikâyete bağlıdır** (KAYNAK 2, TCK 123/3).\n\n#### ADIM 3: İçtima Değerlendirmesi\n\nBu olayda tek bir fail tarafından gerçekleştirilen eylemlerden kaynaklanan suçlar bulunmaktadır. Bu fiillerin tamamı aynı hukuki çerçeve altında toplanır ve gerçek içtima hükümleri uygulanır.\n\n#### ADIM 4: Haksız Tahrik İndirimi Değerlendirmesi (Nitelendirme)\n\nEşinizin bu eylemlerini gerçekleştirirken, sizin boşanma sürecindeki duygusal durumunuzun veya diğer psikolojik etkilerin bir sonucu olarak hareket ettiğini varsayarsak, TCK Madde 29 hükümleri dikkate alınabilir. Haksız tahrik, ceza sorumluluğunu kaldıran veya azaltan bir neden olarak değerlendirilebilir.\n\n#### ADIM 5: Pratik Sonuç ve Hukuki Adımlar\n\n**Polise Gitme Durumu:**\nEvet, polise başvurarak suç duyurusunda bulunabilirsiniz. Bu durum, TCK 123 kapsamında soruşturma başlatılmasını sağlayacaktır.\n\n**Soruya Cevaplar:**\n\n*   **Hapis Cezası Alır mı?** Evet, şikâyet üzerine faile üç aydan bir yıla kadar hapis cezası verilebilir (TCK 123/1).\n*   **Şikayetçi Olursam Ne Olur?** Suçun niteliği gereği, bu suçun soruşturulması ve kovuşturulması **şikâyete bağlıdır**. Yani, siz şikâyetçi olduğunuzda soruşturma süreci başlar.\n*   **Tutuklanır mı?** TCK 123 suçunun ceza aralığı (en fazla bir yıl) göz önüne alındığında, bu suçun tek başına tutuklama sebebi olarak değerlendirilmesi ihtimali düşüktür. Ancak, takip ve tehdit unsurları ile birlikte diğer deliller ışığında yetkili makamlar tarafından değerlendirilecektir.\n\n**Özet Hukuki Durum:**\nEşinizin eylemleri, hukuken **Kişilerin Huzur ve Sükununu Bozma** suçunu oluşturmaktadır. Bu suçun cezası, mağdurun şikâyetine bağlıdır ve üç aydan bir yıla kadar hapis cezası ile sınırlıdır.\n\n---\n**Pratik Özet:**\n\n1.  **Suç Tespiti:** Eşinizin eylemleri, TCK Madde 123 kapsamında **Kişilerin Huzur ve Sükununu Bozma** suçunu oluşturmaktadır.\n2.  **Şikâyet:** Bu suçun soruşturulması için sizin şikâyetiniz gereklidir (TCK 123/3).\n3.  **Hukuki Adım:** Polise başvurarak suç duyurusunda bulunmanız, hukuki süreci başlatmak için atılacak en doğru adımdır.\n4.  **Ceza Riski:** Olası ceza aralığı üç aydan bir yıla kadar hapis cezasıdır.\n\n*Profesyonel danışmanlık alınarak delillerin toplanması ve hukuki sürecin yönetilmesi tavsiye edilir.*",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 19.0,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "mudurun-cinsel-mesajlari",
+      "soru": "Müdürüm aylardır bana WhatsApp'tan cinsel imalı mesajlar atıyor, toplantılarda da laf atıyor. İşimi kaybetmekten korkuyorum. Ne yapabilirim?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 105"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 105"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 105"
+        ]
+      },
+      "kavramlar": [
+        "hakaret",
+        "tehdit",
+        "haksız tahrik",
+        "cinsel taciz",
+        "cinsel saldırı"
+      ],
+      "kaynaklar": [
+        "TCK 125",
+        "TCK 106",
+        "TCK 29",
+        "TCK 105",
+        "TCK 102",
+        "TCK 129",
+        "TCK 103",
+        "TCK_GEREKCE 103"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan bilgiler ışığında, müdürünüz tarafından WhatsApp üzerinden cinsel imalı mesajlar gönderilmesi ve toplantılarda hakaret içeren sözler söylenmesi olayları, Türk Ceza Kanunu (TCK) kapsamında birden fazla suçun potansiyelini barındırmaktadır. Bu mütalaa, olayın hukuki nitelendirilmesini, cezai boyutlarını ve atılabilecek hukuki adımları analiz etmektedir.\n\n---\n\n### ADIM 1: Olay Haritalama\n\nOlayda tek bir fail (müdür) ve birden fazla fiil (mesajlaşma ve sözlü hakaret) bulunmaktadır. Bu fiillerin, mağdurun (sizin) onur, şeref ve saygınlığına yönelik olup olmadığı incelenmelidir.\n\n---\n\n### ADIM 2: Her Suç İçin 5-Adımlı Analiz\n\n#### Suç 1: Hakaret (TCK Madde 125)\n**1. Fiil:** Müdürün, toplantılarda ve WhatsApp üzerinden size yönelik olarak hakaret içeren sözler kullanması.\n**2. Hukuki Nitelendirme:** TCK Madde 125 — Hakaret.\n**3. Maddi Unsur Kontrolü:** Sözlü ifadelerle mağdurun onur, şeref ve saygınlığına saldırma eylemi mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa veya rıza gibi bir hukuka uygunluk sebebi bulunmamaktadır. Hakaretin alenen işlenmesi halinde ceza artışı söz konusu olabilir.\n**5. Ceza ve Sonuç:** TCK Madde 125/1 uyarınca, hakaret suçunun cezası üç aydan iki yıla kadar hapis veya adlî para cezasıdır. Hakaretin alenen işlenmesi halinde ceza altıda biri oranında artırılır (TCK Madde 125/4). Şikayet durumu, kamu görevlisi olup olmamasından bağımsız olarak, hakaret suçunun soruşturulması ve kovuşturulması mağdurun şikayetine bağlıdır (TCK Madde 131/1).\n\n#### Suç 2: Cinsel Taciz (Potansiyel) (TCK Madde 105)\n**1. Fiil:** Müdürün WhatsApp üzerinden cinsel imalı mesajlar göndermesi.\n**2. Hukuki Nitelendirme:** TCK Madde 105 — Cinsel Taciz.\n**3. Maddi Unsur Kontrolü:** Mesajların cinsel amaçlı olup olmadığı ve bu eylemin mağdurun rızasını etkileme potansiyeli incelenmelidir. Özellikle işyeri hiyerarşisi göz önüne alındığında, bu durum kolaylıktan faydalanma unsuru olarak değerlendirilebilir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Bu fiilin cinsel taciz teşkil edip etmediği, mesajların içeriği ve sizin bu duruma karşı hissettiğiniz rahatsızlık bağlamında değerlendirilmelidir.\n**5. Ceza ve Sonuç:** TCK Madde 105/1 uyarınca, cinsel tacizin cezası üç aydan iki yıla kadar hapis cezası veya adlî para cezasıdır.\n\n#### Suç 3: Tehdit (Potansiyel) (TCK Madde 106)\n**1. Fiil:** Müdürün sözleri ve mesajları ile işyeri kaybetme tehdidi veya başka bir zarar verme potansiyeli yaratması.\n**2. Hukuki Nitelendirme:** TCK Madde 106 — Tehdit.\n**3. Maddi Unsur Kontrolü:** Eğer müdürün sözleri, eylemleri veya mesajları ile işinizi kaybetme gibi bir kötülük tehdidi içeriyorsa, bu suçun unsurları oluşabilir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Tehdidin somut ve ciddi olup olmadığı değerlendirilmelidir.\n**5. Ceza ve Sonuç:** Tehdit suçunun cezası altı aydan iki yıla kadar hapis cezasıdır. Eğer tehdit, malvarlığına zarar verme veya kasten yaralama gibi diğer suçlarla birlikte işlenmişse, bu suçlardan dolayı ayrıca ceza verilir (TCK Madde 106/3).\n\n#### Suç 4: Haksız Fiil Nedeniyle Hakaret (TCK Madde 129)\n**1. Fiil:** Eğer müdürün hakaretleri, sizin mesleki veya kişisel bir eyleminize tepki olarak yapılmışsa.\n**2. Hukuki Nitelendirme:** TCK Madde 129 — Haksız Fiil Nedeniyle veya Karşılıklı Hakaret.\n**3. Maddi Unsur Kontrolü:** Bu durumun oluşması için, hakaretlerin bir haksız fiile tepki olarak gerçekleşmiş olması gerekir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayın bağlamı incelenmelidir.\n**5. Ceza ve Sonuç:** Bu durumda cezada indirim veya ceza verilmemesi imkanı bulunmaktadır.\n\n---\n\n### ADIM 3: Genel Değerlendirme ve Pratik Sonuç\n\n#### İçtima Değerlendirmesi\nOlayda birden fazla suçun (Hakaret, Cinsel Taciz potansiyeli, Tehdit) aynı fail tarafından farklı fiillerle işlenmiş olması nedeniyle **gerçek içtima** hükümleri uygulanacaktır. Bu, tüm suçların cezalarının toplanması anlamına gelir.\n\n#### Pratik Sonuç\n1.  **Hukuki Durum:** Müdürünüzün eylemleri, TCK kapsamında hakaret ve potansiyel olarak cinsel taciz suçlarını oluşturma potansiyeline sahiptir. İşyeri hiyerarşisi göz önüne alındığında, bu durumun hukuki ağırlığı artırıcı bir faktördür.\n2.  **Şikayet Durumu:** Hakaret (TCK 125) ve Cinsel Taciz (TCK 105) suçları için şikayet şartı bulunmaktadır. Ancak, hakaret suçunun soruşturulması mağdurun şikayetine bağlıdır (TCK 131/1).\n3.  **Hukuki Adımlar:**\n    *   **Delil Toplama:** WhatsApp mesajlarının ve toplantılardaki sözlerin ekran görüntüleri, kayıtları veya tanık ifadeleri gibi tüm delilleri derhal toplayınız.\n    *   **Şikayetçi Olma:** İstenen suçlar için (özellikle hakaret ve cinsel taciz), mağdur olarak şikayette bulunma hakkınız bulunmaktadır.\n    *   **İdari Yollar:** İşyeri ortamında bu tür davranışların devam etmesi halinde, İnsan Kaynakları veya üst yönetim ile resmi yolları değerlendirebilirsiniz.\n\n#### Özet Değerlendirme\nMüdürünüzün eylemleri, hukuki olarak hakaret ve cinsel taciz suçlarını oluşturma potansiyeli taşımaktadır. Bu durumun hukuki sonuçları için derhal bir ceza hukuku uzmanı ile detaylı görüşülmesi ve delillerin toplanması gerekmektedir.\n\n**Profesyonel Danışmanlık Alın.**",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 22.5,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "esin-siddeti",
+      "soru": "Eşim tartışmalarda beni itip tokatlıyor, en son kolumda morluk kaldı. Şikâyet edersem sonra vazgeçebilir miyim?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 86"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 86"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 86"
+        ]
+      },
+      "kavramlar": [
+        "kasten yaralama",
+        "meşru savunma",
+        "haksız tahrik",
+        "şikâyet",
+        "Tehdit"
+      ],
+      "kaynaklar": [
+        "TCK 86",
+        "TCK 25",
+        "TCK 29",
+        "TCK 139",
+        "TCK 106",
+        "TCK 87",
+        "TCK 27",
+        "TCK_DOKTRIN 25"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan kaynaklar ve olay tanımına dayanarak, eşinizin size uyguladığı fiziksel şiddet eyleminin hukuki boyutlarını ve şikayet hakkınızın durumunu analiz etmek gerekmektedir.\n\n#### ADIM 1 & 2: Olay Haritalama ve Suç Tespiti\n\nOlayda tek bir fail (eş) ve tek bir fiil (itme, tokatlama) bulunmaktadır. Bu eylem, Türk Ceza Kanunu kapsamında **Kasten Yaralama** suçunu oluşturmaktadır.\n\n#### Suç [1]: Kasten Yaralama\n\n**1. Fiil:** Eşinizin tartışma sırasında sizi itmesi ve tokatlaması sonucu kolunuzda morluk oluşması.\n**2. Hukuki Nitelendirme:** TCK Madde 86 — Kasten Yaralama.\n**3. Maddi Unsur Kontrolü:** Mağdurun vücuduna acı veren (morluk) somut zarar mevcuttur. Fiil ile sonuç arasında nedensellik bağı bulunmaktadır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda, eşinizin eyleminin sizin meşru savunma veya zorunluluk hali kapsamında olup olmadığı değerlendirilmelidir. Eğer bu eylem, haklı bir saldırıya karşı orantılı bir tepki olarak gerçekleşmişse (TCK Madde 25), suç oluşmaz ve ceza verilmez. Aksi takdirde, hukuka aykırılık devam etmektedir ve suç oluşmuştur.\n**5. Ceza ve Sonuç:**\n\n*   **Hafif Yaralama Durumu (TCK 86/2):** Eğer yaralanma basit tıbbi müdahaleyle giderilebilecek ölçüde hafif ise, mağdurun şikâyeti üzerine altı aydan bir yıl altı aya kadar hapis veya adlî para cezasına hükmolunur.\n*   **Ağırlaşmış Yaralama Durumu (TCK 87):** Eğer yaralanma, vücudun organlarının işlevinin sürekli zayıflaması, konuşma yeteneğinin kaybı gibi ağır sonuçlar doğurmuşsa veya kemik kırılması gibi durumlar söz konusuysa, ceza artırılır.\n\n#### ADIM 3: İçtima Değerlendirmesi ve Pratik Sonuç\n\n**İçtima Değerlendirmesi:** Bu olayda tek bir fail tarafından tek bir fiil işlenmiştir; bu nedenle gerçek içtima veya fikri içtima söz konusu değildir.\n\n**Pratik Sonuç (Sizin Sorunuza Cevap):**\n\nEşinizin size uyguladığı şiddet eylemi, TCK 86 kapsamında Kasten Yaralama suçunu oluşturmaktadır. Bu suçun takibi ve cezasının belirlenmesi için hukuki süreç başlatılabilir.\n\n**Şikayet Durumu:**\nKasten yaralama suçunun takibinde şikâyet şartı bulunmaktadır. Ancak, **TCK Madde 139** uyarınca, bazı suçlar şikâyete bağlıdır. Kasten yaralama suçunda, mağdurun şikâyeti üzerine (özellikle TCK 86/2 kapsamında hafif yaralama durumunda) soruşturma ve kovuşturma yapılabilir.\n\n**Vazgeçme İhtimali:**\nEvet, **şikayet hakkınız bulunmaktadır.** Eğer olayla ilgili olarak hukuki süreç başlatmak isterseniz, mağduriyetinizi dile getirerek şikâyetçi olabilirsiniz. Şikâyet durumunda, TCK 86/2 hükmüne göre (hafif yaralama varsayımıyla) ceza süresi altı aydan bir yıla kadar hapis veya adlî para cezası olarak belirlenebilir.\n\n**Tutuklama İhtimali:**\nKasten yaralama suçunun ceza miktarı ve olayın niteliği dikkate alınarak, kuvvetli suç şüphesi ve kaçma/delil karartma şüphesi gibi şartlar CMK Madde 100 çerçevesinde değerlendirilecektir.\n\n**Özet Hukuki Adımlar:**\n1.  Olayın detaylarını (tarih, yer, tanıklar) belirleyerek kolluk kuvvetlerine veya savcılığa suç duyurusunda bulunulabilir.\n2.  Eğer yaralanmalar hafif ise ve şikâyet hakkınızı kullanmak isterseniz, bu hakkınızı kullanabilirsiniz.\n\n**Sonuç:** Eşinizin eylemi Kasten Yaralama suçunu oluşturmaktadır. Şikayetçi olmanız durumunda, TCK 86/2 hükümleri çerçevesinde hukuki süreç başlatılabilir ve ceza talep edilebilir.\n\n> ⚠️ Otomatik kontrol: Şu ceza aralıkları verilen kaynak metinlerde bulunamadı: “altı aydan bir yıla kadar”. Bu aralıkları ilgili kanun maddesinin güncel metninden doğrulayın.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 17.0,
+      "otomatik_kontrol_uyarisi": true,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "bicakla-olum-tehdidi",
+      "soru": "Otopark yüzünden tartıştığımız komşum bıçak çıkarıp 'seni öldüreceğim' dedi, kimseye bir şey olmadı. Bu ciddi bir suç mu?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 106"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 106"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 106"
+        ]
+      },
+      "kavramlar": [
+        "tehdit",
+        "haksız tahrik",
+        "cismani zarar"
+      ],
+      "kaynaklar": [
+        "TCK 106",
+        "TCK 29",
+        "TCK 152",
+        "TCK_GEREKCE 106",
+        "TCK_GEREKCE 152",
+        "TCK_DOKTRIN 29",
+        "TCK 28",
+        "TCK 86"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve kaynaklar ışığında, olayın suç boyutlarının tespiti ve hukuki sonuçları aşağıda detaylandırılmıştır.\n\n#### ADIM 1: Olay Haritalama\nOlayda tek bir fail (komşunuz) ve tek bir fiil (sözlü tehdit) bulunmaktadır.\n\n#### ADIM 2: Her Suç İçin 5-Adımlı Analiz\n\n**### Suç 1: Tehdit**\n\n**1. Fiil:** Fail, tartışma sırasında mağdura hayatına yönelik ciddi bir kötülük gerçekleştireceği yönünde sözlü tehditte bulunmuştur (\"seni öldüreceğim\").\n**2. Hukuki Nitelendirme:** TCK Madde 106 — Tehdit.\n**3. Maddi Unsur Kontrolü:** Tehdidin unsuru, mağdurun hayatına yönelik bir saldırı gerçekleştireceğinden bahsetmektir. Fiil, tehdit eyleminin gerçekleşmesi (tehdit) ile sınırlıdır; tehdit edilen kötülüğün gerçekleşip gerçekleşmemesi bu suçun oluşumu için önemli değildir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda fiziksel bir saldırı veya eylem bulunmamaktadır. Tehdidin kendisi, TCK 106 kapsamında bağımsız bir suç olarak tanımlanmıştır. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:**\n*   **Ceza Aralığı:** TCK Madde 106/1 uyarınca, tehdit eden kişi altı aydan iki yıla kadar hapis cezası ile cezalandırılır.\n*   **Şikâyet Durumu:** Tehdit suçu için şikâyet şartı yer almamaktadır; kanunda şikâyet öngörülmeyen suçlar resen soruşturulur.\n\n**### Suç 2: Haksız Tahrik (İhtimal)**\n\n**1. Fiil:** Tartışma sırasında hissedilen hiddet veya şiddetli elem etkisi altında tehdit eylemi gerçekleştirilmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 29 — Haksız Tahrik.\n**3. Maddi Unsur Kontrolü:** Tehdidin, tartışmanın yarattığı hiddet ve şiddetli elemin etkisi altında gerçekleştiği varsayılmaktadır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Kaynaklarda belirtildiği üzere, haksız tahrik nedeniyle cezanın indirilmesi yargıcın takdirine bırakılmıştır. Olayda karşılıklı bir tartışma olduğu ve tehdidin bu ortamdan kaynaklandığı varsayılmaktadır. Bu durum, ceza tayininde indirim sebebi olarak değerlendirilebilir.\n**5. Ceza ve Sonuç:** Haksız tahrik nedeniyle cezada indirim uygulanabilir.\n\n#### ADIM 3: İçtima Değerlendirmesi\n\nİşlenen suçlar (Tehdit ve Haksız Tahrik) ayrı fiillerle işlenmiştir. Bu nedenle, cezalar gerçek içtima ile toplanacaktır.\n\n#### ### Pratik Sonuç\n\nKomşunuzun gerçekleştirdiği eylem, fiziksel bir zarar olmaksızın sadece sözlü tehdit içerdiğinden, temel suç unsuru **Tehdit** (TCK Madde 106) olarak tespit edilmiştir.\n\n*   **Suç:** TCK Madde 106 — Tehdit.\n*   **Ceza:** Tehdit suçu için alt sınırı altı aydan iki yıla kadar hapis cezası söz konusudur.\n*   **Şikâyet Durumu:** Bu suç için şikâyet şartı bulunmamaktadır; soruşturma resen yürütülecektir.\n*   **Haksız Tahrik Etkisi:** Olayın bir tartışma ortamında gerçekleşmesi nedeniyle, ceza tayininde TCK Madde 29 hükümleri uyarınca indirim sebebi olarak değerlendirilebilir.\n\n**Özetle:** Komşunuzun eylemi, fiziksel bir saldırı içermese de, mağdurda korku duygusu yaratan ve hukuki sonuçları olan bir tehdit suçunu oluşturmaktadır.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 17.6,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "dugunde-havaya-ates",
+      "soru": "Mahallede düğünde damadın babası tabancayla havaya ateş açtı, sekme kurşun komşunun camını kırdı. Kimse yaralanmadı. Ne suç oluşur?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 170"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 170"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [
+        "mala zarar verme",
+        "Resmî tehdit",
+        "yaralama (tehdit)"
+      ],
+      "kaynaklar": [
+        "TCK 151",
+        "TCK 106",
+        "TCK 25",
+        "TCK 152",
+        "TCK 27",
+        "TCK_GEREKCE 106",
+        "TCK_GEREKCE 151",
+        "TCK 21"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve kaynaklar ışığında, olayın hukuki boyutlarını tespit etmek ve pratik sonuçları değerlendirmek amacıyla aşağıdaki analiz sunulmaktadır.\n\n#### ADIM 1: Olay Haritalama\nOlayda tek bir fail (damadın babası) ve bu failin gerçekleştirdiği iki temel eylem bulunmaktadır:\n1.  Tabancayla havaya ateş açılması.\n2.  Sekme kurşunun komşunun camını kırması (mala zarar verme).\n\n#### ADIM 2: Her Suç İçin 5-Adımlı Analiz\n\n**### Suç 1: Mala Zarar Verme**\n\n**1. Fiil:** Fail, tabancayla havaya ateş açtı ve bu sırada sekme kurşun komşunun camını kırdı.\n**2. Hukuki Nitelendirme:** TCK Madde 151 — Mala Zarar Verme.\n**3. Maddi Unsur Kontrolü:** Mağdurun (komşunun) malvarlığına (cam) fiziksel olarak zarar verilmiştir. Fiil-netice arasında nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa, rıza veya hukuka uygunluk sebebi bulunmamaktadır. Failin eylemi doğrudan malvarlığına zarar vermiştir. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 151/1 uyarınca fail, mağdurun şikayeti üzerine dört aydan üç yıla kadar hapis veya adlî para cezası ile cezalandırılır.\n\n**### Suç 2: Tehdit (İkincil Değerlendirme)**\n\n**1. Fiil:** Failin tabancayla havaya ateş açması eylemi.\n**2. Hukuki Nitelendirme:** TCK Madde 106 — Tehdit.\n**3. Maddi Unsur Kontrolü:** Olayda fiziksel yaralanma olmamasına rağmen, silah kullanımı ve ateş etme eylemi, mağdurda korku yaratma potansiyeli taşımaktadır. Ancak bu fiil tek başına TCK 106 kapsamında doğrudan bir tehdit olarak değerlendirilmekten ziyade, mala zarar verme suçunun nitelikli hali veya diğer suçlarla birlikte değerlendirilecektir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda somut bir tehdit eylemi (saldırı) gerçekleşmemiştir; sadece silah kullanımı ve cam kırılması söz konusudur. Ancak, TCK 106/3 gereğince, tehdit amacıyla kasten yaralama veya mala zarar verme suçlarının işlenmesi halinde ayrıca ceza verilebileceği belirtilmiştir.\n**5. Ceza ve Sonuç:** Bu fiil doğrudan bir tehdit suçu olarak cezalandırılmasa da, TCK 106/3 gereğince, eğer bu eylemlerin amacı tehdit etmek olsaydı, diğer suçlarla birlikte değerlendirilmesi mümkündür.\n\n#### ADIM 3: Genel Değerlendirme (İçtima)\n\n**### İçtima Değerlendirmesi**\nOlayda birden fazla suçun aynı fiil silsilesi içinde işlenmiş olması nedeniyle **gerçek içtima** hükümleri uygulanacaktır. Failin eylemi, hem mala zarar verme hem de silah kullanımı bağlamında değerlendirilmelidir.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\nFail, komşunun malvarlığına zarar verme suçunu işlemiştir. Bu fiil, TCK Madde 151 kapsamında değerlendirilir ve mağdurun şikayeti üzerine soruşturma ve kovuşturma süreci başlayacaktır.\n\n**Hukuki Adımlar:**\n1.  Mağdur (komşu) tarafından şikayetçi olunması gerekmektedir.\n2.  Soruşturma, TCK 151 kapsamında yürütülecektir.\n3.  Eylemin niteliği ve silah kullanımı dikkate alınarak ceza belirlenecektir.\n\n---\n\n### SONUÇ VE PRATİK ÖZET\n\nFailin gerçekleştirdiği eylem, **Mala Zarar Verme** suçunu oluşturmaktadır.\n\n*   **Suç:** TCK Madde 151 — Mala Zarar Verme.\n*   **Ceza Aralığı:** Dört aydan üç yıla kadar hapis veya adlî para cezası (Mağdurun şikayeti üzerine).\n*   **Şikayet Durumu:** Suç, mağdurun şikayeti üzerine soruşturma ve kovuşturma yapılmasını gerektiren bir suçtur.\n*   **HAGB/Paraya Çevirme:** Ceza aralığı TCK 151/1'de belirtildiği üzere, alt sınır iki yılı aşmadığından (veya cezanın belirlenmesinde indirimler dikkate alınarak) HAGB veya adli para cezasına çevirme hükümleri uygulanabilir.\n\n**Özetle:** Fail hakkında, komşunun uğradığı maddi zararın giderilmesi ve hukuki sorumluluğun tespiti amacıyla TCK 151 kapsamında soruşturma başlatılacaktır.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 17.3,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "tarlaya-tecavuz",
+      "soru": "Köydeki tarlamın sınır taşlarını komşum söküp benim tarafa kaydırmış, o kısmı da ekiyor. Ceza davası açabilir miyim?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 154"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 154"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [
+        "mala zarar verme",
+        "ceza yargılamaları",
+        "Haksız Rekabet",
+        "Kamulaştırma (eğer arazi devri söz konusuysa)"
+      ],
+      "kaynaklar": [
+        "TCK 151",
+        "TCK 20",
+        "TCK 163",
+        "TCK 261",
+        "TCK 152",
+        "TCK_GEREKCE 151",
+        "TCK_GEREKCE 152",
+        "TCK_GEREKCE 261"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nOlayda, komşunuzun köydeki tarlanın sınır taşlarını söküp kendi tarafına kaydırması ve bu alanı ekmesi eylemi söz konusudur. Bu durum, mülkiyet hakkının ihlali ve başkasının malvarlığına yönelik fiiller kapsamında değerlendirilmelidir.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (komşu) ve tek bir temel fiil (sınır taşlarını söküp kaydırma/ekme) bulunmaktadır.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Mala Zarar Verme**\n**1. Fiil:** Fail, tarlanın sınır taşlarını söküp kendi tarafına kaydırmış ve bu alanı ekmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 151 — Mala Zarar Verme.\n**3. Maddi Unsur Kontrolü:** Fiil, başkasının mülkiyetinde bulunan taşınmaz malın sınırlarını ve fiziksel yapısını değiştirmeyi içerir. Netice (sınırların bozulması) mevcuttur ve fiil ile netice arasında nedensellik bağı vardır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda, komşunun eylemi, sizin mülkiyet hakkınızı ihlal etmiş ve malvarlığınızda somut bir zarar (sınırların değişmesi) yaratmıştır. Bu fiil hukuka aykırıdır ve suç oluşmuştur. Olayda meşru müdafaa veya rıza bulunmamaktadır. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 151/1'e göre, mağdurun şikayeti üzerine, dört aydan üç yıla kadar hapis veya adlî para cezası ile cezalandırılır. Suçun konusunun taşınmaz mal olması nedeniyle, bu fiil mala zarar verme suçunu oluşturur. Şikâyet durumu, TCK Gerekce Madde 151'e göre, soruşturma ve kovuşturmanın mağdurun şikayeti üzerine yapılmasını gerektirir.\n\n**### Suç 2: Mala Zarar Vermenin Nitelikli Hâlleri (İhtimal)**\nOlayın niteliği, sınır taşlarının sökülmesi ve tarlanın fiziksel olarak değiştirilmesi olduğundan, TCK Madde 152'deki nitelikli haller incelenmelidir.\n\n*   **Nitelikli Hal Değerlendirmesi:** Kaynaklarda belirtilen nitelikli haller (yangın, sel, dinlenme alanları vb.) olayla doğrudan örtüşmemektedir. Ancak, eğer tarlalar kamu hizmetine tahsis edilmiş veya özel bir koruma altında ise TCK 152/1 kapsamında değerlendirilebilir. Mevcut kaynaklar ışığında, bu fiil temel mala zarar verme suçunu oluşturmakla birlikte, nitelikli haller için ek ceza uygulanıp uygulanmayacağı, olayın özel koşullarına bağlıdır.\n\n**### İçtima Değerlendirmesi**\nOlayda tek bir fail tarafından gerçekleştirilen ve tek bir temel eylemle (sınırların değiştirilmesi) birden fazla hukuki sonuç doğuran suç bulunmaktadır. Bu nedenle gerçek içtima söz konusu değildir; sadece TCK 151 kapsamında değerlendirme yapılır.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\n\nKomşunuzun sınır taşlarını söküp kendi tarafına kaydırması ve alanı ekmesi, **Mala Zarar Verme** suçunu oluşturmaktadır. Bu fiil, TCK Madde 151 kapsamında değerlendirilir.\n\n*   **Ceza:** Mağdur (siz) şikâyet hakkını kullanmak suretiyle ceza davası açabilir. Ceza aralığı, TCK 151/1 hükmüne göre dört aydan üç yıla kadar hapis veya adlî para cezasıdır.\n*   **Şikayet Durumu:** TCK Gerekce Madde 151'e göre, bu suçun soruşturma ve kovuşturması mağdurun şikayeti üzerine yapılacaktır. Şikâyet süresi, fiil ve faili öğrendiğiniz tarihten itibaren altı aydır.\n*   **Hukuki Adımlar:** Derhal komşunuzla iletişime geçerek sınırların hukuki durumunu tespit etmeli ve bu durumu resmi olarak çözmek için noter veya ilgili idari merciler aracılığıyla yasal yolları izlemelisiniz.\n\n**Özetle:** Komşunuzun eylemi, mülkiyet hakkına doğrudan saldırı teşkil ettiğinden, TCK 151 kapsamında hukuki yollarla tazminat ve/veya hukuki koruma talep edebilirsiniz.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 15.8,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "cocugu-geri-getirmeme",
+      "soru": "Boşandık, velayet bende. Eski eşim hafta sonu görüşmek için aldığı 8 yaşındaki oğlumu iki haftadır geri getirmiyor. Polise gidebilir miyim?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 234"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 234"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 234"
+        ]
+      },
+      "kavramlar": [
+        "şikâyet",
+        "İletişim kesme",
+        "çocuk kaçırma"
+      ],
+      "kaynaklar": [
+        "TCK 139",
+        "CGTIK 148",
+        "TCK 234",
+        "TCK_GEREKCE 234",
+        "CMK 137",
+        "CMK 158",
+        "TCK 100",
+        "TCK 73"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan bilgiler ve olay örgüsü ışığında, eski eşinizin 8 yaşındaki oğlunuzu hafta sonu görüşmek amacıyla geri getirmemesi durumu, Türk Ceza Kanunu kapsamında değerlendirilmesi gereken suç unsurlarını içermektedir.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (eski eş) ve bu failin gerçekleştirdiği eylem (çocuğu alıkoyma/geri getirmeme) bulunmaktadır.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Çocuğun Alıkonulması veya Kaçırılması**\n\n**1. Fiil:** Eski eş, velayet hakkının size ait olduğu bir durumda, hafta sonu görüşmek amacıyla oğlunuzu geri getirmemek suretiyle alıkoymaktadır.\n**2. Hukuki Nitelendirme:** TCK Madde 234 — Çocuğun Kaçırılması ve Alıkonulması.\n**3. Maddi Unsur Kontrolü:** Fiil, velayet hakkının mevcut olduğu bir durumda çocuğun fiziksel olarak bulunduğu yerden uzaklaştırılması veya alıkonulması eylemini ifade eder. Netice (çocuğun geri getirilmemesi) mevcuttur ve fiil ile netice arasında nedensellik bağı vardır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda, TCK Madde 234/1 uyarınca suçun oluşması için **cebir veya tehdit kullanılmasına gerek yoktur**. Ancak, bu eylem velayet hakkının mevcut olduğu bir bağlamda gerçekleştirildiği ve çocuğun haklarının kısıtlandığı göz önüne alındığında, bu durum aile hukuku ve çocuk hakları açısından ciddi sonuçlar doğurmaktadır. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 234/1 uyarınca, kaçırma veya alıkoyma fiilleri, cebir veya tehdit kullanılmaksızın işlenmişse, üç aydan bir yıla kadar hapis cezasına hükmolunur.\n\n**### İçtima Değerlendirmesi**\nBu olayda tek bir fail tarafından gerçekleştirilen ve TCK 234 kapsamında değerlendirilebilecek bir suç bulunmaktadır. Gerçek içtima veya zincirleme suç unsuru mevcut değildir.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\n\n1.  **Polise Başvuru:** Evet, bu durum TCK Madde 234 kapsamında bir suç teşkil edebileceğinden, durumu yetkili makamlara (Polis veya Cumhuriyet Başsavcılığı) bildirebilirsiniz.\n2.  **Hukuki Süreç:** Bu tür aile içi uyuşmazlıklarda, hukuki süreçler genellikle doğrudan ceza soruşturmasından ziyade **aile hukuku** çerçevesinde (velayet hakkının korunması ve velayetle ilgili tedbirlerin alınması) ele alınır. Ancak, çocuğun alıkonulması veya geri getirilmemesi eylemi cezai sorumluluk doğurmaktadır.\n3.  **Ceza Yönü:** Eğer eski eşinizin eylemi TCK 234 kapsamında değerlendirilirse, bu durum ceza soruşturmasına konu olabilir.\n4.  **HAGB ve Paraya Çevirme:** Ceza hukuku açısından, suçun niteliği (cebir/tehdit kullanılmaması) göz önüne alındığında, cezai yaptırımlar aile hukuku süreçleriyle birlikte değerlendirilecektir.\n\n---\n\n### Özet ve Atılacak Hukuki Adımlar\n\nEski eşinizin oğlunuzu geri getirmemesi eylemi, TCK Madde 234 kapsamında **çocuğun alıkonulması veya kaçırılması** suçunu oluşturma potansiyeline sahiptir.\n\n1.  **İhbar/Şikayet:** Durumu derhal yetkili makamlara (Polis veya Cumhuriyet Başsavcılığı) bildirerek resmi bir soruşturma başlatılmasını talep edebilirsiniz.\n2.  **Aile Hukuku Süreci:** Aynı zamanda, velayet hakkının mevcut olduğu bu durumda, çocuğun menfaatini korumak amacıyla aile mahkemeleri aracılığıyla gerekli tedbirlerin (örneğin, velayetle ilgili düzenlemelerin) alınması için hukuki yolları takip etmelisiniz.\n3.  **Deliller:** Olayın tespiti ve soruşturulması için iletişim kayıtları veya tanık ifadeleri gibi delillerin toplanması önemlidir.\n\nBu süreçte, olayın tüm detaylarını (hangi tarihlerde ne oldu, hangi iletişimler yapıldı vb.) eksiksiz olarak belgelemek ve hukuki danışmanlık almak en doğru yaklaşım olacaktır.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 17.2,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "asilsiz-hirsizlik-sucu",
+      "soru": "İş yerinde kasadan para eksildi, bir çalışma arkadaşım beni suçlayıp savcılığa şikâyet etti. Soruşturma sonunda kovuşturmaya yer olmadığı kararı çıktı. Ona dava açabilir miyim?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 267"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 267"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [
+        "hırsızlık",
+        "Suçun Gerekçesi",
+        "Kovuşturmaya Yer Olmadığı Kararı"
+      ],
+      "kaynaklar": [
+        "TCK 141",
+        "CMK 232",
+        "CMK 172",
+        "TCK 142",
+        "TCK 143",
+        "TCK 32",
+        "TCK_DOKTRIN 32",
+        "TCK 146"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan kaynaklar ve olay örgüsü dikkate alınarak, iş yerinde meydana gelen para eksilmesi olayı çerçevesinde hukuki durumunuz ve atabileceğiniz adımlar aşağıda detaylandırılmıştır.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fiil bulunmaktadır: Çalışma arkadaşınızın kasadan para eksiltmesi (Hırsızlık). Bu eylem, TCK kapsamında hırsızlık suçunu oluşturmaktadır.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Hırsızlık**\n**1. Fiil:** Çalışma arkadaşınızın iş yerindeki kasadan para eksiltmesi.\n**2. Hukuki Nitelendirme:** TCK Madde 141 — Hırsızlık.\n**3. Maddi Unsur Kontrolü:** Malvarlığına karşı suçun unsurları (zilyedin rızası olmaksızın malı alma ve yarar sağlama maksadı). Bu unsurun gerçekleştiği varsayılmaktadır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa, rıza veya hukuka uygunluk sebebi bulunmamaktadır. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 141 uyarınca hırsızlık cezası söz konusudur.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nBu olayda tek bir failin tek bir fiili söz konusudur; bu nedenle içtima (birden fazla suçun birleşmesi) durumu söz konusu değildir.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\n\nSoruşturma sonunda Cumhuriyet Savcılığı tarafından **Kovuşturmaya Yer Olmadığı Kararı (K.Y.K.)** verilmiş olması, soruşturma evresi itibarıyla kamu davası açılması için yeterli şüphe oluşturacak delil elde edilemediği veya kovuşturma olanağının bulunmadığı sonucuna varıldığını gösterir.\n\nAncak, K.Y.K., suçun işlenmediği anlamına gelmez; sadece soruşturma aşamasında kamu davası açılmayacağına dair idari bir karardır. Bu durum, sizin özel olarak mağdur sıfatıyla hukuki yolları tamamen ortadan kaldırmaz.\n\n**Hukuki Durum ve Atılacak Adımlar:**\n\n1. **Ceza Yönünden Durum:** Savcılık tarafından K.Y.K. kararı verilmiş olsa da, bu karar kesin bir hüküm değildir ve hukuki süreçler devam edebilir. Eğer siz mağdur olarak dava açmak isterseniz, soruşturma aşamasında toplanan delillerin eksikliği veya yetersizliği nedeniyle bu karar verilmiş olabilir.\n2. **Şikayet Hakkı:** Suçun niteliği gereği (hırsızlık), suçun mağduru olarak şikâyet hakkınız mevcuttur. Ancak, soruşturma aşamasında K.Y.K. kararı verilmesi, bu sürecin sonlandığı anlamına gelmez.\n3. **Dava Açma İmkanı:** Savcılık tarafından verilen K.Y.K. kararına karşı, suçun işlendiği iddiasını yeniden ileri sürebilecek hukuki yollar mevcuttur. Bu durum genellikle iki şekilde ele alınır:\n    *   **İtiraz Yolu:** Karara karşı itiraz hakkı (CMK 172/3 uyarınca) bulunmaktadır.\n    *   **Yeni Soruşturma Talebi:** Eğer yeni deliller ortaya çıkarsa veya mevcut delillerin yetersizliği ispatlanırsa, soruşturmanın yeniden açılması talep edilebilir.\n\n#### SONUÇ VE PRATİK ÖZET\n\nMevcut durumda, savcılığın Kovuşturmaya Yer Olmadığı Kararı vermesi, kamu davasının açılmaması yönünde bir idari karardır ve sizin özel olarak mağdur sıfatıyla hukuki haklarınızı tamamen ortadan kaldırmaz.\n\n**Atılması Gereken Hukuki Adımlar:**\n\n1. **K.Y.K. Kararının İncelenmesi:** Savcılık tarafından verilen K.Y.K. kararının gerekçesini detaylıca incelemek ve bu kararın dayandığı delilleri talep etmek gerekmektedir.\n2. **İtiraz veya Yeniden Soruşturma Talebi:** Eğer mevcut delillerin yetersiz olduğunu düşünüyorsanız, CMK hükümleri çerçevesinde soruşturmanın yeniden açılması için gerekli yolları araştırmak ve başvurmak mümkündür.\n\n**Özetle:** Savcılık kararı bir son nokta değildir; hukuki süreçte bu karara karşı itiraz hakkı mevcuttur ve delil durumu değişirse yeni adımlar atılabilir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 16.8,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "yalan-tanik-istegi",
+      "soru": "Arkadaşım kaza yaptı, mahkemede direksiyonda başkasının olduğunu söylememi istiyor. Söylersem başım belaya girer mi?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 272"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 272"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [],
+      "kaynaklar": [],
+      "mutalaa": "Mahkemede hangi konuda ifade vermeniz isteniyor?",
+      "ek_soru": "Mahkemede hangi konuda ifade vermeniz isteniyor?",
+      "hatalar": [],
+      "sure_sn": 0.4,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "sahte-hastane-raporu",
+      "soru": "İşe gitmediğim günler için internetten bir hastane raporu şablonu bulup kendime rapor düzenledim ve işyerine verdim. İşveren fark etti, ne olur?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 204|TCK 207"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 204|TCK 207"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 204|TCK 207"
+        ]
+      },
+      "kavramlar": [
+        "TCK 217",
+        "sahtecilik"
+      ],
+      "kaynaklar": [
+        "TCK 217",
+        "TCK 197",
+        "TCK_GEREKCE 217",
+        "TCK 202",
+        "TCK 210",
+        "TCK_GEREKCE 210",
+        "TCK 204",
+        "TCK_GEREKCE 204"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay, bir işverene sahte resmi belge sunulması eylemini içermektedir. Bu durum, Türk Ceza Kanunu kapsamında \"Resmi Belgede Sahtecilik\" suçunun unsurlarını barındırmaktadır.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail ve tek bir temel fiil bulunmaktadır: Fail, işe gitmediği günler için kendisi tarafından düzenlenmiş/oluşturulmuş bir hastane raporunu işverene sunmuştur.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Resmi Belgede Sahtecilik**\n**1. Fiil:** Fail, kendisi için düzenlenmiş/oluşturulmuş bir hastane raporunu, gerçekte o durumu yansıtmadığı halde, işverene sunmuştur.\n**2. Hukuki Nitelendirme:** TCK Madde 204 — Resmi Belgede Sahtecilik.\n**3. Maddi Unsur Kontrolü:** Fiil mevcuttur. Gerçeğe aykırı bir belge düzenleme/kullanma eylemi söz konusudur. Bu fiil, resmi belgenin sahte olarak düzenlenmesi veya kullanılması kapsamına girer.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa, rıza veya hukuka uygunluk sebebi bulunmamaktadır. Fail, kendi adına resmi bir belgeyi sahte olarak düzenleyerek başkasını aldatma kastıyla hareket etmiştir. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 204'e göre, gerçek bir resmi belgeyi başkalarını aldatacak şekilde değiştiren veya sahte resmi belgeyi kullanan kişi cezalandırılır.\n*   **Ceza Aralığı:** İki yıldan beş yıla kadar hapis cezası ile cezalandırılır (TCK Madde 204/1).\n*   **Şikâyet Durumu:** Bu suç için şikâyet şartı belirtilmemiştir; kanunda şikâyet öngörülmeyen suçlar resen soruşturulur.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nOlayda tek bir fiil (sahte belge düzenleme/kullanma) birden fazla hukuki sonucu doğurmaktadır; bu nedenle fikri içtima uygulanır.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\nFail, işvereni aldatmak amacıyla kendisi için sahte bir resmi belge düzenleyerek veya kullanarak TCK Madde 204 kapsamında suç işlemiştir.\n\n*   **Hapis Cezası:** Suçun alt sınırı iki yıl hapis cezasıdır (TCK Madde 204/1). Bu nedenle, fail hakkında iki yıldan beş yıla kadar hapis cezası gündeme gelebilir.\n*   **Şikâyet Durumu:** Bu suç için şikâyet şartı bulunmamaktadır; soruşturma ve kovuşturma savcılık tarafından resen yürütülecektir.\n*   **Atılacak Hukuki Adımlar:** Fail, bu eylemi gerçekleştiren kişi olarak soruşturmanın ve kovuşturmanın sonuçlarını bekleyecektir.\n\n---\n\n### Özet ve Pratik Değerlendirme\n\nFailin eylemi, **Resmi Belgede Sahtecilik** suçunu oluşturmaktadır. Bu suçun temel unsuru, resmi belge niteliğindeki bir evrakı (hastane raporu) gerçekte o durumu yansıtmayacak şekilde düzenleyerek veya kullanarak başkasını aldatma kastıdır.\n\n1.  **Suç:** Resmi Belgede Sahtecilik (TCK Madde 204).\n2.  **Ceza:** İki yıldan beş yıla kadar hapis cezası ile cezalandırılır.\n3.  **Şikâyet:** Suç şikâyete bağlı değildir; soruşturma resen yürütülür.\n\nFail, bu eylem nedeniyle hukuki sorumlulukla karşı karşıyadır ve yetkili makamlar tarafından soruşturulacaktır.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 15.9,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "ogulda-esrar",
+      "soru": "18 yaşındaki oğlumun cebinde polis az miktarda esrar buldu, kullanmak için aldığını söylüyor. Hapse girer mi?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 191"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 191"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 191"
+        ]
+      },
+      "kavramlar": [
+        "uyuşturucu madde kullanma",
+        "TCK 191",
+        "TCK 188",
+        "TCK 35"
+      ],
+      "kaynaklar": [
+        "TCK 190",
+        "CGTIK 191",
+        "TCK 188",
+        "TCK 35",
+        "TCK_DOKTRIN 35",
+        "TCK 191",
+        "TCK 319",
+        "TCK_GEREKCE 319"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nBu mütalaa, sunulan kaynaklar ve genel hukuk prensipleri çerçevesinde, 18 yaşındaki oğlunuzun uyuşturucu madde bulundurması ve kullanma iddiası bağlamında tespit edilen suç boyutlarını ve olası hukuki sonuçları analiz etmektedir.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (oğul) ve birden fazla fiil (madde bulundurma, kullanma iddiası) bulunmaktadır.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Uyuşturucu veya Uyarıcı Madde Kullanmak/Bulundurmak**\n**1. Fiil:** Oğulun cebinde polis tarafından az miktarda esrar bulunmuştur.\n**2. Hukuki Nitelendirme:** TCK Madde 191 — Kullanmak İçin Uyuşturucu veya Uyarıcı Madde Satın Almak, Kabul Etmek veya Bulundurmak.\n**3. Maddi Unsur Kontrolü:** Fiil (bulundurma) mevcuttur. Netice (somut zarar) doğrudan tespit edilememiştir ancak madde bulundurulmuştur. Fiil-netice arası nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Verilen kaynaklarda bu suç için özel bir hukuka aykırılık sebebi (meşru müdafaa, rıza vb.) belirtilmemiştir. Hakkın kullanılması ve kanunun hükmünü yerine getirme açısından hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 191/1 uyarınca bu suçtan dolayı hapis cezası ile cezalandırılır. Verilen ceza aralığı iki yıldan beş yıla kadar hapis cezasıdır. Şikâyet durumu, kaynaklarda belirtilen özel bir şikâyet şartı bulunmamaktadır; kanunda şikâyet öngörülmeyen suçlar resen soruşturulur.\n\n**### Suç 2: Uyuşturucu veya Uyarıcı Madde Kullanmak (İddia)**\n**1. Fiil:** Oğulun, bulduğu maddeyi kullanmak amacıyla aldığını beyan etmesi.\n**2. Hukuki Nitelendirme:** TCK Madde 191 — Kullanmak İçin Uyuşturucu veya Uyarıcı Madde Kullanma.\n**3. Maddi Unsur Kontrolü:** Fiil (kullanma iddiası) mevcuttur. Netice, fiilin gerçekleşip gerçekleşmediği ve maddenin tüketim durumu araştırılmalıdır. Nedensellik bağı, kullanma eylemi ile madde arasındaki ilişki üzerinden kurulacaktır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Kullanma eyleminin hukuka uygunluğu, maddenin miktarı ve bağlamı incelenmelidir. Olayda dayanağı olan bir hukuka aykırılık sebebi kaynaklarda belirtilmemiştir.\n**5. Ceza ve Sonuç:** TCK Madde 191/1 uyarınca bu suçtan dolayı hapis cezası ile cezalandırılır. Verilen ceza aralığı iki yıldan beş yıla kadar hapis cezasıdır.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nOlayda, oğlunuzun hem uyuşturucu madde bulundurması hem de kullanma iddiası bulunmaktadır. Bu fiiller ayrı ayrı işlenmişse gerçek içtima uygulanır ve cezalar toplanır.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\nOğlunuzun eylemleri, Türk Ceza Kanunu Madde 191 kapsamında değerlendirilmektedir. Bu suçlar için kanunda öngörülen ceza aralığı **iki yıldan beş yıla kadar hapis cezası**dır.\n\n*   **Hapis Cezası:** Oğlunuzun bu fiillerden dolayı hapis cezası alma ihtimali bulunmaktadır. Ceza, fiilin niteliğine (bulundurma mı yoksa kullanma) ve miktarına bağlı olarak belirlenecektir.\n*   **Şikâyet Durumu:** Bu suçlar için kanunda özel bir şikâyet şartı bulunmamaktadır; bu nedenle soruşturma resen yürütülebilir.\n*   **Tutuklama İhtimali:** Tutuklama, kuvvetli suç şüphesi, kaçma veya delil karartma şüphesi ve suçun ceza ağırlığı dikkate alınarak CMK hükümleri çerçevesinde değerlendirilecektir.\n\n**Özetle:** Oğlunuzun eylemleri hukuki sonuçlar doğurmaktadır ve soruşturma süreci devam edecektir. Kesin ceza miktarı, delillerin toplanması ve yargılama sonucunda belirlenecektir.\n\nProfesyonel danışmanlık alınarak olayın tüm detayları ışığında en doğru hukuki değerlendirme yapılmalıdır.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 16.5,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "trafik-polisine-para",
+      "soru": "Trafik polisi ceza yazacakken 'abi aramızda halledelim' deyip 500 lira uzattım, kabul etmedi ve tutanak tuttu. Ne olur?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 252"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 252"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 252"
+        ]
+      },
+      "kavramlar": [
+        "rüşvet",
+        "uzlaşma",
+        "zimmet",
+        "zimmetine rüşvet"
+      ],
+      "kaynaklar": [
+        "TCK 252",
+        "CMK 255",
+        "TCK 247",
+        "TCK_GEREKCE 247",
+        "TCK_GEREKCE 252",
+        "TCK 12",
+        "TCK_DOKTRIN 12",
+        "CMK 253"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan kaynaklar ve olay örgüsü dikkate alınarak, olayın hukuki boyutları aşağıda detaylıca analiz edilmiştir.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (müşteki/fail) ve tek bir fiil bulunmaktadır: Trafik polisi tarafından resmi bir işlem sırasında rüşvet teklif edilmesi eylemi.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Rüşvet**\n\n**1. Fiil:** Trafik polisi, görevini yerine getirirken resmi bir tutanak tutma işlemi için rüşvet teklif etmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 252 — Rüşvet.\n**3. Maddi Unsur Kontrolü:** Fiil, görevin ifasıyla ilgili bir işin yapılması karşılığında menfaat sağlama unsurunu taşımaktadır. Netice (menfaat) ve fiil-netice arası nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa, rıza veya hukuka uygunluk sebebi bulunmamaktadır. Failin eylemi, kamu görevlisinin görevi ile ilgili bir işlemde menfaat sağlamayı amaçlamıştır. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 252/1 uyarınca fail, dört yıldan oniki yıla kadar hapis cezası ile cezalandırılır. Rüşvet suçu bir karşılaşma suçudur ve çok failli bir suç olarak değerlendirilir (TCK_GEREKCE Madde 252 - Parça 2/4).\n\n**### Suç 2: Zimmet (İkincil Değerlendirme)**\n\n**1. Fiil:** Olayda, kamu görevlisinin resmi yetkisini kullanarak bir işlem yapması söz konusudur.\n**2. Hukuki Nitelendirme:** TCK Madde 247 — Zimmet (Bu suçun doğrudan unsurları olayda mevcut değildir; rüşvet suçu önceliklidir).\n**3. Maddi Unsur Kontrolü:** Olay, kamu görevlisinin zimmetine geçirme veya mal üzerinde tasarrufta bulunma şeklinde değil, görevin kötüye kullanılması ve menfaat sağlama şeklinde gerçekleşmiştir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Zimmet suçunun unsurları olayda mevcut değildir.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nOlayda sadece Rüşvet suçu bulunmaktadır. Bu suç, failin kamu görevlisi olması ve rüşvet teklifinin kabul edilmemesi/kabul edilmesi durumuna göre cezalandırılacaktır.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\n\n1.  **Suçun Tespiti:** Olay, Türk Ceza Kanunu Madde 252 kapsamında **Rüşvet** suçunu oluşturmaktadır.\n2.  **Ceza Durumu:** Rüşvet suçu için kanunda belirtilen ceza aralığı **dört yıldan oniki yıla kadar hapis cezasıdır**.\n3.  **Şikayet Durumu:** Rüşvet, şikâyete bağlı bir suç değildir; kanunda şikâyet öngörülmeyen suçlar resen soruşturulur. Bu nedenle mağdurun şikayeti olmasa dahi soruşturma ve kovuşturma süreci başlayacaktır.\n4.  **Hukuki Adımlar:** İlgili makamlara (savcılığa) suç duyurusunda bulunulması gerekmektedir.\n\n---\n\n### PRATİK ÖZET\n\nTrafik polisi tarafından resmi bir işlem sırasında para teklif edilmesi eylemi, TCK Madde 252 uyarınca **Rüşvet** suçunu oluşturmaktadır. Bu suçun cezası dört yıldan oniki yıla kadar hapis cezasıdır. Suç şikâyete bağlı olmadığı için soruşturma resen yürütülecektir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 15.5,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "polisle-itisme",
+      "soru": "Polis kimlik sorunca tartıştık, kolumu tutunca itip kurtulmaya çalıştım. Şimdi 'görevi yaptırmamak için direnme' suçlaması var. Ne kadar ceza alırım?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 265"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 265"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 265"
+        ]
+      },
+      "kavramlar": [
+        "kasten yaralama",
+        "meşru savunma",
+        "zorunluluk hâli"
+      ],
+      "kaynaklar": [
+        "TCK 86",
+        "TCK 25",
+        "TCK 147",
+        "TCK 87",
+        "TCK 27",
+        "TCK_DOKTRIN 25",
+        "TCK 265",
+        "TCK_GEREKCE 147"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve talep edilen hukuki değerlendirme, TCK Madde 86 (Kasten Yaralama), TCK Madde 265 (Görevi Yaptırmamak İçin Direnme) ve TCK Madde 25 (Meşru Savunma ve Zorunluluk Hâli) hükümleri çerçevesinde incelenmiştir.\n\n#### ADIM 1 & 2: Olay Haritalama ve Suçların Tespit Edilmesi\n\nOlayda, görevli bir makamın kimlik istemesi üzerine fiziksel temas (kolu tutma) karşısında kaçmak amacıyla karşı tarafın itme eylemi bulunmaktadır. Bu durum iki temel suçun potansiyelini barındırmaktadır: Kasten Yaralama ve Görevi Yaptırmamak İçin Direnme.\n\n---\n\n### Suç 1: Kasten Yaralama (TCK Madde 86)\n\n**1. Fiil:** Fail, görevli kişi tarafından tutulan kolu serbest bırakmak amacıyla karşı tarafa itmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 86 — Kasten Yaralama.\n**3. Maddi Unsur Kontrolü:** İtme eylemi, mağdurun vücuduna acı veren veya sağlığının bozulmasına neden olan bir fiildir. Fiil-netice arasında nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda, itme eyleminin hukuka uygunluk sebebi olup olmadığı incelenmelidir. Bu noktada TCK Madde 25 ve TCK Madde 27 hükümleri devreye girer.\n**5. Ceza ve Sonuç:** İtmenin niteliği (hafif mi ağır mı) ve mağdurun şikâyeti, yaralanmanın derecesi ve tıbbi müdahale gerekliliği ceza miktarını belirleyecektir.\n\n### Suç 2: Görevi Yaptırmamak İçin Direnme (TCK Madde 265)\n\n**1. Fiil:** Fail, görevli kişinin talimatına karşı direnerek hareket etmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 265 — Görevi yaptırmamak için direnme.\n**3. Maddi Unsur Kontrolü:** Failin, cebir veya tehdit kullanmadan görevli kişinin görevini yapmasını engellemek amacıyla direnmesi söz konusudur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Bu suçun oluşması için, direnme eyleminin hukuka aykırı bir kamu görevi karşısında gerçekleşmiş olması gerekir.\n\n---\n\n### ADIM 3: İçtima Değerlendirmesi ve Savunma Analizi\n\n#### Meşru Savunma ve Zorunluluk Hâli (TCK Madde 25, TCK Madde 27)\n\nFailin itme eyleminin suç teşkil edip etmemesinin temel belirleyicisi, bu eylemin meşru savunma veya zorunluluk hali kapsamında olup olmadığıdır.\n\n1.  **Meşru Savunma (TCK Madde 25):** Fail, kendisine veya başkasına yönelik gerçekleşen haksız bir saldırıyı orantılı biçimde defetmek zorunda kalmışsa ceza almaz.\n2.  **Zorunluluk Hâli (TCK Madde 25/2):** Failin, ağır ve muhakkak bir tehlikeden kurtulmak veya başkasını kurtarmak zorunluluğu ile hareket etmesi durumunda ceza verilmez.\n\n**Değerlendirme:** Olayda, görevlinin fiziksel baskısı karşısında kaçma çabası nedeniyle itme eylemi gerçekleşmiştir. Bu durum, failin **zorunluluk hali** veya **meşru savunma** kapsamında hareket ettiğini ileri sürmesine olanak tanır. Eğer itme eylemi, tehlikenin ağırlığı ve kullanılan vasıta arasında orantı varsa (yani kaçmak için yapılan itme, görevlinin uyguladığı baskıya karşı zorunlu bir tepki ise), bu durum kasten yaralama suçunun oluşmasını engelleyebilir.\n\n#### Görevi Yaptırmamak İçin Direnme ile İlişki (TCK Madde 265)\n\nEğer fail, sadece kaçmak için ittiyse ve bu eylem meşru savunma kapsamında değerlendirilirse, TCK 265 suçunun unsurları (cebir veya tehdit kullanma amacı) gerçekleşmemiş olur. Ancak, eğer direnme eylemi, görevlinin yetkisini aşan bir şekilde gerçekleştirilmişse, TCK 265 hükümleri uygulanabilir.\n\n---\n\n### PRATİK SONUÇ VE CEZA DEĞERLENDİRMESİ\n\n**\"Ne kadar ceza alırım?\" sorusuna net cevap:**\n\nBu olayda tek bir kesin ceza miktarı vermek mümkün değildir; zira ceza, olayın tüm koşullarına (itmenin şiddeti, mağdurun yaralanma derecesi, itmenin nedeni ve meşru savunma olup olmadığı) bağlıdır.\n\n1.  **Kasten Yaralama (TCK 86):** Eğer itme eylemi hafif bir fiziksel teması ifade ediyorsa ve bu durum meşru savunma ile açıklanabilirse, TCK 86/2 kapsamında şikâyet üzerine adli para cezasına veya hapis cezasına hükmedilebilir. Eğer yaralanma ağırsa (TCK 87 hükümleri), ceza artırılır.\n2.  **Görevi Yaptırmamak İçin Direnme (TCK 265):** Meşru savunma veya zorunluluk hali ispatlanırsa, bu suçtan sorumlu tutulmaz. Eğer direnme eylemi meşru savunma kapsamında değerlendirilmezse, TCK 265 kapsamında hapis cezası gündeme gelebilir.\n\n**HAGB ve Paraya Çevirme:**\nEğer Kasten Yaralama suçu oluşsa dahi, yaralanmanın hafif olması (TCK 86/2) ve mağdurun şikâyeti üzerine, TCK 86/2'deki ceza aralığı (altı aydan bir yıl altı aya kadar hapis veya adli para cezası) dikkate alınarak HAGB veya adli para cezasına çevirme imkanı değerlendirilebilir.\n\n**Atılacak Hukuki Adımlar:**\n1.  Olayın tüm detaylarını (kimin ne söylediği, fiziksel temasın tam niteliği, kaçma zorunluluğunun ağırlığı) içeren deliller toplanmalıdır.\n2.  Fail, itme eyleminin meşru savunma veya zorunluluk hali kapsamında olduğunu ispatlamak için gerekli tüm delilleri sunmalıdır.\n\n**Özetle:** Olayın sonucu, failin itme eyleminin hukuki niteliğine ve bu eylemin meşru bir savunma olarak kabul edilip edilmediğine bağlıdır. Bu nedenle, kesin ceza miktarının belirlenmesi için detaylı soruşturma ve delil incelemesi gerekmektedir.\n\nProfesyonel danışmanlık alınarak olayın tüm hukuki boyutları değerlendirilmelidir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 21.5,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "soyunma-odasinda-kamera",
+      "soru": "Çalıştığım şirketin soyunma odasına patron gizli kamera koydurmuş, fark ettik. Çalışanlar olarak ne yapabiliriz?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 134"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 134"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 134"
+        ]
+      },
+      "kavramlar": [
+        "meşru savunma",
+        "gizlilik ihlali",
+        "özel hayatın gizliliği"
+      ],
+      "kaynaklar": [
+        "TCK 25",
+        "TCK 132",
+        "TCK 134",
+        "TCK 27",
+        "TCK_GEREKCE 134",
+        "TCK_GEREKCE 25",
+        "TCK 285",
+        "TCK_DOKTRIN 25"
+      ],
+      "mutalaa": "### Hukuki Mütalaa: Özel Hayatın Gizliliğinin İhlali ve İzinsiz Gözetim\n\nSunulan kaynaklar ışığında, şirket ortamında patron tarafından soyunma odasına gizli kamera yerleştirilmesi eylemi, Türk Ceza Kanunu (TCK) kapsamında birden fazla suç boyutunu barındırmaktadır. Bu durum, çalışanların özel hayatın gizliliği ve mahremiyet haklarının ihlal edildiği anlamına gelmektedir.\n\n#### ADIM 1: Olay Haritalama\nOlayda tek bir eylem bulunmaktadır: Patronun, çalışanların özel alanda (soyunma odası) gizli kamera yerleştirmesi ve bu kayıtları elde etme potansiyeli. Bu eylem, TCK kapsamında özel hayatın gizliliğini ihlal etme suçunu oluşturmaktadır.\n\n#### ADIM 2: Her Suç İçin 5-Adımlı Analiz\n\n**### Suç 1: Özel Hayatın Gizliliğini İhlal (TCK Madde 134)**\n\n**1. Fiil:** Patron, çalışanların özel yaşam alanları olan soyunma odasına gizli kamera yerleştirmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 134 — Özel Hayatın Gizliliğini İhlal.\n**3. Maddi Unsur Kontrolü:** Fiil, özel hayatın gizliliğinin ihlalidir. Kamera kaydı, özel yaşam olaylarının saptanması ve kaydedilmesi suretiyle gerçekleşmiştir. Netice (kayıtların varlığı) mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru savunma veya zorunluluk hâli bulunmamaktadır. Patronun bu eylemi, hukuka aykırıdır ve suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 134/1 uyarınca, özel hayatın gizliliğinin ihlal edilmesi suçunu oluşturur. Bu fiil için ceza aralığı kaynaklarda belirtilmemiştir; ancak kanun metnine göre bu suçun cezası bir yıldan üç yıla kadar hapis cezasıdır. Gizliliğin görüntü veya seslerin kayda alınması suretiyle ihlal edildiği için, verilecek ceza bir kat artırılır.\n\n**### Suç 2: Haberleşmenin Gizliliğini İhlal (TCK Madde 132)**\nBu fiil doğrudan haberleşme içeriğinin ifşası veya kaydı ile ilgili olmamakla birlikte, özel alanda yapılan eylemlerin gizliliği bağlamında dolaylı olarak ihlal edilmiş olabilir. Ancak TCK 134, bu tür görsel ve işitsel kayıtları daha spesifik olarak düzenlediği için asıl suç niteliği budur.\n\n#### ADIM 3: Genel Değerlendirme (İçtima)\nOlayda tek bir fiil (kamera kurulumu) üzerinden TCK Madde 134 kapsamında özel hayatın gizliliğinin ihlali suçu oluşmuştur. Bu suç, diğer potansiyel suçlarla birlikte değerlendirilecektir.\n\n### Pratik Sonuç ve Hukuki Tavsiyeler\n\nÇalışanlar olarak atabileceğiniz hukuki adımlar şunlardır:\n\n1.  **Delil Toplama:** Kamera kurulumunun varlığını, yerini ve amacını kanıtlayacak somut deliller (fotoğraf, video kayıtları, tanık ifadeleri) toplanmalıdır.\n2.  **İdari Başvuru:** Şirket yönetimi veya İnsan Kaynakları birimine, bu eylemin işyeri kurallarına aykırı olduğunu ve özel hayatın gizliliğini ihlal ettiğini belirterek resmi şikayette bulunulabilir.\n3.  **Ceza Yolu:** Eğer kayıtlar hukuka aykırı olarak elde edilmişse ve bu durum özel hayatın gizliliğini ihlal etmeye devam ediyorsa, yetkili makamlara (savcılığa) suç duyurusunda bulunulabilir.\n\n**Özetle:** Patronun izinsiz kamera yerleştirmesi, TCK Madde 134 kapsamında **özel hayatın gizliliğini ihlal** suçunu oluşturmaktadır. Bu durum, hem ceza hukuku hem de iş hukuku açısından ciddi sonuçlar doğurmaktadır.\n\n**Hukuki Adımlar:** Çalışanlar olarak, toplanan delillerle birlikte, bu eylemin hukuka aykırı olduğunu belirterek idari yolları ve gerekirse cezai yolları takip etmeniz gerekmektedir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 16.2,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "bicakla-karin-yarasi",
+      "soru": "Kardeşim kavgada adamı bıçakla karnından yaraladı, adam ameliyatla kurtuldu. Savcı 'kasten öldürmeye teşebbüs' diyor, biz yaralama sanıyorduk. Farkı nedir, ceza ne olur?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 81",
+        "TCK 35",
+        "TCK 86|TCK 87"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 81",
+          "TCK 35",
+          "TCK 86|TCK 87"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 35",
+          "TCK 86|TCK 87"
+        ]
+      },
+      "kavramlar": [
+        "kasten yaralama",
+        "suça teşebbüs",
+        "cismani zarar",
+        "kasıt",
+        "Kasten öldürme teşebbüsü",
+        "yaralanmanın ağırlaşması"
+      ],
+      "kaynaklar": [
+        "TCK 86",
+        "TCK 35",
+        "TCK 152",
+        "CMK 311",
+        "TCK 81",
+        "TCK 87",
+        "TCK 82",
+        "TCK_GEREKCE 86"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve kaynaklar ışığında, kardeşinizin gerçekleştirdiği eylemin hukuki nitelendirilmesi, ceza sorumluluğu ve olası cezalar aşağıda detaylıca analiz edilmiştir.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (kardeş) ve tek bir temel fiil (bıçakla yaralama eylemi) bulunmaktadır. Bu fiilin sonucu, mağdurun hayati tehlikeye girmesi ve sonrasında yaşamını kurtarmasıdır.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Kasten Yaralama (TCK Madde 86)**\n\n**1. Fiil:** Fail, kavgada mağdurun karnına bıçakla saldırarak vücuduna acı veren ve sağlığının bozulmasına neden olan eylemi gerçekleştirmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 86 — Kasten Yaralama.\n**3. Maddi Unsur Kontrolü:** Fiil, kasten yapılmış olup, mağdurun vücuduna fiziksel zarar vermiştir. Nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa veya rıza bulunmamaktadır. Fiil hukuka aykırıdır, suç oluşmuştur.\n**5. Ceza ve Sonuç:**\n*   **Temel Hüküm (TCK 86/1):** Kasten yaralama fiili, bir yıl altı aydan üç yıla kadar hapis cezası ile cezalandırılır.\n*   **Nitelikli Durum Kontrolü:** Bıçakla yapılan saldırının niteliği ve mağdurun durumu (hayati tehlike) dikkate alınmalıdır. Eğer yaralama sonucu vücutta kemik kırılması veya çıkığı oluşmuşsa, TCK 87 hükümleri devreye girebilir.\n*   **Şikâyet Durumu:** TCK 86/2 uyarınca, yaralanmanın basit tıbbi müdahaleyle giderilebilecek ölçüde hafif olması hâlinde mağdurun şikâyeti üzerine ceza altı aydan bir yıl altı aya kadar hapis veya adli para cezasına hükmolunur. Ancak bıçakla yapılan saldırının sonucu, yaralanmanın niteliğini belirleyecektir.\n\n**### Suç 2: Kasten Öldürmeye Teşebbüs (TCK Madde 35)**\n\n**1. Fiil:** Fail, kavgada mağdurun ölümüne yönelik eylemi gerçekleştirmeye başlamış ancak elinde olmayan nedenlerle bu suçu tamamlayamamıştır.\n**2. Hukuki Nitelendirme:** TCK Madde 35 — Suça Teşebbüs.\n**3. Maddi Unsur Kontrolü:** Fail, öldürme kastıyla hareket etmiş ve fiili başlatmıştır; ancak eylem tamamlanmamıştır (mağdurun ameliyatla kurtulması).\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Teşebbüs, suçun tamamlanamaması nedeniyle oluşur. Fiil hukuka aykırıdır, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK 35/2 uyarınca, suça teşebbüs halinde, ağırlaştırılmış müebbet hapis cezası yerine on yıldan onsekiz yıla kadar hapis cezası ile cezalandırılır (eğer öldürmeye teşebbüs ise).\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nBu olayda, failin eylemi hem Kasten Yaralama suçunu hem de Kasten Öldürmeye Teşebbüsü suçunu aynı anda oluşturmaktadır. Bu durum **gerçek içtima** ilkesine tabidir; yani iki suçun cezaları toplanır veya birinin diğerini kapsadığı değerlendirilir.\n\n*   Kasten öldürmeye teşebbüs, kasten yaralama eyleminin daha ağır bir niteliği olarak değerlendirilmelidir.\n*   TCK 87 (Neticesi Sebebiyle Ağırlaşmış Yaralama) hükümleri, yaralanmanın ölümle sonuçlanma tehlikesini içerdiği için Kasten Yaralama suçunun nitelikli halini belirlemede kritik rol oynar.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\n\nKardeşinizin eylemi, basit bir kasten yaralama eyleminden ziyade, **kasten öldürmeye teşebbüs** suçunu da içerir. Bu iki suçun birlikte değerlendirilmesi sonucunda ceza sorumluluğu ağırlaşır.\n\n1.  **Kasten Yaralama:** Bıçakla yapılan saldırı nedeniyle TCK 86 kapsamında yaralama suçu oluşur. Mağdurun durumu (ameliyatla kurtulması) ve yaralanmanın ağırlığı, TCK 87 hükümleri çerçevesinde değerlendirilmelidir.\n2.  **Kasten Öldürmeye Teşebbüs:** Failin eylemi, mağdurun ölümüne yönelik bir kastla başlatılmış olup tamamlanamamıştır. Bu durum, TCK 35 kapsamında ayrıca cezalandırılmayı gerektirir.\n\n**Ceza Değerlendirmesi:**\nFail, hem kasten yaralama hem de kasten öldürmeye teşebbüs suçlarından sorumlu olacaktır. Ceza, bu iki suçun ağırlığı dikkate alınarak toplanacak veya en ağır ceza üzerinden belirlenecektir. Kasten öldürmeye teşebbüsün cezası (on yıldan onsekiz yıla kadar hapis) kasten yaralama cezasından daha ağırdır.\n\n**Atılacak Hukuki Adımlar:**\n*   Olayın tüm delilleri (tanık ifadeleri, tıbbi raporlar, olay yeri incelemesi) toplanmalıdır.\n*   Failin eyleminin nedenleri ve mağdurun durumu (ameliyat süreci) TCK 82 (Nitelikli Haller) ve TCK 311 (Yargılamanın Yenilenmesi) açısından incelenmelidir.\n\n**Özet:** Fail, kasten yaralama ve kasten öldürmeye teşebbüs suçlarından sorumlu olup, bu suçların cezaları birlikte değerlendirilerek belirlenecektir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 20.0,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "santiyede-is-kazasi",
+      "soru": "Şantiye şefiyim. İskeleden düşen bir işçi hayatını kaybetti, emniyet kemeri takılmamıştı. Hakkımda 'taksirle öldürme' soruşturması açıldı. Ne ceza öngörülüyor?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 85"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 85"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 85"
+        ]
+      },
+      "kavramlar": [
+        "taksirle öldürme",
+        "Nitelikli Hâller",
+        "TCK 171"
+      ],
+      "kaynaklar": [
+        "TCK 85",
+        "TCK 137",
+        "TCK 171",
+        "TCK_GEREKCE 171",
+        "TCK_GEREKCE 85",
+        "TCK 82",
+        "TCK 83",
+        "TCK_GEREKCE 83"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nBu mütalaa, sunulan kaynaklar ve olay örgüsü dikkate alınarak hazırlanmıştır. Olayda meydana gelen hukuki durumu tespit etmek ve olası cezai sonuçları değerlendirmek amacıyla, Türk Ceza Kanunu (TCK) hükümleri ile ilgili mevcut veriler incelenmiştir.\n\n### ADIM 1: Olay Haritalama\n\nOlayda tek bir fail (Siz - Şantiye Şefi) ve tek bir fiil (İşçi ölümüne neden olan ihmal) bulunmaktadır. Bu durum, temel olarak **taksirle öldürme** suçunun oluşup oluşmadığının incelenmesini gerektirmektedir.\n\n### ADIM 2: Her Suç İçin 5-Adımlı Analiz\n\n#### Suç 1: Taksirle Öldürme (Temel Suç)\n\n**1. Fiil:** Şantiye şefi olarak, işçi düşme riskini ortadan kaldırmak için gerekli tedbirleri almamış olmanız ve emniyet kemerinin kullanılmamasını göz ardı etmeniz sonucu bir kişinin ölmesi.\n**2. Hukuki Nitelendirme:** Taksirle Öldürme suçu oluşup oluşmadığı incelenmektedir (TCK Madde 85).\n**3. Maddi Unsur Kontrolü:** Fiil, netice (ölüm) ve nedensellik bağı mevcuttur. İhmal eylemi ile ölüm sonucu arasında doğrudan bir bağ bulunmaktadır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa, rıza veya hukuka uygunluk sebebi bulunmamaktadır. İşçi düşme riskini ortadan kaldırma yükümlülüğünüzün ihmali nedeniyle ölüm meydana gelmiştir. **Hukuka aykırılık devam etmektedir, suç oluşmuştur.**\n**5. Ceza ve Sonuç:**\n*   TCK Madde 85/1 uyarınca, taksirle bir insanın ölümüne neden olan kişi iki yıldan altı yıla kadar hapis cezası ile cezalandırılır.\n*   Kaynaklar, bu suçun oluşumu için fiilin başkalarının hayatı bakımından tehlikeli olması ve zarar neticesinin meydana gelmesi gerektiğini belirtmektedir (KAYNAK 4).\n\n#### Suç 2: Genel Güvenliğin Taksirle Tehlikeye Sokulması (İhmalin Niteliği)\n\n**1. Fiil:** İş güvenliği tedbirlerinin ihmali sonucu genel güvenliğin tehlikeye sokulması.\n**2. Hukuki Nitelendirme:** Taksirle Genel Güvenliğin Tehlikeye Sokulması suçu oluşmuştur (TCK Madde 171).\n**3. Maddi Unsur Kontrolü:** İhmal, genel güvenliği tehlikeye sokan fiilin taksirle işlenmesi olarak değerlendirilmelidir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** İhmal sonucu tehlike oluşmuştur. **Hukuka aykırılık devam etmektedir, suç oluşmuştur.**\n**5. Ceza ve Sonuç:** TCK Madde 171/1 uyarınca, neden olan kişi üç aydan bir yıla kadar hapis cezası ile cezalandırılır.\n\n#### Suç 3: Kasten Öldürmenin İhmali Davranışla İşlenmesi (İhmalin Cezai Etkisi)\n\n**1. Fiil:** Şantiye şefinin, yükümlülüklerini ihmal etmesi sonucu ölümün meydana gelmesi.\n**2. Hukuki Nitelendirme:** Kasten öldürmenin ihmali davranışla işlenmesi hükümleri incelenmelidir (TCK Madde 83).\n**3. Maddi Unsur Kontrolü:** İhmalin icrai davranışa eşdeğer olup olmadığı ve bu durumun cezayı nasıl etkileyeceği değerlendirilmelidir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Kaynaklar, ihmal ile icrai davranışın eşdeğer kabul edilebilmesi için kişinin yükümlülüğünün bulunması ve önceden tehlikeli bir durum oluşturması gerektiğini belirtmektedir (KAYNAK 7).\n**5. Ceza ve Sonuç:** TCK Madde 83/3 uyarınca, ihmal davranışla işlenen kasten öldürme suçunda cezada indirim yapılmayabilir; hapis cezası on yıldan onbeş yıla kadar hükmolunabilir.\n\n### ADIM 3: İçtima Değerlendirmesi\n\nOlayda birden fazla suç unsuru mevcuttur ve bu suçlar birbirini desteklemektedir (Taksirle Öldürme, Genel Güvenliğin Tehlikeye Sokulması ve İhmal Davranışla İşlenen Kasten Öldürme). Bu durum, **gerçek içtima** hükümlerinin uygulanmasını gerektirir.\n\n### Pratik Sonuç\n\nSizin durumunuzda, işçinin ölümü için birden fazla suçun (Taksirle Öldürme ve Genel Güvenliğin Tehlikeye Sokulması) aynı anda oluşmuş olması nedeniyle cezai sorumluluğunuz değerlendirilecektir.\n\n**Ceza Değerlendirmesi:**\n1.  **Taksirle Öldürme:** TCK Madde 85/1 uyarınca, iki yıldan altı yıla kadar hapis cezası öngörülmektedir.\n2.  **Genel Güvenliğin Tehlikeye Sokulması:** TCK Madde 171/1 uyarınca, üç aydan bir yıla kadar hapis cezası öngörülmektedir.\n3.  **İhmal Davranışla İşlenen Kasten Öldürme:** TCK Madde 83/3 hükümleri dikkate alınarak, cezada indirim yapılmayabileceği belirtilmiştir.\n\n**Şikayet Durumu ve Hukuki Adımlar:**\nBu suçlar (Taksirle Öldürme ve Genel Güvenliğin Tehlikeye Sokulması) kanunda şikâyet öngörülmeyen suçlardır; bu nedenle soruşturma savcılıkça kendiliğinden yürütülecektir.\n\n**Tutuklama İhtimali:**\nSuçun ağırlığı ve meydana gelen ölüm neticesi göz önüne alındığında, kuvvetli suç şüphesi ve delil karartma şüphesi bulunması halinde tutuklama tedbiri gündeme gelebilir (CMK 100).\n\n**Özetle:** Olayda, ihmal sonucu meydana gelen ölüm nedeniyle Taksirle Öldürme suçu ile Genel Güvenliğin Tehlikeye Sokulması suçu oluşmuştur. Bu durum, ceza sorumluluğunuzun belirlenmesinde dikkate alınacaktır.\n\nProfesyonel danışmanlık alınarak delillerin toplanması ve hukuki süreçlerin yönetilmesi tavsiye edilir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 21.3,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "twitterda-hedef-gosterme",
+      "soru": "Birisi Twitter'da adımı ve fotoğrafımı paylaşıp 'şerefsiz, adresini biliyoruz, yakında görüşeceğiz' yazdı. Herkes görüyor. Ne suç oluşur?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 125",
+        "TCK 106"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 125",
+          "TCK 106"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 125",
+          "TCK 106"
+        ]
+      },
+      "kavramlar": [
+        "hakaret",
+        "tehdit",
+        "haksız tahrik",
+        "İtibar Zedeleme"
+      ],
+      "kaynaklar": [
+        "TCK 125",
+        "TCK 106",
+        "TCK 29",
+        "TCK 129",
+        "TCK_GEREKCE 125",
+        "TCK_DOKTRIN 29",
+        "TCK_GEREKCE 106",
+        "TCK 28"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve kaynaklar ışığında, Twitter üzerinden yapılan paylaşım eylemi birden fazla suçun unsurlarını içermektedir. Bu mütalaa, olayın tüm boyutlarını tespit etmek ve pratik hukuki sonuçları ortaya koymak amacıyla hazırlanmıştır.\n\n#### ADIM 1: Olay Haritalama\nOlayda tek bir fail (paylaşımı yapan kişi) ve bu fail tarafından gerçekleştirilen birden fazla fiil bulunmaktadır:\n1.  Mağdurun adını ve fotoğrafını kamuya açık bir platformda paylaşma.\n2.  Mağdura yönelik aşağılayıcı sözler kullanma (\"şerefsiz\").\n3.  Mağdura karşı gelecekteki eylemlerle ilgili tehditte bulunma (\"adresini biliyoruz, yakında görüşeceğiz\").\n\n#### ADIM 2: Her Suç İçin 5-Adımlı Analiz\n\n---\n### Suç 1: Hakaret (Sözlü İfade)\n**1. Fiil:** Fail, mağdurun şerefine yönelik aşağılayıcı bir söz kullanmıştır.\n**2. Hukuki Nitelendirme:** TCK Madde 125 — Hakaret.\n**3. Maddi Unsur Kontrolü:** Mağdura onur, şeref ve saygınlığını rencide edebilecek nitelikte somut bir fiil (söz) isnat edilmiştir. Nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda meşru müdafaa, rıza veya hukuka uygunluk sebebi bulunmamaktadır. Hakaret suçu oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 125/1 uyarınca hakaret suçunun cezalandırılması söz konusudur. Kaynakta belirtilen ceza aralığı: üç aydan iki yıla kadar hapis veya adlî para cezası.\n*   **Şikâyet Durumu:** TCK Madde 131/1 uyarınca, kamu görevlisine karşı görevinden dolayı hakaret hariç, hakaret suçunun soruşturulması ve kovuşturulması mağdurun şikayetine bağlıdır. Ancak bu olay özel bir kamu görevi ilişkisi içermediği için, kanunda şikayet öngörülmeyen suçlar resen soruşturulur.\n\n---\n### Suç 2: Hakaretin Alenen İşlenmesi\n**1. Fiil:** Fail, hakaret içeren ifadeyi Twitter gibi kamuya açık bir platformda paylaşmıştır.\n**2. Hukuki Nitelendirme:** TCK Madde 125/4 — Hakaretin alenen işlenmesi halinde ceza artırımı.\n**3. Maddi Unsur Kontrolü:** Hakaret fiili alenen (kamuoyu önünde) gerçekleştirilmiştir.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Aleniyet unsuru mevcuttur.\n**5. Ceza ve Sonuç:** TCK Madde 125/4 uyarınca ceza altıda biri oranında artırılır.\n\n---\n### Suç 3: Tehdit\n**1. Fiil:** Fail, mağdura gelecekteki eylemlerle ilgili olarak \"adresini biliyoruz, yakında görüşeceğiz\" diyerek korku ve baskı oluşturmuştur.\n**2. Hukuki Nitelendirme:** TCK Madde 106 — Tehdit.\n**3. Maddi Unsur Kontrolü:** Fail, mağdurun hayatına veya vücut bütünlüğüne yönelik bir saldırı gerçekleştireceği yönünde bir beyanda bulunmuştur. Bu durum, tehdidin objektif olarak ciddî bir mahiyet arz etmesini sağlamaktadır (Kaynak 7).\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Tehdit, mağdurun huzur ve sükununa karşı bir güvensizlik duygusu yaratmaktadır. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** Tehdidin niteliği, tehdidin konusunun (görüşme/yaklaşma) gerçekleşip gerçekleşmemesinden bağımsız olarak, tehdit eden kişinin iradesine bağlıdır. Kaynakta belirtilen ceza aralığı: altı aydan iki yıla kadar hapis cezası.\n*   **Şikâyet Durumu:** TCK Madde 106/1'deki tehdidin konusunun (hayat, vücut bütünlüğü) gerçekleşip gerçekleşmemesi tehdidin suç oluşması bakımından önemli değildir. Tehdit suçu, mağdurun şikayetine bağlıdır.\n\n---\n### ADIM 3: Genel Değerlendirme (İçtima)\n\n**İçtima Değerlendirmesi:** Olayda hakaret ve tehdit ayrı ayrı fiillerle işlenmiştir. Bu suçlar birbirini tamamlamasa da, failin eylemleri bir bütün olarak mağdurun şeref ve huzuruna yönelik saldırı teşkil etmektedir. Bu durum, TCK 44 uyarınca fikri içtima ile değerlendirilebilir; ancak her iki suçun da ayrı ayrı cezalandırılması hukuki açıdan daha uygun olacaktır.\n\n**Pratik Sonuç:**\nFail, mağdura karşı hem hakaret hem de tehdit suçlarını aynı anda işlemiştir. Bu fiillerin tamamı, mağdurun kişilik haklarına ve huzuruna yönelik saldırılar olarak değerlendirilmelidir.\n\n### Pratik Cevap ve Hukuki Adımlar\n\n1.  **Suçların Tespiti:** Fail hakkında **Hakaret (TCK 125)** ve **Tehdit (TCK 106)** suçları oluşmuştur. Hakaretin alenen işlenmesi nedeniyle ayrıca TCK 125/4 hükümleri de uygulanır.\n2.  **Ceza Durumu:** Her iki suçun da ceza aralıkları, kaynaklarda belirtilen alt ve üst sınırlar çerçevesinde değerlendirilecektir. Tehdit için hapis cezası (altı aydan iki yıla kadar), hakaret için ise hapis veya adlî para cezası söz konusudur.\n3.  **Şikayet Durumu:** Hem hakaret hem de tehdit suçları, mağdurun şikayeti üzerine soruşturulur ve kovuşturulur (TCK 131/1 ve TCK 106/1). Bu nedenle mağdurun şikâyet hakkı bulunmaktadır.\n4.  **Atılacak Hukuki Adımlar:** Mağdur, derhal Cumhuriyet Başsavcılığı'na suç duyurusunda bulunarak gerekli soruşturmanın başlatılmasını talep etmelidir. Delillerin toplanması ve fail hakkında gerekli hukuki işlemlerin yapılması gerekmektedir.\n\n**Özetle:** Fail, mağdura karşı hem sözlü hakaret hem de gelecekteki eylemlerle ilgili tehdit suçlarını işlemiştir. Mağdurun şikayeti ile bu suçlar soruşturulacaktır.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 21.3,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "kasadan-para-alma",
+      "soru": "Çalıştığım markette birkaç ay boyunca kasadan küçük miktarlarda para aldım, toplam 20 bin lira oldu. Patron fark etti ve şikâyetçi olacak. Ne ceza alırım?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 155|TCK 141",
+        "TCK 43"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 155|TCK 141",
+          "TCK 43"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [
+        "rüşvet",
+        "zimmet",
+        "zimmetine karşı suçlar"
+      ],
+      "kaynaklar": [
+        "TCK 252",
+        "TCK 247",
+        "TCK_GEREKCE 247",
+        "TCK 251",
+        "TCK 248",
+        "TCK_GEREKCE 248",
+        "TCK 12",
+        "TCK_DOKTRIN 12"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan kaynaklar ve olay tanımı ışığında, eylemin hukuki nitelendirilmesi ve olası sonuçları aşağıda detaylı olarak analiz edilmiştir.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda tek bir fail (çalışan) ve tek bir fiil (para alma) bulunmaktadır.\n\n#### ADIM 2 (Her Suç İçin 5-Adımlı Analiz)\n\n**### Suç 1: Zimmet / Güveni Kötüye Kullanma İddiası**\n**1. Fiil:** Fail, çalıştığı marketin kasasından birkaç ay boyunca toplam 20.000 TL para almıştır.\n**2. Hukuki Nitelendirme:** Olay, bir işverenin (özel sektör) zimmetine geçirilmiş malın (işletme fonları) yetkisiz olarak kullanılması veya zimmete geçirilmesi olarak değerlendirilebilir. Verilen kaynaklarda TCK 247 (Zimmet) suçu kamu görevlileri özelinde tanımlanmıştır. Ancak, bu olay özel sektör bağlamında işlendiği için, fiil genel olarak **Güveni Kötüye Kullanma** veya **Hırsızlık** kapsamında değerlendirilebilir.\n**3. Maddi Unsur Kontrolü:** Para alma eylemi (fiil) ve 20.000 TL'nin çıkarılması (netice) mevcuttur. Fiil ile netice arasında nedensellik bağı vardır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda, failin bu parayı alma konusunda işverene karşı bir hukuka aykırılık (haksızlık) bulunmaktadır. Bu eylem, iş ilişkisi gereği yüklenen güvenin ihlalidir ve suç teşkil eder. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** Verilen kaynaklarda bu özel durum için doğrudan bir ceza aralığı bulunmamaktadır. Ancak, fiilin niteliği itibarıyla zimmet veya hırsızlık hükümleri uygulanabilir. Şikâyet durumu, mağdurun (işverenin) şikâyet etmesiyle ortaya çıkacaktır.\n\n**### Suç 2: Rüşvet İddiası**\n**1. Fiil:** Olayda para alma eylemi gerçekleşmiştir.\n**2. Hukuki Nitelendirme:** Verilen kaynaklar (TCK Madde 252) rüşvet suçunu kamu görevlileri ile ilgili tanımlamaktadır. Bu olay özel sektör bağlamında gerçekleştiği için, TCK 252 kapsamında doğrudan bir rüşvet suçu oluşmamıştır.\n**3. Maddi Unsur Kontrolü:** Rüşvetin temel unsuru olan \"kamu görevlisi\" unsurunun bu olayda bulunmaması nedeniyle, TCK 252 hükümleri uygulanmaz.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Suçun hukuki niteliği, kaynaklarda belirtilen rüşvet suçunun özel tanımına uymaz.\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nOlayda tek bir fiil ve tek bir temel hukuki ihlal (güveni kötüye kullanma/zimmet) bulunmaktadır. Bu nedenle içtima (birden fazla suçun birleşmesi) söz konusu değildir.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\nSizin gerçekleştirdiğiniz eylem, işverenin size emanet ettiği paraları zimmetine geçirme veya güveni kötüye kullanma olarak değerlendirilebilecek hukuki bir ihlal teşkil etmektedir. Bu durum, özel hukuk ilişkileri çerçevesinde tazminat ve cezai sorumluluk doğurur.\n\n*   **Ceza Durumu:** Verilen kaynaklar (TCK 252, TCK 247) kamu görevlileri özelinde tanımlanmıştır. Sizin durumunuzda, fiilin niteliği itibarıyla **zimmet** veya **güveni kötüye kullanma** hükümleri çerçevesinde soruşturma ve kovuşturma başlatılacaktır.\n*   **Şikâyet Durumu:** İşverenin şikâyet etmesi durumunda, bu durum hukuki süreçte delil olarak kullanılacak ve soruşturmanın başlamasına neden olacaktır.\n*   **Atılacak Hukuki Adımlar:** Soruşturma süreci başlatılırsa, olayın tüm detaylarını (para alma tarihleri, miktarları, işverenin tanıkları vb.) hazırlamak ve hukuki savunmayı güçlendirmek için gerekli delilleri toplamak esastır.\n\n---\n### Özet ve Pratik Tavsiye\n\n1.  **Suçun Niteliği:** Gerçekleşen eylem, özel sektör bağlamında **Güveni Kötüye Kullanma** veya **Zimmet** suçlarının unsurlarını barındırmaktadır.\n2.  **Ceza Riski:** Suçun niteliği ve miktarı itibarıyla, soruşturma sonucunda adli makamlarca inceleme başlatılacaktır.\n3.  **Şikâyet Durumu:** İşverenin şikâyet etmesi durumunda, hukuki süreç başlayacaktır.\n4.  **Atılacak Adımlar:** Soruşturma sürecinde savunmanızı güçlendirmek için tüm mali hareketlerinizi ve iş ilişkisindeki bağlamı detaylıca incelemek hayati önem taşımaktadır.\n\n*Profesyonel danışmanlık alınarak, soruşturma aşamasında hukuki süreç yönetimi en doğru şekilde yapılmalıdır.*",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 19.0,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "hagb-denetim-suresinde-yeni-dava",
+      "soru": "Üç yıl önce bir yaralama davasında HAGB kararı aldım. Şimdi trafikte tartıştığım biri hakkımda hakaret şikâyetinde bulundu. Eski dosyam açılır mı?",
+      "tekrar": 1,
+      "beklenen": [
+        "CMK 231"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "CMK 231"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "CMK 231"
+        ]
+      },
+      "kavramlar": [
+        "hakaret",
+        "hükmün açıklanmasının geri bırakılması",
+        "cismani zarar",
+        "İsnadın İspatı"
+      ],
+      "kaynaklar": [
+        "TCK 125",
+        "CMK 231",
+        "TCK 152",
+        "TCK 127",
+        "TCK 129",
+        "TCK 51",
+        "TCK 50",
+        "TCK_GEREKCE 127"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan bilgiler ve olay örgüsü ışığında, geçmişte alınan HAGB kararı ile yeni ortaya çıkan hakaret şikayeti arasındaki hukuki ilişki ve olası sonuçlar aşağıda detaylandırılmıştır.\n\n#### ADIM 1 (Olay Haritalama)\nOlayda iki temel hukuki durum bulunmaktadır:\n1. Geçmişte kesinleşmiş bir ceza hukuku kararı (HAGB).\n2. Yeni ortaya çıkan bir suç şikayeti (Hakaret).\n\n#### ADIM 2 (Her Suç İçin Analiz)\n\n**### Suç 1: Geçmişteki Yaralama Suçu ve HAGB Kararı**\n*   **1. Fiil:** Üç yıl önce yaralama davasında hüküm verilmiş ve HAGB kararı alınmıştır.\n*   **2. Hukuki Nitelendirme:** Bu durum, geçmişte işlenmiş bir ceza hukuku sürecinin sonucudur.\n*   **3. Maddi Unsur Kontrolü:** Mevcut olayda bu suçun yeniden yargılanması veya dosyanın açılması söz konusu değildir; bu durum geçmişteki yargılama sürecinin tamamlanmış halidir.\n*   **4. Hukuka Aykırılık Kontrolü (KRİTİK):** Geçmişte verilen HAGB kararı, o dönemdeki hukuki süreçlere uygun olarak verilmiştir. Bu karar, yeni bir suçun soruşturulması için otomatik bir zemin oluşturmaz.\n*   **5. Ceza ve Sonuç:** HAGB kararı, TCK 51 ve CMK 231 hükümleri çerçevesinde geçmişteki cezanın infazının ertelenmesi veya geri bırakılması ile ilgilidir. Bu karar, yeni bir hakaret şikayetinin hukuki durumunu doğrudan etkilemez.\n\n**### Suç 2: Yeni Hakaret Şikayeti**\n*   **1. Fiil:** Trafikte tartışma sırasında karşıdaki kişi hakkında hakaret şikayeti yapılmıştır.\n*   **2. Hukuki Nitelendirme:** Bu fiil, TCK Madde 125 kapsamında **Hakaret** suçunu oluşturur.\n*   **3. Maddi Unsur Kontrolü:** Hakaretin oluşması için, mağdurun onur, şeref ve saygınlığına saldıran somut bir fiil veya olgu isnat edilmesi gerekir (TCK 125/1).\n*   **4. Hukuka Aykırılık Kontrolü (KRİTİK):** Hakaret suçunun soruşturulması ve kovuşturulması, mağdurun şikayetine bağlıdır (TCK 131/1). Bu nedenle, hakaretin cezalandırılabilmesi için mağdurun şikayette bulunması gerekmektedir.\n*   **5. Ceza ve Sonuç:** Hakaret suçunun soruşturulması ve kovuşturulması, mağdurun şikayetine bağlıdır (TCK 131/1).\n\n#### ADIM 3 (Genel Değerlendirme)\n\n**### İçtima Değerlendirmesi**\nİki olay birbirinden bağımsızdır. Geçmişteki yaralama davası ile mevcut hakaret şikayeti arasında doğrudan bir içtima (birleşme) söz konusu değildir. HAGB kararı, yeni suçun hukuki niteliğini veya cezasını etkilemez.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\n\n1. **Eski Dosyanın Açılması:** Geçmişte verilen HAGB kararı, yeni hakaret şikayeti nedeniyle eski dosyanın yeniden açılmasını gerektiren bir hukuki zemin oluşturmamaktadır. Eski dosya, geçmişteki yargılamanın sonuçlarını taşır ve yeni suçla doğrudan bağlantılı değildir.\n2. **Hakaret Şikayetinin Durumu:** Yeni ortaya çıkan hakaret şikayetinin soruşturulması ve kovuşturulması, TCK 131/1 hükmü gereğince **mağdurun şikayetine bağlıdır**. Mağdurun şikayette bulunmaması halinde, savcılık resen (kendiliğinden) soruşturma başlatamaz.\n\n**Atılacak Hukuki Adımlar:**\n*   Mağdurun hakaret iddiasını resmi olarak şikayetçi olması gerekmektedir.\n*   Şikayet durumunda, olayın niteliği (hakaretin alenen mi yapıldığı, kimlerin bulunduğu vb.) ve varsa karşılıklı hakaret durumu (TCK 129) değerlendirilerek hukuki sonuç belirlenecektir.\n\n**Özet:** Geçmişteki HAGB kararı ile mevcut hakaret şikayeti arasında doğrudan bir bağlantı bulunmamaktadır. Yeni suçun takibi, mağdurun şikayetine bağlıdır.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 15.8,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "gozalti-suresi",
+      "soru": "Oğlum dün akşam bir kavga nedeniyle gözaltına alındı. En fazla ne kadar tutabilirler, avukatla görüşebilir mi?",
+      "tekrar": 1,
+      "beklenen": [
+        "CMK 91",
+        "CMK 154"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "CMK 91",
+          "CMK 154"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [],
+      "kaynaklar": [],
+      "mutalaa": "Gözaltına alınan kişinin kimliği ve olayın detayları hakkında bilgi verilmelidir.?",
+      "ek_soru": "Gözaltına alınan kişinin kimliği ve olayın detayları hakkında bilgi verilmelidir.?",
+      "hatalar": [],
+      "sure_sn": 0.4,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "komsu-kavgasinda-uzlastirma",
+      "soru": "Komşumla kavga ettik, ikimiz de birbirimizi hafifçe yaraladık ve şikâyetçi olduk. Savcılık uzlaştırmacı atadı. Uzlaşırsam ne olur, kabul etmezsem ne olur?",
+      "tekrar": 1,
+      "beklenen": [
+        "CMK 253"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "CMK 253"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "CMK 253"
+        ]
+      },
+      "kavramlar": [
+        "kasten yaralama",
+        "uzlaşma",
+        "adli süreç"
+      ],
+      "kaynaklar": [
+        "TCK 86",
+        "CMK 255",
+        "TCK 288",
+        "TCK 87",
+        "CMK 253",
+        "TCK_GEREKCE 86",
+        "CMK 254",
+        "TCK 88"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve kaynaklar ışığında, komşunuzla aranızdaki kasten yaralama olayının hukuki boyutlarını, uzlaşma sürecinin sonuçlarını ve uzlaşma yapılmaması durumunda izlenecek yolları aşağıda detaylıca analiz edilmiştir.\n\n#### I. Olayın Hukuki Nitelendirilmesi\n\nOlay, taraflar arasında karşılıklı olarak gerçekleşen **Kasten Yaralama** suçunu oluşturmaktadır. Bu suçun temel dayanağı Türk Ceza Kanunu Madde 86'dır.\n\n*   **TCK Madde 86/1:** Kasten yaralama fiilinin temel tanımını içerir ve bu fiilin cezalandırılmasını düzenler.\n*   **TCK Madde 86/2:** Yaralanmanın niteliğine göre ceza farklılıkları içerir. Özellikle, yaralanmanın basit tıbbi müdahaleyle giderilebilecek ölçüde hafif olması hâlinde, mağdurun şikâyeti üzerine, altı aydan bir yıl altı aya kadar hapis veya adlî para cezasına hükmolunması mümkündür.\n\n#### II. Uzlaşma Sürecinin Hukuki Sonuçları (CMK ve TCK Açısından)\n\nSoru, savcılık tarafından uzlaştırmacı atanması durumunda ne olacağı ile uzlaşılmaması durumunda ne olacağını sormaktadır. Bu durum, Ceza Muhakemesi Kanunu (CMK) hükümleri çerçevesinde değerlendirilmelidir.\n\n**A. Uzlaşma Yapılması Durumunda:**\n\n1.  **Hukuki Dayanak:** CMK Madde 255, aralarında iştirak ilişkisi olsun veya olmasın birden çok kişi tarafından işlenen suçlarda uzlaşmanın mümkün olduğunu belirtmektedir. Ayrıca, CMK Madde 253 ve ilgili maddeleri, uzlaştırma işlemlerinin usulünü düzenler.\n2.  **Sonuç:** Taraflar, Kasten Yaralama suçunun sorumluluğu hakkında anlaşarak uzlaşma yoluna giderler. Uzlaşmanın gerçekleşmesi halinde, bu durum kovuşturma sürecini etkileyerek davanın sonuçlanması için bir zemin oluşturur. Uzlaşma sonucunda tarafların edimlerini yerine getirmesi halinde, mahkemece davanın düşmesine karar verilebilir (CMK Madde 254).\n\n**B. Uzlaşma Yapılmaması Durumunda:**\n\n1.  **Hukuki Süreç:** Taraflar uzlaşmayı kabul etmezlerse, soruşturma ve kovuşturma süreci normal yollarına devam eder. Savcılık tarafından başlatılan süreçte, deliller toplanır ve yargılama süreci ilerler.\n2.  **Sonuç:** Uzlaşma sağlanmadığı takdirde, taraflar hakkında ceza davası açılır ve mahkemece yargılama yapılır. Bu durumda, Kasten Yaralama suçunun niteliklerine (TCK 86/1, 86/2 vb.) göre cezalar belirlenir.\n\n#### III. Pratik Sonuç ve Değerlendirme\n\n**Uzlaşma Yaparsanız:**\nEğer taraflar uzlaşmayı kabul ederse, hukuki süreç, ceza davası yerine uzlaşma yoluyla sonuçlanabilir. Bu yol, tarafların kendi iradeleriyle sorunu çözmelerini sağlar ve yargılama sürecinin önüne geçebilir.\n\n**Uzlaşma Yapmazsanız:**\nUzlaşma sağlanmazsa, olay hakkında resmi bir kovuşturma süreci başlar. Savcılık, toplanan deliller ışığında gerekli işlemleri yapar ve mahkemece Kasten Yaralama suçundan cezai sorumluluk belirlenir. Bu süreçte, yaralanmaların niteliği (hafiflik, tıbbi müdahale gerekliliği) ve tarafların beyanları ceza miktarını etkileyecektir.\n\n**Özetle:** Uzlaşma, hukuki bir alternatif olup, yargı yoluna gitmeden sorunun çözülmesini sağlar. Uzlaşma yapılmaması halinde ise, suçun niteliğine göre (TCK 86) cezai sorumluluk doğar ve bu durum mahkeme sürecine taşınır.\n\n---\n**Hukuki Adımlar Özeti:**\n\n1.  **Uzlaşma Yolu:** Tarafların uzlaşma müzakerelerini yapması, CMK hükümleri çerçevesinde davanın düşmesi veya anlaşmanın sağlanması yolunu açar.\n2.  **Yargılama Yolu:** Uzlaşma sağlanmazsa, soruşturma ve kovuşturma süreci devam eder; bu süreçte Kasten Yaralama suçunun niteliklerine göre cezai sorumluluk belirlenir.\n\n*Profesyonel danışmanlık alınarak olayın tüm detayları ışığında en uygun hukuki stratejinin belirlenmesi tavsiye edilir.*",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 15.7,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "karsiliksiz-cek",
+      "soru": "Bir müşterimin mal karşılığı verdiği 100 bin liralık çek karşılıksız çıktı. Dolandırıcılık davası açabilir miyim?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 157"
+      ],
+      "kapsama": {
+        "bulunan": [
+          "TCK 157"
+        ],
+        "eksik": [],
+        "oran": 1.0,
+        "yanitta": [
+          "TCK 157"
+        ]
+      },
+      "kavramlar": [
+        "dolandırıculuk",
+        "dolandırıcılık",
+        "rüşvet"
+      ],
+      "kaynaklar": [
+        "TCK 158",
+        "TCK 157",
+        "TCK 252",
+        "TCK_GEREKCE 158",
+        "TCK_GEREKCE 157",
+        "TCK 159",
+        "TCK 163",
+        "TCK_GEREKCE 163"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nMüşterinizin durumu, malvarlığına karşı işlenmiş bir dolandırıcılık suçunun unsurlarını barındırmaktadır. Sunulan kaynaklar ışığında, bu olayın hukuki nitelendirilmesi ve atılması gereken adımlar aşağıda detaylandırılmıştır.\n\n### ADIM 1 & 2: Olay Haritalama ve Suç Analizi\n\nOlayda tek bir fiil (çek karşılığı para verme) gerçekleşmiştir. Bu fiil, hileli davranışlarla bir kişiyi aldatarak malvarlığına karşı yarar sağlama unsurunu taşımaktadır.\n\n### Suç 1: Dolandırıcılık\n\n**1. Fiil:** Müşteri, karşılığında çekin geçerliliğine güvenerek 100.000 TL ödemiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 157 — Dolandırıcılık.\n**3. Maddi Unsur Kontrolü:** Müşteri, hileli davranışlarla (çekin karşılığında para verme eylemi) karşı tarafı aldatmış ve bu aldatma sonucu kendisine veya başkasına yarar sağlamıştır (100.000 TL). Fiil-netice arası nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü:** Olayda, hileli davranışlar ile aldatma gerçekleşmiştir ve bu durum mağdurun zararına olmuştur. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 157 uyarınca, fail hakkında bir yıldan beş yıla kadar hapis ve beşbin güne kadar adlî para cezası verilebilir.\n\n### Suç 2: Nitelikli Dolandırıcılık İhtimali\n\nMüşterinin eyleminin nitelikli olup olmadığı, TCK Madde 158 hükümleri çerçevesinde değerlendirilmelidir. Kaynaklar, dolandırıcılığın hangi hallerde ağırlaştırılacağını belirtmektedir (dinî inanç istismarı, tehlikeli durumdan yararlanma vb.). Olayın spesifik detayları (örneğin, müşterinin hangi zayıflıktan yararlandığı) kaynaklarda belirtilmemiştir. Ancak, eğer hileli davranışlar belirli bir nitelik taşıyorsa, TCK 158 kapsamında değerlendirme yapılabilir.\n\n### ADIM 3: İçtima Değerlendirmesi ve Pratik Sonuç\n\n**İçtima Değerlendirmesi:** Olayda tek bir fiil (hile) gerçekleşmiştir. Bu nedenle, suçun nitelikli hallerinin (varsa) uygulanması halinde dahi fikri içtima söz konusu olmayıp, temel dolandırıcılık suçu üzerinden değerlendirme yapılacaktır.\n\n**Pratik Sonuç ve Hukuki Tavsiye:**\n\n1.  **Suçun Tespiti:** Müşterinizin eylemi, TCK Madde 157 kapsamında **Dolandırıcılık** suçunu oluşturmaktadır.\n2.  **Şikayet Durumu:** TCK 157 için şikayet şartı kaynaklarda belirtilmemiştir; bu nedenle kanunda şikâyet öngörülmeyen suçlar resen soruşturulur. Dolayısıyla, mağdurun (çekin karşılıksız çıkması nedeniyle) şikayetçi olması durumunda soruşturma başlatılabilir.\n3.  **Ceza:** TCK Madde 157 uyarınca fail hakkında bir yıldan beş yıla kadar hapis ve beşbin güne kadar adlî para cezası verilebilir.\n4.  **Nitelikli Durumlar:** Eğer dolandırıcılık eylemi, TCK 158'deki nitelikli hallerden (örneğin, kişinin zor şartlardan yararlanması gibi) birine uyuyorsa, ceza artırımı uygulanabilir.\n\n### Sonuç ve Hukuki Adımlar\n\nMüşteriniz hakkında **Dolandırıcılık** suçundan soruşturma başlatılması talep edilebilir. Mağdurun şikayetçi olması durumunda, yetkili makamlar tarafından soruşturma yürütülecektir.\n\n*   **Hukuki Adım:** Mağdurun, çekin karşılıksız çıkması nedeniyle ilgili Cumhuriyet Başsavcılığına suç duyurusunda bulunması gerekmektedir.\n*   **Ceza Beklentisi:** Temel olarak TCK 157 kapsamında bir yıldan beş yıla kadar hapis cezası öngörülmektedir.\n*   **HAGB/Paraya Çevirme:** Ceza, alt sınırdan verilirse HAGB (hükmün açıklanmasının geri bırakılması) hükümleri CMK Madde 231/5 çerçevesinde değerlendirilebilir.\n\nProfesyonel danışmanlık alınarak delillerin toplanması ve soruşturmanın takibi gerekmektedir.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 17.6,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    },
+    {
+      "id": "gece-bicakla-gasp",
+      "soru": "Gece eve dönerken iki kişi önümü kesti, biri bıçak gösterdi ve telefonumla cüzdanımı aldılar. Yakalanırlarsa ne kadar ceza alırlar?",
+      "tekrar": 1,
+      "beklenen": [
+        "TCK 148",
+        "TCK 149"
+      ],
+      "kapsama": {
+        "bulunan": [],
+        "eksik": [
+          "TCK 148",
+          "TCK 149"
+        ],
+        "oran": 0.0,
+        "yanitta": []
+      },
+      "kavramlar": [
+        "hırsızlık",
+        "Tehdit"
+      ],
+      "kaynaklar": [
+        "TCK 141",
+        "TCK 106",
+        "TCK 142",
+        "TCK 143",
+        "TCK_GEREKCE 106",
+        "TCK 28",
+        "TCK 146",
+        "TCK_GEREKCE 146"
+      ],
+      "mutalaa": "### Hukuki Mütalaa\n\nSunulan olay ve kaynaklar ışığında, gerçekleşen eylemlerin Türk Ceza Kanunu (TCK) kapsamında hangi suçları oluşturduğunu, bu suçların hukuki niteliklerini ve olası ceza sonuçlarını aşağıda detaylıca analiz edilmiştir.\n\n---\n\n### ADIM 1: Olay Haritalama\n\nOlayda tek bir fail tarafından birden fazla fiil işlenmiş olup, bu fiiller aşağıdaki suçları oluşturmaktadır:\n1.  Malvarlığına karşı hırsızlık (cüzdan ve telefonun alınması).\n2.  Hürriyete karşı tehdit (bıçak gösterilmesi ve yol kesilmesi).\n\n---\n\n### ADIM 2: Her Suç İçin 5-Adımlı Analiz\n\n#### ### Suç 1: Hırsızlık (Malvarlığına Karşı Suç)\n\n**1. Fiil:** Fail, mağdurun rızası olmadan cüzdan ve telefonu almıştır.\n**2. Hukuki Nitelendirme:** TCK Madde 141 — Hırsızlık.\n**3. Maddi Unsur Kontrolü:** Mağdura ait taşınır bir malın, zilyedinin rızası olmaksızın bulunduğu yerden alınması fiili mevcuttur. Nedensellik bağı mevcuttur.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda mağdurun rızası bulunmadığından, hırsızlık suçu oluşmuştur. Mağdurun savunma veya hukuka uygunluk sebebi mevcut değildir. Hukuka aykırılık devam etmektedir, suç oluşmuştur.\n**5. Ceza ve Sonuç:** TCK Madde 141/1 uyarınca, bu suçtan dolayı bir yıldan üç yıla kadar hapis cezası verilir. Ayrıca, olay gece vakti işlendiği için TCK Madde 143/1 gereğince ceza yarı oranında artırılır.\n\n#### ### Suç 2: Tehdit (Hürriyete Karşı Suç)\n\n**1. Fiil:** Fail, bıçak göstererek mağduru korkutmuş ve yolunu kesmiştir.\n**2. Hukuki Nitelendirme:** TCK Madde 106 — Tehdit.\n**3. Maddi Unsur Kontrolü:** Fail, mağdurun hayatına veya vücut bütünlüğüne yönelik bir saldırı gerçekleştireceğinden bahisle tehditte bulunmuştur. Bu fiil, tehdidin unsurlarını (kötülük/saldırı) oluşturmaktadır.\n**4. Hukuka Aykırılık Kontrolü (KRİTİK):** Olayda mağdurun rızası veya meşru bir hak kullanımı söz konusu değildir. Tehdit suçu oluşmuştur. Mağdura karşı cebir ve şiddet unsurları da mevcut olduğundan, TCK Madde 28 kapsamında değerlendirilmelidir.\n**5. Ceza ve Sonuç:** TCK Madde 106/1 uyarınca tehdit suçundan altı aydan iki yıla kadar hapis cezası ile cezalandırılır. Ayrıca, tehdidin malvarlığına yönelik bir kötülük içerdiği göz önüne alındığında (cüzdan alma eylemi), bu durum TCK Madde 106/1'in ek hükmü kapsamında değerlendirilebilir.\n\n---\n\n### ADIM 3: Genel Değerlendirme ve İçtima\n\n**### İçtima Değerlendirmesi**\nİşlenen fiiller (hırsızlık ve tehdit), fail tarafından aynı olay sırasında, farklı amaçlarla gerçekleştirilmiş olup, bu durum **gerçek içtima** hükümlerine tabidir. Failin eylemleri, malvarlığına karşı suç ile hürriyete karşı suçun bir arada işlenmesi olarak değerlendirilmelidir.\n\n**### Pratik Sonuç (Kullanıcının Sorusuna Net Cevap)**\nFail, hem hırsızlık hem de tehdit suçlarından sorumlu olacaktır.\n\n*   **Hırsızlık Suçu:** TCK Madde 141 ve TCK Madde 143 hükümleri uygulanır. Hırsızlık için temel ceza aralığı bir yıldan üç yıla kadar hapis cezasıdır. Gece vakti işlenmesi nedeniyle bu ceza yarı oranında artırılır.\n*   **Tehdit Suçu:** TCK Madde 106 hükümleri uygulanır. Tehdit suçundan altı aydan iki yıla kadar hapis cezası söz konusu olabilir.\n\nFail, hem malvarlığına karşı işlediği hırsızlık suçundan hem de mağdurun huzur ve sükununa yönelik tehdit suçundan dolayı ayrı ayrı cezalandırılacaktır.\n\n**Atılacak Hukuki Adımlar:**\nMağdur, derhal kolluk kuvvetlerine (polis/jandarma) suç duyurusunda bulunmalıdır. Bu süreçte, olayın yaşandığı zaman ve yer bilgileri ile failin kimlik tespiti için gerekli deliller toplanmalıdır.\n\n**Özet:** Fail, hırsızlık ve tehdit suçlarından dolayı cezalandırılacaktır. Hukuki süreç, mağdurun şikayeti üzerine veya resen soruşturma yoluyla başlatılacaktır.",
+      "ek_soru": null,
+      "hatalar": [],
+      "sure_sn": 19.0,
+      "otomatik_kontrol_uyarisi": false,
+      "yanitlanan_ek_soru": null
+    }
+  ]
+}
