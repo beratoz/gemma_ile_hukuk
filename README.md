@@ -12,14 +12,16 @@ Halk ağzıyla yazılmış olayları analiz eder, **5 farklı hukuki kaynaktan**
 |---|---|
 | 🔒 **%100 Yerel** | Hiçbir veri internete çıkmaz |
 | 📚 **Multi-Corpus** | 5 farklı kaynak, 1695+ doküman |
-| 🧠 **Halk Dili Anlama** | 118 hukuki kavram, 578 halk dili eşlemesi (kök eşleşmesiyle: "çaldı*" → çaldılar) |
+| 🧠 **Halk Dili Anlama** | 118 hukuki kavram, 585 halk dili eşlemesi (kök eşleşmesiyle: "çaldı*" → çaldılar) |
 | ⚖️ **Ceza Tablosu ve Kontrol** | Fıkra bazında ceza/şikâyet tablosu; yanıttaki kaynaksız ceza aralıkları otomatik işaretlenir |
 | 🔍 **4 Aşamalı Pipeline** | Tercüman → Multi-Query Retrieval → Eksik Suç Kontrolü → Mütalaa |
 | 📐 **Hukuk Metodolojisi** | 5-adımlı per-suç analiz şablonu |
 | ⚡ **Halüsinasyon Koruması** | Resmi başlıklar + hukuka aykırılık kontrolü + sıkı prompt mühendisliği |
 | 🔎 **Hibrit Arama** | CPU üzerinde BM25 + çoklu vektör araması, RRF ile birleştirme |
 | ⏳ **İlerleme ve Akan Yanıt** | Gerçek analiz aşamaları, geçen süre ve üretilen metnin anlık gösterimi |
-| 💾 **Silinebilir Yerel Kayıt** | Son 100 mesaj tarayıcıda saklanır; tek düğmeyle silinir, kayıt kapatılabilir |
+| 🔗 **Atıf Denetimi** | Mütalaadaki her madde kanun verisiyle karşılaştırılır; olmayan madde/fıkra ve yanlış suç adı işaretlenir |
+| 📋 **Usul Tablosu** | Ceza, şikâyet, uzlaştırma, önödeme ve zamanaşımı dil modeli kullanılmadan çıkarılır |
+| 🗂️ **Dosya, Süre ve Mevzuat** | Dosya takibi, CMK süre hesaplayıcısı, beş kaynakta arama; kayıtlar bu bilgisayardaki SQLite dosyasında |
 | ❓ **Sınırlı Ek Soru** | Kritik belirsizlikte olay başına en fazla bir soru; atlayarak devam edilebilir |
 
 ---
@@ -29,12 +31,12 @@ Halk ağzıyla yazılmış olayları analiz eder, **5 farklı hukuki kaynaktan**
 ```
 React Frontend (5173) → FastAPI RAG Engine (8000) → LM Studio / Gemma 4B (1234)
                                 ↕
-                          ChromaDB (1695 doc)
+             ChromaDB (1695 doc) + SQLite (panel kayıtları)
 ```
 
 | Katman | Teknoloji | Görev |
 |---|---|---|
-| **Frontend** | React 19, Vite, Tailwind CSS | ChatGPT-tarzı sohbet arayüzü |
+| **Frontend** | React 19, Vite, Tailwind CSS | Hukukçu paneli: analiz, dosya, mevzuat, süre |
 | **RAG Engine** | Python, FastAPI, ChromaDB | 4-aşamalı hukuki analiz pipeline |
 | **LLM** | LM Studio, Gemma 4 E2B | Yerel dil modeli (OpenAI-uyumlu API) |
 
@@ -112,7 +114,7 @@ Tarayıcıda **http://localhost:8088** adresini açın. Gemma'nın LM Studio API
 
 İlk `setup` komutu yalnızca **E5 arama modelini (~1,13 GB)** indirir ve beş JSON kaynağının tamamını indeksler. Gemma indirilmez, hiçbir model imaja gömülmez. E5 ve oluşturulan ChromaDB ayrı Docker volume'larında kalır; tekrar hazırlıkta tamamlanmış indeks korunur ve tam E5 önbelleği varsa internet gerekmez. Normal API çalışması model indirmez. Yerel `data/chromadb` klasörüne dokunulmaz; Docker aynı kaynaklardan kendi **1695 kayıtlık koleksiyonunu** oluşturur. JSON içerikleri değişirse hazırlık eski indeksin üzerine yazmaz; kaynak değişikliğinde yeni bir indeks volume'u hazırlanmalıdır.
 
-Sonraki açılışlarda `docker compose up -d`, kapatmak için `docker compose down` yeterlidir. `down` kayıtlı E5 ve indeks volume'larını korur. **`docker compose down -v` bu iki volume'u siler** ve ilk hazırlığın yeniden yapılmasını gerektirir. Sohbet kaydı tarayıcıda kalır; arayüzden ayrıca silinir.
+Sonraki açılışlarda `docker compose up -d`, kapatmak için `docker compose down` yeterlidir. `down` kayıtlı E5 ve indeks volume'larını korur. Dosya, analiz ve süre kayıtları da ayrı bir volume'dadır. **`docker compose down -v` üçünü de siler, kayıtlar geri getirilemez** ve ilk hazırlığın yeniden yapılmasını gerektirir.
 
 `docker compose logs --tail 50 api web` hata ayıklama içindir. API model/koleksiyon bulunamadığı için açılmazsa önce `setup` komutunu tamamlayın. LM Studio erişilemiyorsa sunucuyu, model kimliğini ve ağ iznini kontrol edin. Konteyner içinden bilgisayara erişim adresi `host.docker.internal` olarak ayarlanmıştır; Linux'ta bunun için Compose `host-gateway` eşlemesi kullanır.
 
@@ -200,6 +202,76 @@ FastAPI terminalinde önce `conda activate hukuk` çalıştırın.
 | React | `cd frontend && npm run dev` | 5173 |
 
 Tarayıcıda aç: **http://localhost:5173**
+
+8000 portu doluysa (PowerShell):
+
+```powershell
+uvicorn main:app --app-dir backend --port 8001
+```
+
+```powershell
+$env:VITE_API_URL="http://localhost:8001/api/v1/analyze"; npm --prefix frontend run dev
+```
+
+Panel kayıtları `data/panel.db` dosyasındadır; yedeklemek için bu dosyayı kopyalamak yeterlidir. LM Studio kapalıyken analiz dışındaki sayfalar çalışır.
+
+Testler:
+
+```powershell
+python -m unittest backend.test_main backend.test_panel
+```
+
+```powershell
+npm --prefix frontend test
+```
+
+---
+
+## 🖥️ Hukukçu Paneli — 23 Aralık 2026
+
+Sohbet ekranı, hukukçunun çalışma biçimine göre bir panele dönüştü. Gerekçesi ve kaynakları: [docs/gereksinim-analizi.md](docs/gereksinim-analizi.md). Promptlar, model ayarları ve arama yöntemi değişmedi.
+
+### ➕ Neler eklendi
+
+| Ne | Nerede |
+|---|---|
+| Atıf denetimi: madde ve fıkra var mı, modele verildi mi, yazılan suç adı doğru mu | `backend/atiflar.py` |
+| Usul tablosu: ceza, şikâyet, uzlaştırma (CMK 253), önödeme (TCK 75), zamanaşımı (TCK 66) | `backend/usul.py` |
+| Süre hesaplayıcı: 12 işlem, resmî tatil, adli tatil, e-Tebligat; hesap adımları gösterilir | `backend/sureler.py` |
+| Mevzuat okuma ve arama, veri setinden sonra değişen maddeler için uyarı | `backend/mevzuat.py`, `backend/mevzuat_arama.py`, `data/mevzuat_durumu.json` |
+| Dosya, analiz, süre ve not kayıtları (SQLite, `data/panel.db`, gitignore'da) | `backend/veritabani.py`, `backend/panel_api.py` |
+| Sayfalar: ana sayfa, analizler, dosyalar, mevzuat, süreler; `Ctrl+K` ile madde arama | `frontend/src/sayfalar/` |
+| Analiz adımları: her adımı dil modeli mi, arama mı, kural mı yaptı | `AsamaCizelgesi.jsx` |
+| Word belgesi, kopyalama ve yazdırma görünümü | `frontend/src/lib/disaAktar.js` |
+| Yalnızca izinli adreslerden gelen istekleri kabul etme (`ALLOWED_HOSTS`) | `backend/main.py` |
+| Ontolojiye 7 halk dili karşılığı (`küfret*`, `yaşatmam`, `kırarak` ...) | `data/ontoloji/` |
+| Yeni paketler: `react-router`, `docx`, Source Sans/Serif yazı tipleri (yerelden sunulur) | `frontend/package.json` |
+
+### ➖ Neler çıktı
+
+| Ne | Yerine |
+|---|---|
+| `Chat.jsx`, `EmptyState`, `MessageBubble`, `MessageContent`, `TypingIndicator` | Panel sayfaları ve bileşenleri |
+| `lib/history.js` (tarayıcıda son 100 mesaj) | SQLite kayıtları. Eski sohbetler Analizler sayfasından aktarılabilir, tarayıcıdaki kayıt silinmez |
+| `lib/legalRefs.js` | `lib/atif.js` |
+
+### 🐛 Düzeltilen hata
+
+`penalties.py` bitişik yazılan sayıları yanlış okuyordu: "beş yıldan oniki yıla kadar" aralığında "oniki", "iki" sayılıyordu. Mütalaadaki ceza aralığı kontrolü de bundan etkileniyordu.
+
+### ✅ Doğrulama
+
+- 62 Python testi (23 mevcut, 39 yeni) ve 8 JS testi geçti; lint ve üretim derlemesi hatasız.
+- Arama ölçümü: LLM'siz 20/21 (%95), `--llm` 21/21 (%100, `google/gemma-3-1b` ile).
+- Panel gerçek ChromaDB ve LM Studio ile tarayıcıda denendi: analiz, ek soru, durdurma, Word çıktısı, dosya, süre, madde arama, mobil görünüm.
+- Denemeler bu bilgisayarda yüklü olan **`google/gemma-3-1b`** ile yapıldı; bu model 86/2'yi "Hakaret", 125/1'i "Şantaj" diye yazdı, atıf denetimi ikisini de işaretledi. **Gemma 4 E2B yüklü olmadığı için panel onunla denenmedi.**
+- Docker dosyaları güncellendi ve `docker compose config` ile denetlendi; imajlar yeniden derlenmedi.
+
+### ⚠️ Bilinen sınırlar
+
+- Mevzuat metinleri 7571 sayılı Kanun'a (24/12/2025) kadar günceldir. Panel sonradan değişen maddeleri işaretler, yeni metni göstermez.
+- İnfaz kaynağı yürürlükten kalkmış 2006 Tüzüğü'dür.
+- TCK 61 ve 328'in metni veri setinde yoktur.
 
 ---
 
@@ -393,6 +465,9 @@ Doğruluk oranı **%60-80** aralığında. Çoklu suç tespiti, içtima değerle
 - [x] Olay başına en fazla bir ek soru ve atlama seçeneği
 - [x] Arama kalitesini örnek vakalarla ölçme (`eval/`, 18 vaka)
 - [x] Fıkra bazında ceza tablosu ve ceza aralığı doğrulaması
+- [x] Şikâyet, uzlaştırma, önödeme ve zamanaşımı için kurallı usul tablosu
+- [x] Atıf denetimi, dosya ve süre takibi
+- [ ] Mevzuat verisini 7589 ve 7593 sayılı Kanunlara göre güncelleyip yeniden indeksleme
 - [ ] Ölçüm setini genişletme ve yanıt kalitesini (LLM çıktısı) otomatik puanlama
 - [ ] Her suç için ayrı mütalaa çağrısı ve cross-encoder re-ranker (gerekirse)
 - [ ] Sınırlı konuşma bağlamı (mevcut kayıt özelliği modele geçmişi göndermez)

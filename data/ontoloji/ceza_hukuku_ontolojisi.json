@@ -641,7 +641,11 @@
       "aşağılama",
       "ağır laf etme",
       "şerefine laf etme",
-      "iftira"
+      "iftira",
+      "küfret*",
+      "küfürler*",
+      "hakaret et*",
+      "sövdü*"
     ],
     "iliskili_1216_kavramlari": [
       "suç",
@@ -1847,7 +1851,9 @@
       "bitireceğim",
       "canını yakarım",
       "canını yakacağım",
-      "gebertirim"
+      "gebertirim",
+      "yaşatmam",
+      "sağ bırakmam"
     ],
     "iliskili_1216_kavramlari": []
   },
@@ -1880,7 +1886,8 @@
       "parçaladı*",
       "yaktı*",
       "çizdi*",
-      "zarar verdi*"
+      "zarar verdi*",
+      "kırarak"
     ],
     "iliskili_1216_kavramlari": []
   },

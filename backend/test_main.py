@@ -326,7 +326,7 @@ class ApiUcuTestleri(unittest.IsolatedAsyncioTestCase):
         import httpx
         with patch.object(self.app, "state", durum):
             tasima = httpx.ASGITransport(app=self.app)
-            async with httpx.AsyncClient(transport=tasima, base_url="http://test") as istemci:
+            async with httpx.AsyncClient(transport=tasima, base_url="http://localhost") as istemci:
                 return await istemci.post("/api/v1/analyze/stream", json=govde)
 
     async def test_sse_protokolu(self):

@@ -17,6 +17,7 @@ import os
 import re
 from typing import TYPE_CHECKING
 
+from atiflar import atiflari_denetle
 from penalties import aralik_uyarisi, ceza_tablosu, kaynaksiz_araliklar
 from prompts import EKSIK_SUC_PROMPTU, MUTALAA_PROMPTU, TERCUMAN_PROMPTU
 from retrieval import acik_madde_referanslari, maddeleri_bul
@@ -337,8 +338,19 @@ def belirsiz_olay_mi(istek, kavramlar: list[str]) -> bool:
     return not acik_madde_referanslari(istek.soru)
 
 
-def ilerleme(mesaj: str) -> dict:
-    return {"type": "progress", "message": mesaj}
+def ilerleme(adim: str, mesaj: str) -> dict:
+    """adim: panelin ilerleme cizelgesindeki asama kodu."""
+    return {"type": "progress", "adim": adim, "message": mesaj}
+
+
+def denetim_sonucu(mutalaa: str, referanslar: list[str], araliklar: list[str], durum) -> dict:
+    """Mutalaa bittikten sonra eklenen kural tabanli denetim bilgileri."""
+    depo = getattr(durum, "mevzuat", None)
+    return {
+        "model": durum.dil_modeli.model_adi,
+        "kaynaksiz_araliklar": araliklar,
+        "atiflar": atiflari_denetle(mutalaa, referanslar, depo) if depo else [],
+    }
 
 
 def sonuc(soru: str, kavramlar: list[str], referanslar: list[str], mutalaa: str, ek_soru: str | None = None) -> dict:
@@ -354,14 +366,14 @@ def sonuc(soru: str, kavramlar: list[str], referanslar: list[str], mutalaa: str,
 
 async def analiz_olaylari(istek, durum):
     """Tum analiz adimlarini calistirir ve her adimda istemciye bir olay gonderir."""
-    yield ilerleme("Analiz sırası bekleniyor…")
+    yield ilerleme("sira", "Analiz sırası bekleniyor…")
 
     async with durum.analiz_kilidi:
         asama = "Kavram çıkarma"
         try:
             soru = istek.analiz_metni()
 
-            yield ilerleme("Olay ve hukuki kavramlar inceleniyor…")
+            yield ilerleme("kavram", "Olay ve hukuki kavramlar inceleniyor…")
             kavramlar, ek_soru = await kavramlari_cikar(
                 soru,
                 durum.dil_modeli,
@@ -376,11 +388,11 @@ async def analiz_olaylari(istek, durum):
                 return
 
             asama = "Hibrit arama"
-            yield ilerleme("Kanun kaynakları anlam ve kelime eşleşmesiyle aranıyor…")
+            yield ilerleme("arama", "Kanun kaynakları anlam ve kelime eşleşmesiyle aranıyor…")
             referanslar, kaynak_metni, metadatalar = await kaynaklari_ara(soru, kavramlar, durum)
 
             asama = "Eksik suç kontrolü"
-            yield ilerleme("Kaynakların kapsamı kontrol ediliyor…")
+            yield ilerleme("kapsam", "Kaynakların kapsamı kontrol ediliyor…")
             eksikler = await eksik_suclari_guvenli_bul(soru, referanslar, metadatalar, durum.dil_modeli)
             if eksikler:
                 kavramlar = list(dict.fromkeys(kavramlar + eksikler))[:TOPLAM_MAKS_KAVRAM]
@@ -394,7 +406,7 @@ async def analiz_olaylari(istek, durum):
             }
 
             asama = "Mütalaa üretimi"
-            yield ilerleme("Yanıt hazırlanıyor…")
+            yield ilerleme("mutalaa", "Yanıt hazırlanıyor…")
             mesaj = f"{kaynak_metni}{tablo}SORU:\n{soru}"
             parcalar = []
             try:
@@ -413,13 +425,18 @@ async def analiz_olaylari(istek, durum):
             if not parcalar:
                 raise ValueError("Bos model yaniti")
 
-            uyari = aralik_uyarisi(kaynaksiz_araliklar("".join(parcalar), kaynak_metni + tablo))
+            yield ilerleme("denetim", "Atıflar ve ceza aralıkları denetleniyor…")
+            araliklar = kaynaksiz_araliklar("".join(parcalar), kaynak_metni + tablo)
+            uyari = aralik_uyarisi(araliklar)
             if uyari:
                 parcalar.append(uyari)
                 yield {"type": "token", "content": uyari}
 
             mutalaa = "".join(parcalar).strip()
-            yield sonuc(istek.soru, kavramlar, referanslar, mutalaa)
+            yield {
+                **sonuc(istek.soru, kavramlar, referanslar, mutalaa),
+                **denetim_sonucu(mutalaa, referanslar, araliklar, durum),
+            }
 
         except Exception as hata:
             print(f"{asama} başarısız: {type(hata).__name__}")

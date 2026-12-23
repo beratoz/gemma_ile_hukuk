@@ -11,6 +11,7 @@ secrets.*.json
 .claude/
 CLAUDE.md
 CONVERSATION_HISTORY.md
+gemmahukukcalisma/
 .gemini/
 .cache/
 models/
@@ -55,3 +56,6 @@ frontend/.env.*.local
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Panel verileri (dosya, analiz, sure kayitlari)
+data/panel.db*

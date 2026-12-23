@@ -147,7 +147,9 @@ SAYILAR = {
 BIRIM_GUN = {"yıl": 360, "ay": 30, "gün": 1}
 
 SAYI = r"(?:\d+|" + "|".join(sorted(SAYILAR, key=len, reverse=True)) + r")"
-SURE = rf"(?:{SAYI}\s+)+(?:yıl|ay|gün)(?:\s+(?:{SAYI}\s+)+(?:yıl|ay|gün))?"
+# Kanun bitisik ("oniki"), model ayri ("on iki") yazabilir; ikisi de taninir.
+BIRLESIK_SAYI = rf"{SAYI}(?:\s*{SAYI})*"
+SURE = rf"{BIRLESIK_SAYI}\s+(?:yıl|ay|gün)(?:\s+{BIRLESIK_SAYI}\s+(?:yıl|ay|gün))?"
 ARALIK_DESENI = re.compile(
     rf"(?<![\wçğıöşü])({SURE})(?:dan|den|tan|ten)\s+({SURE})(?:a|e|ya|ye)\s+kadar",
     re.IGNORECASE,

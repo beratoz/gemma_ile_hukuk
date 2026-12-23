@@ -12,6 +12,8 @@ x-python: &python
     EMBEDDING_MODEL_NAME: /data/huggingface/hub/models--intfloat--multilingual-e5-base/snapshots/d128750597153bb5987e10b1c3493a34e5a4502a
     DATASETS_PATHS: /app/datasets/tck_rag.json,/app/datasets/tck_gerekceleri_rag.json,/app/datasets/cmk_rag.json,/app/datasets/cgtik_rag.json,/app/datasets/genelhukumler_rag.json
     ONTOLOGY_PATH: /app/ontology.json
+    LEGISLATION_STATUS_PATH: /app/mevzuat_durumu.json
+    PANEL_DB_PATH: /data/panel/panel.db
     N_RESULTS: "8"
     LM_STUDIO_BASE_URL: ${DOCKER_LM_STUDIO_BASE_URL:-http://host.docker.internal:1234/v1}
     LM_STUDIO_API_KEY: ${DOCKER_LM_STUDIO_API_KEY:-lm-studio}
@@ -23,6 +25,7 @@ x-python: &python
   volumes:
     - chroma:/data/chroma
     - embeddings:/data/huggingface
+    - panel:/data/panel
 
 services:
   setup:
@@ -57,3 +60,4 @@ services:
 volumes:
   chroma:
   embeddings:
+  panel:
