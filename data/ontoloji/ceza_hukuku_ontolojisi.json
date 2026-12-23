@@ -643,6 +643,7 @@
       "şerefine laf etme",
       "küfret*",
       "küfür et*",
+      "küfürler*",
       "sövdü*",
       "sövüyor*",
       "hakaret et*"
@@ -1846,7 +1847,9 @@
       "canını yakarım",
       "canını yakacağım",
       "gebertirim",
-      "tehdit*"
+      "tehdit*",
+      "yaşatmam",
+      "sağ bırakmam"
     ],
     "iliskili_1216_kavramlari": []
   },
@@ -1879,7 +1882,8 @@
       "parçaladı*",
       "yaktı*",
       "çizdi*",
-      "zarar verdi*"
+      "zarar verdi*",
+      "kırarak"
     ],
     "iliskili_1216_kavramlari": []
   },

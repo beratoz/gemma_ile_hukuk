@@ -1,0 +1,135 @@
+{
+  "veri_tarihi": "2025-12-25",
+  "veri_aciklamasi": "TCK ve CMK metinleri 7571 sayılı Kanun (24/12/2025) değişikliklerini içerir.",
+  "kontrol_tarihi": "2026-12-23",
+  "kaynaklar": {
+    "TCK": {
+      "ad": "Türk Ceza Kanunu",
+      "kisa_ad": "TCK",
+      "tur": "Kanun",
+      "sayi": "5237",
+      "resmi_adres": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "CMK": {
+      "ad": "Ceza Muhakemesi Kanunu",
+      "kisa_ad": "CMK",
+      "tur": "Kanun",
+      "sayi": "5271",
+      "resmi_adres": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "CGTIK": {
+      "ad": "Ceza İnfaz Tüzüğü (mülga)",
+      "kisa_ad": "İnfaz Tüzüğü",
+      "tur": "Tüzük",
+      "sayi": "2006/10218",
+      "resmi_adres": "https://www.mevzuat.gov.tr/",
+      "uyari": "Bu metin 2006 tarihli İnfaz Tüzüğü'dür. Tüzüğün yerini 29/3/2020 tarihli ve 31083 sayılı Resmî Gazete'de yayımlanan Yönetmelik (2324 sayılı Cumhurbaşkanı Kararı) almıştır. Güncel hüküm olarak kullanmayın."
+    },
+    "TCK_GEREKCE": {
+      "ad": "TCK Madde Gerekçeleri",
+      "kisa_ad": "Gerekçe",
+      "tur": "Gerekçe",
+      "sayi": "5237"
+    },
+    "TCK_DOKTRIN": {
+      "ad": "TCK Genel Hükümler — doktrin (m. 1–41)",
+      "kisa_ad": "Doktrin",
+      "tur": "Doktrin",
+      "sayi": ""
+    }
+  },
+  "sonraki_degisiklikler": [
+    {
+      "kaynak": "TCK",
+      "madde": 31,
+      "islem": "7593 sayılı Kanun m. 2",
+      "yururluk": "2026-08-18",
+      "ozet": "Çocuklar için ağırlaştırılmış müebbet ve müebbet yerine uygulanan süreler artırıldı; ağır suçlarda yaş indirimini sınırlayan 4. fıkra eklendi."
+    },
+    {
+      "kaynak": "TCK",
+      "madde": 158,
+      "islem": "7589 sayılı Kanun m. 13",
+      "yururluk": "2026-07-31",
+      "ozet": "Suça iştiraki yalnızca banka hesabı veya ödeme aracı bilgilerini vermekle sınırlı olanlar için cezayı yarı oranında indiren 4. fıkra eklendi."
+    },
+    {
+      "kaynak": "TCK",
+      "madde": 233,
+      "islem": "7593 sayılı Kanun m. 3",
+      "yururluk": "2026-08-18",
+      "ozet": "Üç fıkranın da ceza aralığı artırıldı (1. fıkra: üç aydan iki yıla) ve 4. fıkra eklendi."
+    },
+    {
+      "kaynak": "CMK",
+      "madde": 80,
+      "islem": "7589 sayılı Kanun m. 14",
+      "yururluk": "2026-07-31",
+      "ozet": "Moleküler genetik inceleme sonuçlarının saklanması ve silinmesi yeniden düzenlendi; 3. ve 4. fıkralar eklendi."
+    },
+    {
+      "kaynak": "CMK",
+      "madde": 134,
+      "islem": "Anayasa Mahkemesi, E. 2023/128, K. 2026/36",
+      "yururluk": "2027-02-25",
+      "ozet": "Bilgisayarlarda arama, kopyalama ve elkoymayı düzenleyen madde iptal edildi. İptal kararı 25/2/2027'de yürürlüğe girecek."
+    },
+    {
+      "kaynak": "CMK",
+      "madde": 174,
+      "islem": "7593 sayılı Kanun m. 4",
+      "yururluk": "2026-08-18",
+      "ozet": "15 yaşını doldurmamış çocuklar hakkında sosyal inceleme yaptırılmaması, iddianamenin iadesi sebeplerine eklendi."
+    },
+    {
+      "kaynak": "CMK",
+      "madde": 226,
+      "islem": "Anayasa Mahkemesi, E. 2025/18, K. 2026/66",
+      "yururluk": "2027-04-16",
+      "ozet": "4. fıkranın üçüncü cümlesi (bildirimin müdafie yapılmasının yeterli sayılması) iptal edildi. İptal kararı 16/4/2027'de yürürlüğe girecek."
+    },
+    {
+      "kaynak": "CMK",
+      "madde": 231,
+      "islem": "7589 sayılı Kanun m. 15",
+      "yururluk": "2026-07-31",
+      "ozet": "HAGB'yi düzenleyen 5–14. fıkralar yeniden yazıldı. İki yıl sınırı ve beş yıllık denetim süresi korundu; işkence, eziyet ve kamu görevlisinin kötü muamele suçları kapsam dışı bırakıldı."
+    },
+    {
+      "kaynak": "CMK",
+      "madde": 247,
+      "islem": "7589 sayılı Kanun m. 16",
+      "yururluk": "2026-07-31",
+      "ozet": "3. fıkra değişti: sorgusu yapılmamış kaçak sanık hakkında mahkûmiyet ve ceza verilmesine yer olmadığı kararı verilemez."
+    },
+    {
+      "kaynak": "CMK",
+      "madde": 253,
+      "islem": "7593 sayılı Kanun m. 15",
+      "yururluk": "2026-08-18",
+      "ozet": "1. fıkranın (c) bendindeki “suça sürüklenen çocuk” ifadesi “adli süreçteki çocuk” olarak değiştirildi."
+    },
+    {
+      "kaynak": "CMK",
+      "madde": 308,
+      "islem": "7589 sayılı Kanun m. 17",
+      "yururluk": "2026-07-31",
+      "ozet": "Yargıtay Cumhuriyet Başsavcısının itiraz süresi üç ay olarak düzenlendi; istemde bulunabilecekleri sayan 4. fıkra eklendi."
+    }
+  ],
+  "baslik_duzeltmeleri": {
+    "TCK 61": "Cezanın Belirlenmesi",
+    "TCK 239": "Ticarî sır, bankacılık sırrı veya müşteri sırrı niteliğindeki bilgi veya belgelerin açıklanması",
+    "TCK 301": "Türk Milletini, Türkiye Cumhuriyeti Devletini, Devletin kurum ve organlarını aşağılama",
+    "CMK 134": "Bilgisayarlarda, bilgisayar programlarında ve kütüklerinde arama, kopyalama ve elkoyma",
+    "CMK 135": "İletişimin tespiti, dinlenmesi ve kayda alınması",
+    "CMK 151": "Müdafi görevini yerine getirmediğinde yapılacak işlem ve müdafilik görevinden yasaklanma",
+    "CMK 256": "Başvuru",
+    "CMK 270": "İtirazın Cumhuriyet savcısına ve karşı tarafa tebliği ile inceleme ve araştırma yapılması",
+    "CMK 274": "Eski hâle getirme süresi içinde istinaf süresinin işlemesi",
+    "CMK 289": "Hukuka kesin aykırılık hâlleri",
+    "CMK 296": "Temyiz isteminin kabule değer sayılmamasından dolayı hükmü veren mahkemece reddi",
+    "CMK 319": "Yenileme isteminin kabule değer görülmemesi nedenleri ve kabulü hâlinde yapılacak işlem",
+    "TCK 328": "Siyasal veya Askerî Casusluk"
+  }
+}

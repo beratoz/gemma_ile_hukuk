@@ -58,5 +58,8 @@ frontend/.env.*.local
 Thumbs.db
 desktop.ini
 
+# Panel verileri (dosya, analiz, sure kayitlari)
+data/panel.db*
+
 # Windows kisayollari (yerel)
 *.lnk

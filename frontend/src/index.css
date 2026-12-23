@@ -2,15 +2,216 @@
 @tailwind components;
 @tailwind utilities;
 
-html,
-body,
-#root {
-  height: 100%;
-  margin: 0;
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-zemin font-sans text-murekkep antialiased;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1f4d3f;
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(23 33 29 / 0.45);
+  }
 }
 
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  .girdi {
+    @apply w-full rounded border border-cizgi bg-kagit px-3 py-2 text-base text-murekkep placeholder:text-soluk disabled:bg-zemin disabled:text-soluk;
+  }
+
+  /* Mutalaa: uzun okuma metni */
+  .mutalaa {
+    @apply font-serif text-[1.0625rem] leading-[1.7];
+    max-width: 68ch;
+    overflow-wrap: anywhere;
+  }
+
+  .mutalaa > * + * {
+    margin-top: 0.9em;
+  }
+
+  .mutalaa :is(h1, h2, h3, h4) {
+    @apply font-sans font-semibold leading-snug;
+    margin-top: 1.6em;
+  }
+
+  .mutalaa :is(h1, h2) {
+    font-size: 1.25rem;
+  }
+
+  .mutalaa :is(h3, h4) {
+    font-size: 1.0625rem;
+  }
+
+  .mutalaa > :first-child {
+    margin-top: 0;
+  }
+
+  .mutalaa ul {
+    list-style: disc;
+  }
+
+  .mutalaa ol {
+    list-style: decimal;
+  }
+
+  .mutalaa :is(ul, ol) {
+    padding-left: 1.4em;
+  }
+
+  .mutalaa li + li {
+    margin-top: 0.35em;
+  }
+
+  .mutalaa blockquote {
+    @apply border border-cizgi bg-zemin px-4 py-2;
+  }
+
+  .mutalaa hr {
+    @apply border-cizgi;
+  }
+
+  .mutalaa table {
+    @apply w-full border-collapse font-sans text-sm;
+  }
+
+  .mutalaa :is(th, td) {
+    @apply border border-cizgi px-2 py-1 text-left align-top;
+  }
+
+  /* Analiz sayfasi: genislik, acik madde paneline gore degisir; bu yuzden kapsayici sorgusu */
+  .kapsayici {
+    container-type: inline-size;
+  }
+
+  .analiz-izgara,
+  .dosya-izgara {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Usul tablosu dar alanda (telefon, acik madde paneli) alt alta dizilir */
+  .usul-kapsayici {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 43.99rem) {
+    .usul-tablosu thead {
+      display: none;
+    }
+
+    .usul-tablosu,
+    .usul-tablosu tbody,
+    .usul-tablosu tr,
+    .usul-tablosu th {
+      display: block;
+    }
+
+    .usul-tablosu tr {
+      padding-block: 0.75rem;
+    }
+
+    .usul-tablosu th {
+      padding: 0 0 0.25rem;
+    }
+
+    .usul-tablosu td {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      column-gap: 0.75rem;
+      padding: 0.25rem 0;
+    }
+
+    .usul-tablosu td::before {
+      content: attr(data-etiket);
+      @apply text-soluk;
+    }
+
+    .usul-tablosu td > * {
+      grid-column: 2;
+    }
+  }
+
+  @container (min-width: 48rem) {
+    .dosya-izgara {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+
+  @container (min-width: 60rem) {
+    .analiz-izgara {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+    }
+
+    .analiz-yan {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .suruyor {
+    animation: suruyor 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes suruyor {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  .yazdirma-gizle {
+    display: none !important;
+  }
+
+  .mutalaa {
+    max-width: none;
+    font-size: 11pt;
+  }
+
+  .analiz-izgara {
+    display: block;
+  }
+
+  .analiz-yan {
+    position: static !important;
+    margin-top: 1.5rem;
+  }
+
+  tr,
+  h2,
+  h3 {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }
